@@ -75,6 +75,8 @@ label{display:block;color:var(--mut);font-size:13px;margin:8px 0 4px}
 .chip{display:inline-flex;align-items:center;gap:4px;background:#26282c;border-radius:20px;padding:4px 10px;font-size:13px}
 .log{border-left:3px solid var(--line);padding:4px 10px;margin:8px 0}
 .log small{color:var(--mut)}
+#mvX{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:1400;pointer-events:none;display:none}#mvBar{position:fixed;left:10px;right:10px;top:calc(env(safe-area-inset-top) + 92px);z-index:1600;background:var(--card);border:1px solid var(--acc);border-radius:14px;padding:12px;display:none}#mvBar p{margin:0 0 10px}#mvD{color:var(--acc);font-weight:700}body.moving #mvX,body.moving #mvBar{display:block}body.moving .bot,body.moving .fab,body.moving .leaflet-control-layers{visibility:hidden}
+.pfix{border:1px solid #6a6d72;border-radius:12px;padding:10px;margin:10px 0}
 #perm{position:fixed;inset:0;z-index:2500;background:#000a;display:none;align-items:center;justify-content:center;padding:20px}#perm.show{display:flex}#perm .pc{background:var(--card);border-radius:16px;padding:20px;max-width:360px;width:100%;text-align:center}#perm h2{margin:8px 0;font-size:20px}#perm p{color:var(--mut);margin:0 0 14px;text-align:left}
 .toast{pointer-events:none;position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);background:#000d;padding:10px 16px;border-radius:10px;z-index:3000;display:none;max-width:86vw;text-align:center}
 .prowrap{opacity:.55;filter:grayscale(1)}
@@ -151,6 +153,9 @@ label{display:block;color:var(--mut);font-size:13px;margin:8px 0 4px}
 <div id="radial"></div>
 <div id="ropt"><div style="display:flex;align-items:center;gap:8px;margin-bottom:8px"><p id="roptT" style="flex:1;margin:0"></p><button id="roptX" style="flex:0 0 auto;min-height:36px" aria-label="Cerrar"><i class="ti ti-x"></i></button></div><div class="row" id="roptB"></div></div>
 <div id="perm"><div class="pc"><i class="ti ti-map-pin" style="font-size:40px;color:var(--acc)"></i><h2>Activa tu ubicación</h2><p id="permT">La app necesita tu ubicación para mostrarte en el mapa.</p><button id="permB" class="on" style="width:100%"><i class="ti ti-current-location"></i>Activar ubicación</button><button id="permX" style="width:100%;margin-top:8px">Ahora no</button></div></div>
+<input type="file" id="gpxFile" style="display:none">
+<div id="mvX"><svg width="64" height="64" viewBox="0 0 64 64"><circle cx="32" cy="32" r="14" fill="none" stroke="#fff" stroke-width="4"/><circle cx="32" cy="32" r="14" fill="none" stroke="#ff4f00" stroke-width="2"/><path d="M32 2v18M32 44v18M2 32h18M44 32h18" stroke="#fff" stroke-width="4"/><path d="M32 2v18M32 44v18M2 32h18M44 32h18" stroke="#ff4f00" stroke-width="2"/><circle cx="32" cy="32" r="2.5" fill="#ff4f00"/></svg></div>
+<div id="mvBar"><p><b id="mvN"></b><br>Arrastra el mapa hasta el sitio real del cache. <span id="mvD"></span></p><div class="row"><button id="mvOk" class="on"><i class="ti ti-check"></i>Guardar aquí</button><button id="mvNo"><i class="ti ti-x"></i>Cancelar</button></div></div>
 <div class="toast" id="toast"></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
@@ -385,6 +390,7 @@ function markerHTML(c){
 function drawCaches(){
   layer.clearLayers();
   caches.forEach(c=>{
+    if(c.orig&&dist(c.orig.lat,c.orig.lng,c.lat,c.lng)>3){L.polyline([[c.orig.lat,c.orig.lng],[c.lat,c.lng]],{color:'#bbb',weight:1.5,dashArray:'4 4',interactive:false}).addTo(layer);L.circleMarker([c.orig.lat,c.orig.lng],{radius:5,color:'#bbb',weight:2,fillOpacity:0,interactive:false}).addTo(layer)}
     const m=L.marker([c.lat,c.lng],{icon:L.divIcon({className:'cmw',html:markerHTML(c),iconSize:[88,88],iconAnchor:[44,44]})}).addTo(layer);
     let tmr=null;
     m.on('click',e=>{L.DomEvent.stopPropagation(e);if(tmr){clearTimeout(tmr);tmr=null;select(c.id);openRadial(c.id)}else tmr=setTimeout(()=>{tmr=null;select(c.id);showCache(c.id)},320)});
@@ -415,6 +421,7 @@ function pickCat(j){
   $('ropt').classList.add('show');
 }
 $('radial').onclick=e=>{const b=e.target.closest('.rb');if(b)pickCat(+b.dataset.j)};
+$('gpxFile').onchange=importGPX;
 $('roptX').onclick=()=>closeRadial();
 $('roptB').onclick=e=>{
   const b=e.target.closest('button');if(!b)return;
@@ -446,10 +453,7 @@ const VIEWS={
     $('nAdd').onclick=()=>{const t=$('nCoord').value,p=parseCoord(t);if(!p){toast('Coordenada no válida');return}const gc=(t.match(/GC[0-9A-Z]{3,7}/i)||[])[0];addCache($('nName').value.trim()||(gc?gc.toUpperCase():'Cache '+(caches.length+1)),p[0],p[1])};
     $('nHere').onclick=()=>{if(!cur){toast('Sin posición todavía');return}addCache($('nName').value.trim()||'Cache '+(caches.length+1),cur.lat,cur.lng)};
   },
-  import(){
-    openSheet(head('ti-file-import','Importar GPX')+`<p class="hint">Pocket Query, descarga de una ficha o GSAK. Se guardan nombre, pista, tipo, dificultad y terreno.</p><input type="file" id="gpx" accept=".gpx,.xml,application/gpx+xml">`);
-    $('gpx').onchange=importGPX;
-  },
+  import(){const f=$('gpxFile');f.value='';f.click()},
   public(){
     openSheet(head('ti-world','Caches públicos')+`<p class="hint"><span class="tag">PRONTO</span></p><p>Aquí verás los caches que compartan otras personas, con sus valoraciones y logs. Todos visibles para todos. Necesita la base de datos compartida, así que llegará más adelante.</p>`);
   },
@@ -540,6 +544,8 @@ function showCache(id){
     <div class="hint">${esc(fmt(c.lat,c.lng))}${cur?' · a '+fmtD(dist(cur.lat,cur.lng,c.lat,c.lng)):''}${c.type?' · '+esc(c.type):''}${c.d?' · D'+esc(c.d)+'/T'+esc(c.t):''}</div>
     <div class="badges">${chips||'<span class="hint">Sin valorar. Toca dos veces el cache en el mapa para valorarlo.</span>'}</div>
     <div class="row"><button class="on" data-go="${c.id}"><i class="ti ti-navigation"></i>Ir</button><button id="cRate"><i class="ti ti-mood-smile"></i>Valorar</button><button id="cCopy"><i class="ti ti-copy"></i>Copiar</button></div>
+    <button id="cMove" style="width:100%;margin-top:8px"><i class="ti ti-arrows-move"></i>Recolocar en el mapa</button>
+    ${c.orig&&dist(c.orig.lat,c.orig.lng,c.lat,c.lng)>3?`<div class="pfix"><b><i class="ti ti-target-arrow" style="color:var(--acc)"></i> Pista de precisión</b> <span class="tag">PREMIUM</span><p class="hint">Recolocado a ${fmtD(dist(c.orig.lat,c.orig.lng,c.lat,c.lng))} de la coordenada publicada (${esc(fmt(c.orig.lat,c.orig.lng))}).</p><button id="cOrig" style="width:100%"><i class="ti ti-arrow-back-up"></i>Volver a la coordenada publicada</button></div>`:''}
     ${c.hint?`<h3>Pista</h3><button id="cHint" style="width:100%"><i class="ti ti-eye"></i>Ver pista</button><p id="cHintT" class="hint" style="display:none">${esc(c.hint)}</p>`:''}
     <h3>Editar</h3>
     <label>Nombre</label><input type="text" id="eName" value="${esc(c.name)}">
@@ -556,10 +562,35 @@ function showCache(id){
   $('lAdd').onclick=()=>{c.logs.push({ts:Date.now(),date:today(),type:lt,text:$('lText').value.trim()});drawCaches();showCache(id);toast('Log guardado')};
   $('cRate').onclick=()=>{closeSheet();if(!map.getBounds().contains([c.lat,c.lng]))map.setView([c.lat,c.lng],Math.max(map.getZoom(),17));follow=false;$('bFollow').classList.remove('on');setTimeout(()=>openRadial(id),350)};
   $('cCopy').onclick=()=>copy(fmt(c.lat,c.lng));
+  $('cMove').onclick=()=>startMove(id);
+  if($('cOrig'))$('cOrig').onclick=()=>{c.lat=c.orig.lat;c.lng=c.orig.lng;delete c.orig;drawCaches();toast('Vuelve a la coordenada publicada');showCache(id)};
   if(c.hint)$('cHint').onclick=()=>{$('cHintT').style.display='block';$('cHint').style.display='none'};
   $('eSave').onclick=()=>{const p=parseCoord($('eCoord').value);if(!p){toast('Coordenada no válida');return}c.name=$('eName').value.trim()||c.name;c.lat=p[0];c.lng=p[1];c.notes=$('eNotes').value;drawCaches();toast('Guardado');showCache(id)};
   const del=$('eDel');del.onclick=()=>{if(!del.dataset.k){del.dataset.k=1;del.innerHTML='<i class="ti ti-alert-triangle"></i>¿Seguro? Toca otra vez';return}caches=caches.filter(x=>x.id!==id);if(target===id)endNav();drawCaches();closeSheet();toast('Cache borrado')};
 }
+
+// ---------- Recolocar con el dedo ----------
+let mvId=null,mvLine=null;
+function startMove(id){
+  const c=byId(id);if(!c)return;mvId=id;closeSheet();closeRadial();
+  follow=false;$('bFollow').classList.remove('on');
+  map.setView([c.lat,c.lng],Math.min(Math.max(map.getZoom(),19),21));
+  $('mvN').textContent=c.name;document.body.classList.add('moving');
+  const o=c.orig||{lat:c.lat,lng:c.lng};
+  mvLine=L.polyline([[o.lat,o.lng],[o.lat,o.lng]],{color:'#ff4f00',weight:2,dashArray:'5 5',interactive:false}).addTo(map);
+  mvUpd();
+}
+function mvUpd(){if(mvId==null)return;const c=byId(mvId),o=c.orig||{lat:c.lat,lng:c.lng},m=map.getCenter(),d=dist(o.lat,o.lng,m.lat,m.lng);
+  mvLine.setLatLngs([[o.lat,o.lng],[m.lat,m.lng]]);$('mvD').textContent=fmtD(d)+' de la coordenada publicada'+(d>3?' · pista de precisión':'')}
+map.on('move',mvUpd);
+function endMove(){document.body.classList.remove('moving');if(mvLine)map.removeLayer(mvLine);mvLine=null;mvId=null}
+$('mvNo').onclick=()=>{const id=mvId;endMove();showCache(id)};
+$('mvOk').onclick=()=>{
+  const c=byId(mvId),m=map.getCenter();if(!c.orig)c.orig={lat:c.lat,lng:c.lng};
+  c.lat=m.lat;c.lng=m.lng;const d=dist(c.orig.lat,c.orig.lng,c.lat,c.lng);
+  if(d<0.5)delete c.orig;
+  const id=mvId;endMove();drawCaches();toast(d>3?'Guardado · pista de precisión ('+fmtD(d)+')':'Posición ajustada');
+};
 
 // ---------- Navegación ----------
 function go(id){const c=byId(id);if(!c)return;target=id;navOff=false;$('nav').classList.add('show');updNav();follow=false;$('bFollow').classList.remove('on');map.fitBounds(cur?[[cur.lat,cur.lng],[c.lat,c.lng]]:[[c.lat,c.lng],[c.lat,c.lng]],{padding:[80,80],maxZoom:19})}
@@ -583,6 +614,7 @@ function updNav(){
 // ---------- GPX ----------
 async function importGPX(e){
   const f=e.target.files[0];if(!f)return;
+  toast('Leyendo '+f.name+'…');
   const x=new DOMParser().parseFromString(await f.text(),'application/xml');let n=0;
   const tx=(el,tag)=>{const t=el.getElementsByTagName(tag)[0];return t?t.textContent.trim():''};
   for(const w of x.getElementsByTagName('wpt')){
@@ -590,8 +622,8 @@ async function importGPX(e){
     const code=tx(w,'name'),nm=tx(w,'groundspeak:name')||tx(w,'urlname')||tx(w,'desc');
     addCache((code+' '+nm).trim()||'WPT',la,lo,{hint:tx(w,'groundspeak:encoded_hints'),type:tx(w,'groundspeak:type'),d:tx(w,'groundspeak:difficulty'),t:tx(w,'groundspeak:terrain')});n++;
   }
-  drawCaches();closeSheet();toast(n+' caches importados');
-  if(n)map.fitBounds(L.latLngBounds(caches.map(c=>[c.lat,c.lng])),{padding:[60,60]});
+  drawCaches();closeSheet();toast(n?n+' caches importados':'No encuentro caches en ese archivo. ¿Es un GPX?',3000);
+  if(n)map.fitBounds(L.latLngBounds(caches.map(c=>[c.lat,c.lng])),{padding:[60,60],maxZoom:18});
 }
 
 // ---------- Km, pantalla encendida, copiar ----------
