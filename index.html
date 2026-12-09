@@ -85,7 +85,8 @@ label{display:block;color:var(--mut);font-size:13px;margin:8px 0 4px}
 .cm{position:relative;width:88px;height:88px;pointer-events:none}
 .cm .b{position:absolute;left:26px;top:26px;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;color:#fff;border:2px solid #fff;box-shadow:0 2px 6px #0009;pointer-events:auto}
 .cm .b .ti{font-size:22px}
-.far .cm .s{display:none!important}.far .cm .b{transform:scale(.8)}.far .cm.on .s{display:grid!important}.far .cm.on .b{transform:none}
+.far .cm.rev .b,.cm.rev .s{border-color:#000!important}.cm.rev .b{border-width:3px}
+.cm .s{display:none!important}.far .cm .b{transform:scale(.8)}.far .cm.on .s{display:grid!important}.far .cm.on .b{transform:none}
 .cm .s{position:absolute;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;color:#fff;border:2px solid #fff;box-shadow:0 1px 4px #0008;font-size:14px;pointer-events:auto}
 .cm .s .ti{font-size:14px}
 .cm .n{left:26px;top:-2px}.cm .ne{left:52px;top:8px}.cm .se{left:52px;top:44px}.cm .sw2{left:0;top:44px}.cm .nw{left:0;top:8px}.cm .so{left:26px;top:52px}.cm .plus{position:absolute;right:-10px;bottom:-6px;background:#111;color:#fff;border:1px solid #fff;border-radius:8px;font:700 10px system-ui;padding:0 4px;pointer-events:none}
@@ -96,9 +97,9 @@ label{display:block;color:var(--mut);font-size:13px;margin:8px 0 4px}
 .rb .ti{font-size:24px}
 #radial.open .rb{opacity:1}
 .rb.sel{outline:3px solid #fff;outline-offset:2px}
-#ropt{position:fixed;left:10px;right:10px;z-index:1500;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;display:none}
+#ropt{position:fixed;left:10px;right:10px;max-height:46vh;overflow:auto;z-index:1500;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;display:none}
 #ropt.show{display:block}
-#ropt p{margin:0 0 8px;color:var(--mut);font-size:13px}#roptB{flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:4px}#roptB button{flex:0 0 auto;padding:0 12px}
+#ropt p{margin:0 0 8px;color:var(--mut);font-size:13px}#roptB{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}#roptB button{padding:4px 2px;font-size:12px;flex-direction:column;gap:2px;min-height:56px;text-align:center;line-height:1.1}
 #ropt button.on{background:#2b1a12;border-color:var(--acc);color:#ffb08a}
 .pal{position:relative;flex:0 0 auto;min-width:64px}.pal input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}.pal .sw3{width:14px;height:14px;border-radius:50%;border:2px solid #fff;display:inline-block}
 .dot{width:16px;height:16px;border-radius:50%;display:inline-block}
@@ -210,7 +211,7 @@ map.on('overlayadd overlayremove',()=>store.set('overs',Object.keys(overs).filte
 function chestSVG(st,sz){
   const wood=st==='empty'?['#6d6d6d','#9e9e9e','#8a8a8a','#cfcfcf']:['#8d5a2b','#c98a3d','#b5742f','#f1c40f'];
   const [bg,lid,body,metal]=wood;let inner;
-  if(st==='closed')inner=`<path d="M18 40 Q18 22 40 22 Q62 22 62 40 Z" fill="${lid}"/><rect x="18" y="40" width="44" height="26" rx="3" fill="${body}"/><rect x="18" y="38" width="44" height="5" fill="${metal}"/><rect x="24" y="22" width="4" height="44" fill="${metal}"/><rect x="52" y="22" width="4" height="44" fill="${metal}"/><rect x="35" y="35" width="10" height="13" rx="2" fill="${metal}"/><circle cx="40" cy="43" r="2" fill="#5a3a1a"/>`;
+  if(st==='closed')inner=`<path d="M18 40 Q18 22 40 22 Q62 22 62 40 Z" fill="${lid}"/><rect x="18" y="40" width="44" height="26" rx="3" fill="${body}"/><rect x="18" y="38" width="44" height="5" fill="${metal}"/><rect x="24" y="22" width="4" height="44" fill="${metal}"/><rect x="52" y="22" width="4" height="44" fill="${metal}"/><circle cx="40" cy="50" r="15" fill="#fff" stroke="#5a3a1a" stroke-width="2.5"/><text x="40" y="60" text-anchor="middle" font-family="system-ui,sans-serif" font-size="28" font-weight="900" fill="#5a3a1a">?</text>`;
   else inner=`<path d="M20 34 L24 16 Q40 10 56 16 L60 34 Z" fill="${lid}"/><rect x="20" y="31" width="40" height="4" fill="${metal}"/>`+(st==='full'?`<circle cx="30" cy="40" r="6" fill="#f7dc6f" stroke="#d4ac0d" stroke-width="1.5"/><circle cx="41" cy="37" r="6" fill="#f7dc6f" stroke="#d4ac0d" stroke-width="1.5"/><circle cx="51" cy="41" r="6" fill="#f7dc6f" stroke="#d4ac0d" stroke-width="1.5"/><path d="M37 42 l4 -4 l4 4 l-4 5 z" fill="#5dade2"/><path d="M14 20 l3 -3 M66 20 l-3 -3 M40 6 v4" stroke="#f7dc6f" stroke-width="3" stroke-linecap="round"/>`:`<rect x="22" y="36" width="36" height="8" fill="#3d3d3d"/>`)+`<rect x="18" y="42" width="44" height="24" rx="3" fill="${body}"/><rect x="18" y="42" width="44" height="5" fill="${metal}"/><rect x="35" y="46" width="10" height="9" rx="2" fill="${metal}"/>`;
   return `<svg width="${sz}" height="${sz}" viewBox="0 0 80 80" style="display:block"><circle cx="40" cy="40" r="38" fill="${bg}" stroke="#fff" stroke-width="4"/><g transform="translate(0,-4)">${inner}</g></svg>`;
 }
@@ -345,19 +346,19 @@ $('bAvg').onclick=()=>{
 };
 
 // ---------- Caches ----------
-const CONT=[['bug','ti-bug','#27ae60','Trackable'],['coin','ti-coin','#d4ac0d','Monedas'],['gift','ti-gift','#e84393','Regalo'],['jewel','ti-diamond','#00a8cc','Joyas'],['crown','ti-crown','#f39c12','Especial'],['key','ti-key','#7f8c8d','Llave'],['trophy','ti-trophy','#f1c40f','Trofeo'],['toy','ti-puzzle','#9b59b6','Juguetes'],['cards','ti-cards','#e74c3c','Cromos'],['map','ti-map-2','#16a085','Mapa'],['ticket','ti-ticket','#2e86de','Vales'],['box','ti-box','#8d6e63','Otros']];
+const CONT=[['bug','ti-tag','#27ae60','Trackable'],['gift','ti-shopping-bag','#e84393','Objetos varios'],['jewel','ti-diamond','#00a8cc','Adornos'],['crown','ti-crown','#f39c12','Especial'],['key','ti-key','#7f8c8d','Llave'],['trophy','ti-trophy','#f1c40f','Trofeo'],['toy','ti-puzzle','#9b59b6','Juguetes'],['map','ti-map-2','#16a085','Mapa'],['cards','ti-cards','#2e86de','Coleccionables']];
 const CATS=[
  {k:'estado',n:'Estado',c:'#f39c12',i:'ti-mood-smile',o:[['sad','ti-mood-sad','Mal'],['meh','ti-mood-empty','Normal'],['happy','ti-mood-smile','Genial']]},
- {k:'dif',n:'Dificultad para encontrarlo',c:'#27ae60',i:'ti-binoculars',o:[['g','bin:#2ecc40','Fácil'],['a','bin:#f5a623','Media'],['r','bin:#e74c3c','Difícil']]},
+ {k:'dif',n:'Dificultad para encontrarlo',c:'#27ae60',i:'ti-search',o:[['g','bin:#2ecc40','Fácil'],['a','bin:#f5a623','Media'],['r','bin:#e74c3c','Difícil']]},
  {k:'pub',n:'Para quién',c:'#e84393',i:'ti-users',o:[['kid','ti-mood-kid','Niños'],['fam','ti-users','Familia'],['adult','ti-user','Adultos'],['dog:yes','ti-dog','Con perro'],['dog:no','ti-paw-off','Sin perro']]},
- {k:'tes',n:'Tesoro',c:'#8d5a2b',i:'chest:closed',o:[['closed','chest:closed','Sin revisar'],['full','chest:full','Con tesoro'],['empty','chest:empty','Vacío']]},
- {k:'cont',n:'Qué hay dentro',c:'#d4ac0d',m:1,i:'ti-coins',o:CONT.map(x=>[x[0],x[1],x[3]])},
+ {k:'tes',n:'Tesoro',c:'#8d5a2b',i:'chest:closed',o:[['closed','chest:closed','Sin revisar'],['full','chest:full','Con tesoro'],['empty','chest:empty','Vacío'],['size:micro','sz:6','Micro'],['size:small','sz:10','Pequeño'],['size:regular','sz:14','Estándar'],['size:large','sz:19','Grande']]},
+ {k:'cont',n:'Qué hay dentro',c:'#d4ac0d',m:1,i:'ti-shopping-bag',o:CONT.map(x=>[x[0],x[1],x[3]])},
  {k:'libreta',n:'Libreta',c:'#2e86de',m:1,i:'ti-notebook',o:[['room','ti-notebook','Hay sitio'],['fullbook','ti-notebook-off','Llena'],['pen','ti-pencil','Con lápiz'],['ruinedbook','ti-book-off','Destrozada'],['nobook','ti-ban','No hay']]},
  {k:'dan',n:'Daños',c:'#c0392b',i:'ti-tool',o:[['ok','ti-circle-check','Bien'],['wet','ti-droplet','Mojado'],['broken','ti-tool','Roto'],['ruined','ti-trash','Destrozado']]}
 ];
-const OPTC={'ti-mood-sad':'#a01818','ti-mood-empty':'#1e8e3e','ti-mood-smile':'#ff5a00','ti-mood-kid':'#e84393','ti-users':'#9b59b6','ti-user':'#7f8fa6','ti-box':'#a0a4a8','ti-gift':'#f1c40f','ti-notebook':'#2e86de','ti-notebook-off':'#e67e22','ti-pencil':'#16a085','ti-book-off':'#c0392b','ti-dog':'#8d5a2b','ti-paw-off':'#7f8c8d','ti-ban':'#e74c3c','ti-circle-check':'#2ecc40','ti-droplet':'#3498db','ti-tool':'#e74c3c','ti-trash':'#c0392b'};
+const OPTC={'ti-mood-sad':'#a01818','ti-mood-empty':'#1e8e3e','ti-mood-smile':'#8e2bd6','ti-mood-kid':'#e84393','ti-users':'#9b59b6','ti-user':'#7f8fa6','ti-box':'#a0a4a8','ti-gift':'#f1c40f','ti-notebook':'#2e86de','ti-notebook-off':'#e67e22','ti-pencil':'#16a085','ti-book-off':'#c0392b','ti-dog':'#8d5a2b','ti-paw-off':'#7f8c8d','ti-ban':'#e74c3c','ti-circle-check':'#2ecc40','ti-droplet':'#3498db','ti-tool':'#e74c3c','ti-trash':'#c0392b'};
 CONT.forEach(x=>OPTC[x[1]]=OPTC[x[1]]||x[2]);
-const optIcon=v=>v.startsWith('bin:')?`<i class="ti ti-binoculars" style="color:${v.slice(4)};font-size:22px"></i>`:v.startsWith('chest:')?chestSVG(v.slice(6),26):v.startsWith('dot:')?`<span class="dot" style="background:${v.slice(4)}"></span>`:`<i class="ti ${v}" style="color:${OPTC[v]||'inherit'};font-size:22px"></i>`;
+const optIcon=v=>v.startsWith('sz:')?`<span style="display:grid;place-items:center;width:22px;height:22px"><span style="width:${v.slice(3)}px;height:${v.slice(3)}px;background:#c98a3d;border:2px solid #f1c40f;border-radius:3px"></span></span>`:v.startsWith('bin:')?`<i class="ti ti-search" style="color:${v.slice(4)};font-size:22px"></i>`:v.startsWith('chest:')?chestSVG(v.slice(6),26):v.startsWith('dot:')?`<span class="dot" style="background:${v.slice(4)}"></span>`:`<i class="ti ${v}" style="color:${OPTC[v]||'inherit'};font-size:22px"></i>`;
 let caches=store.get('caches',[]).map((c,i)=>Object.assign({id:c.id||Date.now()+i,notes:'',hint:'',attrs:{},logs:[]},c));
 caches.forEach(c=>{c.attrs=Object.assign({libreta:[],cont:[]},c.attrs||{});c.logs=c.logs||[]});
 const saveC=()=>store.set('caches',caches);
@@ -371,21 +372,23 @@ map.on('click',()=>{if(selId!=null&&!$('radial').classList.contains('show')){sel
 function badge(j,inner,bg){const a=(-90+j*360/CATS.length)*Math.PI/180,x=MC+Math.cos(a)*MR-12,y=MC+Math.sin(a)*MR-12;return `<span class="s" style="left:${x.toFixed(1)}px;top:${y.toFixed(1)}px;${bg?'background:'+bg:'background:none;border:0;box-shadow:none'}">${inner}</span>`}
 const ti=ic=>`<i class="ti ${ic}"></i>`;
 function markerHTML(c){
-  const a=c.attrs,bg=a.estado==='sad'?'#7b1010':a.estado==='meh'?'#1e8e3e':a.estado==='happy'?'#ff5a00':'#3a5f3a';
+  const a=c.attrs,bg=a.estado==='sad'?'#7b1010':a.estado==='meh'?'#1e8e3e':a.estado==='happy'?'#8e2bd6':'#3a5f3a';
   const found=c.logs.some(l=>l.type==='found');
   let h='';
   CATS.forEach((k,j)=>{
     const v=a[k.k];
-    if(k.k==='estado'&&v)h+=badge(j,ti({sad:'ti-mood-sad',meh:'ti-mood-empty',happy:'ti-mood-smile'}[v]),{sad:'#7b1010',meh:'#1e8e3e',happy:'#ff5a00'}[v]);
-    if(k.k==='dif'&&v)h+=badge(j,ti('ti-binoculars'),{g:'#2ecc40',a:'#f5a623',r:'#e74c3c'}[v]);
+    if(k.k==='estado'&&v)h+=badge(j,ti({sad:'ti-mood-sad',meh:'ti-mood-empty',happy:'ti-mood-smile'}[v]),{sad:'#7b1010',meh:'#1e8e3e',happy:'#8e2bd6'}[v]);
+    if(k.k==='dif'&&v)h+=badge(j,ti('ti-search'),{g:'#2ecc40',a:'#f5a623',r:'#e74c3c'}[v]);
     if(k.k==='pub'&&(v||a.dog)){const dg=a.dog?`<b class="plus" style="background:${a.dog==='yes'?'#8d5a2b':'#555'}"><i class="ti ${a.dog==='yes'?'ti-dog':'ti-paw-off'}" style="font-size:10px"></i></b>`:'';
       h+=v?badge(j,ti({kid:'ti-mood-kid',fam:'ti-users',adult:'ti-user'}[v])+dg,{kid:'#e84393',fam:'#9b59b6',adult:'#34495e'}[v]):badge(j,ti(a.dog==='yes'?'ti-dog':'ti-paw-off'),a.dog==='yes'?'#8d5a2b':'#7f8c8d')}
-    if(k.k==='tes'&&v)h+=badge(j,chestSVG(v,26));
-    if(k.k==='cont'&&v&&v.length){const f=CONT.find(x=>x[0]===(v.includes('bug')?'bug':v[0]));h+=badge(j,ti(f[1])+(v.length>1?`<b class="plus">+${v.length-1}</b>`:''),f[2])}
+    if(k.k==='tes'&&(v||a.size)){const L0={micro:'XS',small:'S',regular:'M',large:'L'}[a.size];h+=badge(j,(v?chestSVG(v,26):chestSVG('closed',26))+(L0?`<b class="plus" style="background:#5a3a1a">${L0}</b>`:''))}
+    const vc=k.k==='cont'&&v?v.filter(x=>CONT.some(c=>c[0]===x)):[];
+    if(k.k==='cont'&&vc.length){const v=vc,f=CONT.find(x=>x[0]===(v.includes('bug')?'bug':v[0]));h+=badge(j,ti(f[1])+(v.length>1?`<b class="plus">+${v.length-1}</b>`:''),f[2])}
     if(k.k==='libreta'&&v&&v.length){const o=v.includes('nobook')?['ti-ban','#7f1d1d']:v.includes('ruinedbook')?['ti-book-off','#c0392b']:v.includes('fullbook')?['ti-notebook-off','#e67e22']:v.includes('room')?['ti-notebook','#2e86de']:['ti-pencil','#16a085'];h+=badge(j,ti(o[0]),o[1])}
-    if(k.k==='dan'&&v&&v!=='ok')h+=badge(j,ti({wet:'ti-droplet',broken:'ti-tool',ruined:'ti-trash'}[v]),v==='wet'?'#2980b9':'#c0392b');
+    if(k.k==='dan'&&v)h+=badge(j,ti({ok:'ti-check',wet:'ti-droplet',broken:'ti-tool',ruined:'ti-trash'}[v]),v==='ok'?'#1e8e3e':v==='wet'?'#2980b9':'#c0392b');
   });
-  return `<div class="cm${c.id===selId?' on':''}"><div class="b" style="background:${bg}"><i class="ti ${found?'ti-check':'ti-box'}"></i></div>${h}</div>`;
+  const rev=c.logs.length||['estado','dif','pub','tes','dan','dog','size'].some(x=>a[x])||(a.libreta||[]).length||(a.cont||[]).length;
+  return `<div class="cm${c.id===selId?' on':''}${rev?' rev':''}"><div class="b" style="background:${bg}"><i class="ti ${found?'ti-check':'ti-box'}"></i></div>${h}</div>`;
 }
 function drawCaches(){
   layer.clearLayers();
@@ -402,12 +405,13 @@ function drawCaches(){
 // ---------- Menú radial (doble toque) ----------
 let rId=null,rCat=null;
 function openRadial(id){
-  rId=id;const c=byId(id),p=map.latLngToContainerPoint([c.lat,c.lng]),R0=$('radial');
+  rId=id;const c=byId(id),R0=$('radial');let p=map.latLngToContainerPoint([c.lat,c.lng]);const want=Math.max(220,innerHeight*0.3);
+  if(Math.abs(p.y-want)>15||p.x<100||p.x>innerWidth-100){map.panBy([p.x-innerWidth/2,p.y-want],{animate:false});p=map.latLngToContainerPoint([c.lat,c.lng])}
   R0.style.left=p.x+'px';R0.style.top=p.y+'px';
   R0.innerHTML=CATS.map((k,j)=>`<button class="rb" data-j="${j}" aria-label="${k.n}" style="background:${k.c}">${k.i.startsWith('chest:')?chestSVG('closed',40):`<i class="ti ${k.i}"></i>`}</button>`).join('');
   R0.classList.add('show');R0.classList.remove('open');
   requestAnimationFrame(()=>requestAnimationFrame(()=>{R0.classList.add('open');R0.querySelectorAll('.rb').forEach((b,j)=>{const a=-Math.PI/2+j*2*Math.PI/CATS.length;b.style.transform=`translate(${Math.cos(a)*88}px,${Math.sin(a)*88}px) scale(1)`})}));
-  const ro=$('ropt');if(p.y>innerHeight/2){ro.style.top='calc(env(safe-area-inset-top) + 96px)';ro.style.bottom='auto'}else{ro.style.top='auto';ro.style.bottom='calc(env(safe-area-inset-bottom) + 150px)'}
+  const ro=$('ropt');ro.style.top='auto';ro.style.bottom='calc(env(safe-area-inset-bottom) + 10px)';
   if(navigator.vibrate)navigator.vibrate(15);
   pickCat(null);
 }
@@ -417,7 +421,7 @@ function pickCat(j){
   if(j==null){$('ropt').classList.remove('show');return}
   const k=CATS[j],a=byId(rId).attrs;
   $('roptT').textContent=k.n+(k.m?' · puedes marcar varias':'');
-  $('roptB').innerHTML=k.o.map(([v,ic,t])=>{const on=v.startsWith('dog:')?a.dog===v.slice(4):k.m?(a[k.k]||[]).includes(v):a[k.k]===v;return `<button class="${on?'on':''}" data-v="${v}">${optIcon(ic)}${t}</button>`}).join('')+'';
+  $('roptB').innerHTML=k.o.map(([v,ic,t])=>{const on=v.startsWith('size:')?a.size===v.slice(5):v.startsWith('dog:')?a.dog===v.slice(4):k.m?(a[k.k]||[]).includes(v):a[k.k]===v;return `<button class="${on?'on':''}" data-v="${v}">${optIcon(ic)}${t}</button>`}).join('')+'';
   $('ropt').classList.add('show');
 }
 $('radial').onclick=e=>{const b=e.target.closest('.rb');if(b)pickCat(+b.dataset.j)};
@@ -427,7 +431,8 @@ $('roptB').onclick=e=>{
   const b=e.target.closest('button');if(!b)return;
   if(b.hasAttribute('data-close')){closeRadial();return}
   const k=CATS[rCat],c=byId(rId),v=b.dataset.v;
-  if(v.startsWith('dog:')){const d=v.slice(4);c.attrs.dog=c.attrs.dog===d?null:d}
+  if(v.startsWith('size:')){const d=v.slice(5);c.attrs.size=c.attrs.size===d?null:d}
+  else if(v.startsWith('dog:')){const d=v.slice(4);c.attrs.dog=c.attrs.dog===d?null:d}
   else if(k.m){const arr=c.attrs[k.k]=c.attrs[k.k]||[];const i=arr.indexOf(v);i<0?arr.push(v):arr.splice(i,1)}else c.attrs[k.k]=c.attrs[k.k]===v?null:v;
   const keep=rId;drawCaches();rId=keep;pickCat(rCat);
 };
@@ -539,13 +544,13 @@ function addCache(name,lat,lng,extra){const c=Object.assign({id:Date.now()+Math.
 const LT={found:'Encontrado',dnf:'No encontrado',note:'Nota'};
 function showCache(id){
   closeRadial();const c=byId(id);if(!c)return;const a=c.attrs;
-  const chips=CATS.flatMap(k=>{const vals=(k.m?(a[k.k]||[]):(a[k.k]?[a[k.k]]:[])).concat(k.k==='pub'&&a.dog?['dog:'+a.dog]:[]);return vals.map(v=>{const o=k.o.find(x=>x[0]===v);return o?`<span class="chip">${optIcon(o[1])}${o[2]}</span>`:''})}).join('');
+  const chips=CATS.flatMap(k=>{const vals=(k.m?(a[k.k]||[]):(a[k.k]?[a[k.k]]:[])).concat(k.k==='pub'&&a.dog?['dog:'+a.dog]:[]).concat(k.k==='tes'&&a.size?['size:'+a.size]:[]);return vals.map(v=>{const o=k.o.find(x=>x[0]===v);return o?`<span class="chip">${optIcon(o[1])}${o[2]}</span>`:''})}).join('');
   openSheet(head('ti-box',esc(c.name))+`
     <div class="hint">${esc(fmt(c.lat,c.lng))}${cur?' · a '+fmtD(dist(cur.lat,cur.lng,c.lat,c.lng)):''}${c.type?' · '+esc(c.type):''}${c.d?' · D'+esc(c.d)+'/T'+esc(c.t):''}</div>
     <div class="badges">${chips||'<span class="hint">Sin valorar. Toca dos veces el cache en el mapa para valorarlo.</span>'}</div>
     <div class="row"><button class="on" data-go="${c.id}"><i class="ti ti-navigation"></i>Ir</button><button id="cRate"><i class="ti ti-mood-smile"></i>Valorar</button><button id="cCopy"><i class="ti ti-copy"></i>Copiar</button></div>
     <button id="cMove" style="width:100%;margin-top:8px"><i class="ti ti-arrows-move"></i>Recolocar en el mapa</button>
-    ${c.orig&&dist(c.orig.lat,c.orig.lng,c.lat,c.lng)>3?`<div class="pfix"><b><i class="ti ti-target-arrow" style="color:var(--acc)"></i> Pista de precisión</b> <span class="tag">PREMIUM</span><p class="hint">Recolocado a ${fmtD(dist(c.orig.lat,c.orig.lng,c.lat,c.lng))} de la coordenada publicada (${esc(fmt(c.orig.lat,c.orig.lng))}).</p><button id="cOrig" style="width:100%"><i class="ti ti-arrow-back-up"></i>Volver a la coordenada publicada</button></div>`:''}
+    ${c.orig&&dist(c.orig.lat,c.orig.lng,c.lat,c.lng)>3?`<div class="pfix"><b><i class="ti ti-target-arrow" style="color:var(--acc)"></i> Pista de precisión</b> <span class="tag">PREMIUM</span><p class="hint">Mismo cache, recolocado a ${fmtD(dist(c.orig.lat,c.orig.lng,c.lat,c.lng))} de la coordenada publicada (${esc(fmt(c.orig.lat,c.orig.lng))}). ${(c.fixes||[]).length>1?'Media de '+c.fixes.length+' recolocaciones.':''}</p><button id="cOrig" style="width:100%"><i class="ti ti-arrow-back-up"></i>Volver a la coordenada publicada</button></div>`:''}
     ${c.hint?`<h3>Pista</h3><button id="cHint" style="width:100%"><i class="ti ti-eye"></i>Ver pista</button><p id="cHintT" class="hint" style="display:none">${esc(c.hint)}</p>`:''}
     <h3>Editar</h3>
     <label>Nombre</label><input type="text" id="eName" value="${esc(c.name)}">
@@ -563,7 +568,7 @@ function showCache(id){
   $('cRate').onclick=()=>{closeSheet();if(!map.getBounds().contains([c.lat,c.lng]))map.setView([c.lat,c.lng],Math.max(map.getZoom(),17));follow=false;$('bFollow').classList.remove('on');setTimeout(()=>openRadial(id),350)};
   $('cCopy').onclick=()=>copy(fmt(c.lat,c.lng));
   $('cMove').onclick=()=>startMove(id);
-  if($('cOrig'))$('cOrig').onclick=()=>{c.lat=c.orig.lat;c.lng=c.orig.lng;delete c.orig;drawCaches();toast('Vuelve a la coordenada publicada');showCache(id)};
+  if($('cOrig'))$('cOrig').onclick=()=>{c.lat=c.orig.lat;c.lng=c.orig.lng;delete c.orig;delete c.fixes;drawCaches();toast('Vuelve a la coordenada publicada');showCache(id)};
   if(c.hint)$('cHint').onclick=()=>{$('cHintT').style.display='block';$('cHint').style.display='none'};
   $('eSave').onclick=()=>{const p=parseCoord($('eCoord').value);if(!p){toast('Coordenada no válida');return}c.name=$('eName').value.trim()||c.name;c.lat=p[0];c.lng=p[1];c.notes=$('eNotes').value;drawCaches();toast('Guardado');showCache(id)};
   const del=$('eDel');del.onclick=()=>{if(!del.dataset.k){del.dataset.k=1;del.innerHTML='<i class="ti ti-alert-triangle"></i>¿Seguro? Toca otra vez';return}caches=caches.filter(x=>x.id!==id);if(target===id)endNav();drawCaches();closeSheet();toast('Cache borrado')};
@@ -587,8 +592,11 @@ function endMove(){document.body.classList.remove('moving');if(mvLine)map.remove
 $('mvNo').onclick=()=>{const id=mvId;endMove();showCache(id)};
 $('mvOk').onclick=()=>{
   const c=byId(mvId),m=map.getCenter();if(!c.orig)c.orig={lat:c.lat,lng:c.lng};
-  c.lat=m.lat;c.lng=m.lng;const d=dist(c.orig.lat,c.orig.lng,c.lat,c.lng);
-  if(d<0.5)delete c.orig;
+  // Padre = coordenada publicada (c.orig). Hijo = media de todas las recolocaciones (c.fixes).
+  c.fixes=(c.fixes||[]).concat({lat:m.lat,lng:m.lng,ts:Date.now()});
+  c.lat=c.fixes.reduce((t,f)=>t+f.lat,0)/c.fixes.length;c.lng=c.fixes.reduce((t,f)=>t+f.lng,0)/c.fixes.length;
+  const d=dist(c.orig.lat,c.orig.lng,c.lat,c.lng);
+  if(d<0.5&&c.fixes.length===1){delete c.orig;delete c.fixes}
   const id=mvId;endMove();drawCaches();toast(d>3?'Guardado · pista de precisión ('+fmtD(d)+')':'Posición ajustada');
 };
 
@@ -620,7 +628,8 @@ async function importGPX(e){
   for(const w of x.getElementsByTagName('wpt')){
     const la=parseFloat(w.getAttribute('lat')),lo=parseFloat(w.getAttribute('lon'));if(isNaN(la)||isNaN(lo))continue;
     const code=tx(w,'name'),nm=tx(w,'groundspeak:name')||tx(w,'urlname')||tx(w,'desc');
-    addCache((code+' '+nm).trim()||'WPT',la,lo,{hint:tx(w,'groundspeak:encoded_hints'),type:tx(w,'groundspeak:type'),d:tx(w,'groundspeak:difficulty'),t:tx(w,'groundspeak:terrain')});n++;
+    const ctn=(tx(w,'groundspeak:container')||'').toLowerCase(),sz={micro:'micro',small:'small',regular:'regular',large:'large'}[ctn];
+    addCache((code+' '+nm).trim()||'WPT',la,lo,{attrs:{libreta:[],cont:[],size:sz||null},hint:tx(w,'groundspeak:encoded_hints'),type:tx(w,'groundspeak:type'),d:tx(w,'groundspeak:difficulty'),t:tx(w,'groundspeak:terrain')});n++;
   }
   drawCaches();closeSheet();toast(n?n+' caches importados':'No encuentro caches en ese archivo. ¿Es un GPX?',3000);
   if(n)map.fitBounds(L.latLngBounds(caches.map(c=>[c.lat,c.lng])),{padding:[60,60],maxZoom:18});
