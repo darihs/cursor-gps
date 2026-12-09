@@ -75,16 +75,18 @@ label{display:block;color:var(--mut);font-size:13px;margin:8px 0 4px}
 .chip{display:inline-flex;align-items:center;gap:4px;background:#26282c;border-radius:20px;padding:4px 10px;font-size:13px}
 .log{border-left:3px solid var(--line);padding:4px 10px;margin:8px 0}
 .log small{color:var(--mut)}
+#perm{position:fixed;inset:0;z-index:2500;background:#000a;display:none;align-items:center;justify-content:center;padding:20px}#perm.show{display:flex}#perm .pc{background:var(--card);border-radius:16px;padding:20px;max-width:360px;width:100%;text-align:center}#perm h2{margin:8px 0;font-size:20px}#perm p{color:var(--mut);margin:0 0 14px;text-align:left}
 .toast{pointer-events:none;position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);background:#000d;padding:10px 16px;border-radius:10px;z-index:3000;display:none;max-width:86vw;text-align:center}
 .prowrap{opacity:.55;filter:grayscale(1)}
 /* Iconos de cache en el mapa */
 .leaflet-marker-icon.cmw{pointer-events:none!important}
-.cm{position:relative;width:76px;height:76px;pointer-events:none}
-.cm .b{position:absolute;left:20px;top:20px;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;color:#fff;border:2px solid #fff;box-shadow:0 2px 6px #0009;pointer-events:auto}
+.cm{position:relative;width:88px;height:88px;pointer-events:none}
+.cm .b{position:absolute;left:26px;top:26px;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;color:#fff;border:2px solid #fff;box-shadow:0 2px 6px #0009;pointer-events:auto}
 .cm .b .ti{font-size:22px}
+.far .cm .s{display:none!important}.far .cm .b{transform:scale(.8)}.far .cm.on .s{display:grid!important}.far .cm.on .b{transform:none}
 .cm .s{position:absolute;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;color:#fff;border:2px solid #fff;box-shadow:0 1px 4px #0008;font-size:14px;pointer-events:auto}
 .cm .s .ti{font-size:14px}
-.cm .n{left:26px;top:-2px}.cm .ne{left:52px;top:8px}.cm .se{left:52px;top:44px}.cm .sw2{left:0;top:44px}.cm .nw{left:0;top:8px}
+.cm .n{left:26px;top:-2px}.cm .ne{left:52px;top:8px}.cm .se{left:52px;top:44px}.cm .sw2{left:0;top:44px}.cm .nw{left:0;top:8px}.cm .so{left:26px;top:52px}.cm .plus{position:absolute;right:-10px;bottom:-6px;background:#111;color:#fff;border:1px solid #fff;border-radius:8px;font:700 10px system-ui;padding:0 4px;pointer-events:none}
 /* Menú radial */
 #radial{position:fixed;z-index:1500;width:0;height:0;display:none}
 #radial.show{display:block}
@@ -94,7 +96,7 @@ label{display:block;color:var(--mut);font-size:13px;margin:8px 0 4px}
 .rb.sel{outline:3px solid #fff;outline-offset:2px}
 #ropt{position:fixed;left:10px;right:10px;z-index:1500;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;display:none}
 #ropt.show{display:block}
-#ropt p{margin:0 0 8px;color:var(--mut);font-size:13px}
+#ropt p{margin:0 0 8px;color:var(--mut);font-size:13px}#roptB{flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:4px}#roptB button{flex:0 0 auto;padding:0 12px}
 #ropt button.on{background:#2b1a12;border-color:var(--acc);color:#ffb08a}
 .pal{position:relative;flex:0 0 auto;min-width:64px}.pal input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}.pal .sw3{width:14px;height:14px;border-radius:50%;border:2px solid #fff;display:inline-block}
 .dot{width:16px;height:16px;border-radius:50%;display:inline-block}
@@ -137,8 +139,8 @@ label{display:block;color:var(--mut);font-size:13px;margin:8px 0 4px}
 <div class="drawer" id="drawer"><div class="shade" data-close></div><nav>
   <h2>Cursor GPS</h2>
   <button class="mi" data-open="mine"><i class="ti ti-box"></i>Mis caches</button>
-  <button class="mi" data-open="new"><i class="ti ti-square-plus"></i>Nuevo cache</button>
-  <button class="mi" data-open="import"><i class="ti ti-file-import"></i>Importar GPX</button>
+  <button class="mi pro" data-open="public"><i class="ti ti-world"></i>Caches públicos<span class="tag">PRONTO</span></button>
+  <button class="mi" data-open="zone"><i class="ti ti-map-search"></i>Buscar por zona</button>
   <button class="mi" data-open="diary"><i class="ti ti-notebook"></i>Diario de logs</button>
   <button class="mi" data-open="settings"><i class="ti ti-adjustments"></i>Ajustes</button>
   <button class="mi pro" data-open="icon"><i class="ti ti-user-circle"></i>Icono personalizado<span class="tag">PREMIUM</span></button>
@@ -147,7 +149,8 @@ label{display:block;color:var(--mut);font-size:13px;margin:8px 0 4px}
 
 <div class="sheet" id="sheet"><div class="card" id="sheetC"></div></div>
 <div id="radial"></div>
-<div id="ropt"><p id="roptT"></p><div class="row" id="roptB"></div></div>
+<div id="ropt"><div style="display:flex;align-items:center;gap:8px;margin-bottom:8px"><p id="roptT" style="flex:1;margin:0"></p><button id="roptX" style="flex:0 0 auto;min-height:36px" aria-label="Cerrar"><i class="ti ti-x"></i></button></div><div class="row" id="roptB"></div></div>
+<div id="perm"><div class="pc"><i class="ti ti-map-pin" style="font-size:40px;color:var(--acc)"></i><h2>Activa tu ubicación</h2><p id="permT">La app necesita tu ubicación para mostrarte en el mapa.</p><button id="permB" class="on" style="width:100%"><i class="ti ti-current-location"></i>Activar ubicación</button><button id="permX" style="width:100%;margin-top:8px">Ahora no</button></div></div>
 <div class="toast" id="toast"></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
@@ -197,11 +200,21 @@ L.control.layers(bases,overs,{position:'topright'}).addTo(map);
 map.on('baselayerchange',e=>{curBase=e.layer;fails=0;loaded=0;store.set('base',e.name)});
 map.on('overlayadd overlayremove',()=>store.set('overs',Object.keys(overs).filter(n=>map.hasLayer(overs[n]))));
 
+
+// ---------- Cofre dibujado a medida (3 estados) ----------
+function chestSVG(st,sz){
+  const wood=st==='empty'?['#6d6d6d','#9e9e9e','#8a8a8a','#cfcfcf']:['#8d5a2b','#c98a3d','#b5742f','#f1c40f'];
+  const [bg,lid,body,metal]=wood;let inner;
+  if(st==='closed')inner=`<path d="M18 40 Q18 22 40 22 Q62 22 62 40 Z" fill="${lid}"/><rect x="18" y="40" width="44" height="26" rx="3" fill="${body}"/><rect x="18" y="38" width="44" height="5" fill="${metal}"/><rect x="24" y="22" width="4" height="44" fill="${metal}"/><rect x="52" y="22" width="4" height="44" fill="${metal}"/><rect x="35" y="35" width="10" height="13" rx="2" fill="${metal}"/><circle cx="40" cy="43" r="2" fill="#5a3a1a"/>`;
+  else inner=`<path d="M20 34 L24 16 Q40 10 56 16 L60 34 Z" fill="${lid}"/><rect x="20" y="31" width="40" height="4" fill="${metal}"/>`+(st==='full'?`<circle cx="30" cy="40" r="6" fill="#f7dc6f" stroke="#d4ac0d" stroke-width="1.5"/><circle cx="41" cy="37" r="6" fill="#f7dc6f" stroke="#d4ac0d" stroke-width="1.5"/><circle cx="51" cy="41" r="6" fill="#f7dc6f" stroke="#d4ac0d" stroke-width="1.5"/><path d="M37 42 l4 -4 l4 4 l-4 5 z" fill="#5dade2"/><path d="M14 20 l3 -3 M66 20 l-3 -3 M40 6 v4" stroke="#f7dc6f" stroke-width="3" stroke-linecap="round"/>`:`<rect x="22" y="36" width="36" height="8" fill="#3d3d3d"/>`)+`<rect x="18" y="42" width="44" height="24" rx="3" fill="${body}"/><rect x="18" y="42" width="44" height="5" fill="${metal}"/><rect x="35" y="46" width="10" height="9" rx="2" fill="${metal}"/>`;
+  return `<svg width="${sz}" height="${sz}" viewBox="0 0 80 80" style="display:block"><circle cx="40" cy="40" r="38" fill="${bg}" stroke="#fff" stroke-width="4"/><g transform="translate(0,-4)">${inner}</g></svg>`;
+}
+
 // ---------- Cursor ----------
-const ICONS={arrow:null,dot:'ti-point-filled',walk:'ti-walk',chest:'ti-box',paw:'ti-paw',star:'ti-star'};
+const ICONS={arrow:null,dot:'ti-point-filled',walk:'ti-walk',chest:'chest',paw:'ti-paw',star:'ti-star'};
 function cursorHTML(){
   const c=cfg.iconColor,ic=ICONS[cfg.icon];
-  const center=ic?`<foreignObject x="14" y="14" width="32" height="32"><div xmlns="http://www.w3.org/1999/xhtml" style="width:32px;height:32px;border-radius:50%;background:${c};color:#fff;display:grid;place-items:center;border:2px solid #fff"><i class="ti ${ic}" style="font-size:18px"></i></div></foreignObject>`
+  const center=ic==='chest'?`<svg x="12" y="12" width="36" height="36" viewBox="0 0 80 80">${chestSVG('full',36).replace(/^<svg[^>]*>|<\/svg>$/g,'')}</svg>`:ic?`<foreignObject x="14" y="14" width="32" height="32"><div xmlns="http://www.w3.org/1999/xhtml" style="width:32px;height:32px;border-radius:50%;background:${c};color:#fff;display:grid;place-items:center;border:2px solid #fff"><i class="ti ${ic}" style="font-size:18px"></i></div></foreignObject>`
     :`<circle cx="30" cy="30" r="13" fill="#fff" stroke="#00000044"/><path id="arrowHead" d="M30 19 L38 38 L30 34 L22 38 Z" fill="${c}"/><circle id="noHead" cx="30" cy="30" r="7" fill="${c}"/>`;
   return `<div id="curRot" style="width:60px;height:60px;transition:transform .2s linear"><svg width="60" height="60" viewBox="0 0 60 60" style="overflow:visible"><path id="beam" d="M30 30 L14 2 A32 32 0 0 1 46 2 Z" fill="${c}" opacity=".28"/>${center}</svg></div>`;
 }
@@ -270,9 +283,18 @@ function render(){
 }
 function startGPS(){
   if(!navigator.geolocation){toast('Este navegador no tiene GPS');return}
-  watch=navigator.geolocation.watchPosition(onPos,e=>{toast(e.code===1?'Permiso de ubicación denegado':'Error GPS: '+e.message)},{enableHighAccuracy:true,maximumAge:0,timeout:20000});
+  watch=navigator.geolocation.watchPosition(p=>{gotFix=true;$('perm').classList.remove('show');onPos(p)},e=>{if(e.code===1)showPerm('denied');else toast('Error GPS: '+e.message)},{enableHighAccuracy:true,maximumAge:0,timeout:20000});
   $('bStart').classList.add('on');
 }
+let gotFix=false;
+async function permState(){try{return (await navigator.permissions.query({name:'geolocation'})).state}catch(e){return 'unknown'}}
+const PERM_TXT={prompt:'La app necesita tu ubicación para mostrarte en el mapa. Toca el botón y elige "Permitir".',
+  denied:'La ubicación está bloqueada para esta app y el navegador no deja volver a preguntar.<br><br><b>Android:</b> mantén pulsado el icono de la app → Información de la app → Permisos → Ubicación → Permitir, con "ubicación precisa" activada.<br><b>En Chrome:</b> icono a la izquierda de la dirección → Permisos → Ubicación.<br><br>Después cierra la app del todo y ábrela otra vez.',
+  granted:'El permiso está concedido pero aún no llega señal. Comprueba que la ubicación del móvil está activada y sal a un sitio abierto.',
+  unknown:'Toca el botón para pedir la ubicación.'};
+async function showPerm(st){st=st||await permState();$('permT').innerHTML=PERM_TXT[st]||PERM_TXT.unknown;$('permB').style.display=st==='denied'?'none':'';$('perm').classList.add('show')}
+$('permB').onclick=()=>{$('permT').textContent='Pidiendo ubicación…';navigator.geolocation.getCurrentPosition(p=>{gotFix=true;$('perm').classList.remove('show');onPos(p);if(watch==null)startGPS();else{stopGPS();startGPS()}},e=>showPerm(e.code===1?'denied':'granted'),{enableHighAccuracy:true,timeout:20000,maximumAge:0})};
+$('permX').onclick=()=>$('perm').classList.remove('show');
 function stopGPS(){if(watch!=null)navigator.geolocation.clearWatch(watch);watch=null;$('bStart').classList.remove('on')}
 $('bStart').onclick=()=>watch==null?startGPS():stopGPS();
 
@@ -318,40 +340,54 @@ $('bAvg').onclick=()=>{
 };
 
 // ---------- Caches ----------
+const CONT=[['bug','ti-bug','#27ae60','Trackable'],['coin','ti-coin','#d4ac0d','Monedas'],['gift','ti-gift','#e84393','Regalo'],['jewel','ti-diamond','#00a8cc','Joyas'],['crown','ti-crown','#f39c12','Especial'],['key','ti-key','#7f8c8d','Llave'],['trophy','ti-trophy','#f1c40f','Trofeo'],['toy','ti-puzzle','#9b59b6','Juguetes'],['cards','ti-cards','#e74c3c','Cromos'],['map','ti-map-2','#16a085','Mapa'],['ticket','ti-ticket','#2e86de','Vales'],['box','ti-box','#8d6e63','Otros']];
 const CATS=[
  {k:'estado',n:'Estado',c:'#f39c12',i:'ti-mood-smile',o:[['sad','ti-mood-sad','Mal'],['meh','ti-mood-empty','Normal'],['happy','ti-mood-smile','Genial']]},
- {k:'dif',n:'Dificultad',c:'#27ae60',i:'ti-traffic-lights',o:[['g','dot:#3ccf4a','Fácil'],['a','dot:#f2a516','Media'],['r','dot:#e5413b','Difícil']]},
- {k:'pub',n:'Para quién',c:'#e84393',i:'ti-users',o:[['kid','ti-mood-kid','Niños'],['fam','ti-users','Familia'],['adult','ti-user','Adultos']]},
- {k:'tes',n:'Tesoro',c:'#d4ac0d',i:'ti-gift',o:[['empty','ti-box','Vacío'],['full','ti-gift','Con cosas']]},
- {k:'libreta',n:'Libreta',c:'#2e86de',m:1,i:'ti-notebook',o:[['room','ti-notebook','Hay sitio'],['fullbook','ti-notebook-off','Llena'],['pen','ti-pencil','Con lápiz']]},
+ {k:'dif',n:'Dificultad para encontrarlo',c:'#27ae60',i:'ti-binoculars',o:[['g','bin:#2ecc40','Fácil'],['a','bin:#f5a623','Media'],['r','bin:#e74c3c','Difícil']]},
+ {k:'pub',n:'Para quién',c:'#e84393',i:'ti-users',o:[['kid','ti-mood-kid','Niños'],['fam','ti-users','Familia'],['adult','ti-user','Adultos'],['dog:yes','ti-dog','Con perro'],['dog:no','ti-paw-off','Sin perro']]},
+ {k:'tes',n:'Tesoro',c:'#8d5a2b',i:'chest:closed',o:[['closed','chest:closed','Sin revisar'],['full','chest:full','Con tesoro'],['empty','chest:empty','Vacío']]},
+ {k:'cont',n:'Qué hay dentro',c:'#d4ac0d',m:1,i:'ti-coins',o:CONT.map(x=>[x[0],x[1],x[3]])},
+ {k:'libreta',n:'Libreta',c:'#2e86de',m:1,i:'ti-notebook',o:[['room','ti-notebook','Hay sitio'],['fullbook','ti-notebook-off','Llena'],['pen','ti-pencil','Con lápiz'],['ruinedbook','ti-book-off','Destrozada'],['nobook','ti-ban','No hay']]},
  {k:'dan',n:'Daños',c:'#c0392b',i:'ti-tool',o:[['ok','ti-circle-check','Bien'],['wet','ti-droplet','Mojado'],['broken','ti-tool','Roto'],['ruined','ti-trash','Destrozado']]}
 ];
-const OPTC={'ti-mood-sad':'#e74c3c','ti-mood-empty':'#f5a623','ti-mood-smile':'#2ecc40','ti-mood-kid':'#e84393','ti-users':'#9b59b6','ti-user':'#7f8fa6','ti-box':'#a0a4a8','ti-gift':'#f1c40f','ti-notebook':'#2e86de','ti-notebook-off':'#e67e22','ti-pencil':'#16a085','ti-circle-check':'#2ecc40','ti-droplet':'#3498db','ti-tool':'#e74c3c','ti-trash':'#c0392b'};
-const optIcon=v=>v.startsWith('dot:')?`<span class="dot" style="background:${v.slice(4)}"></span>`:`<i class="ti ${v}" style="color:${OPTC[v]||'inherit'};font-size:22px"></i>`;
+const OPTC={'ti-mood-sad':'#a01818','ti-mood-empty':'#1e8e3e','ti-mood-smile':'#ff5a00','ti-mood-kid':'#e84393','ti-users':'#9b59b6','ti-user':'#7f8fa6','ti-box':'#a0a4a8','ti-gift':'#f1c40f','ti-notebook':'#2e86de','ti-notebook-off':'#e67e22','ti-pencil':'#16a085','ti-book-off':'#c0392b','ti-dog':'#8d5a2b','ti-paw-off':'#7f8c8d','ti-ban':'#e74c3c','ti-circle-check':'#2ecc40','ti-droplet':'#3498db','ti-tool':'#e74c3c','ti-trash':'#c0392b'};
+CONT.forEach(x=>OPTC[x[1]]=OPTC[x[1]]||x[2]);
+const optIcon=v=>v.startsWith('bin:')?`<i class="ti ti-binoculars" style="color:${v.slice(4)};font-size:22px"></i>`:v.startsWith('chest:')?chestSVG(v.slice(6),26):v.startsWith('dot:')?`<span class="dot" style="background:${v.slice(4)}"></span>`:`<i class="ti ${v}" style="color:${OPTC[v]||'inherit'};font-size:22px"></i>`;
 let caches=store.get('caches',[]).map((c,i)=>Object.assign({id:c.id||Date.now()+i,notes:'',hint:'',attrs:{},logs:[]},c));
-caches.forEach(c=>{c.attrs=Object.assign({libreta:[]},c.attrs||{});c.logs=c.logs||[]});
+caches.forEach(c=>{c.attrs=Object.assign({libreta:[],cont:[]},c.attrs||{});c.logs=c.logs||[]});
 const saveC=()=>store.set('caches',caches);
 const byId=id=>caches.find(c=>c.id===id);
-const layer=L.layerGroup().addTo(map);
-const SLOT=(cls,bg,ic)=>`<span class="s ${cls}" style="background:${bg}">${ic?`<i class="ti ${ic}"></i>`:''}</span>`;
+const layer=L.layerGroup().addTo(map),zoneLayer=L.layerGroup().addTo(map);
+const MW=88,MC=44,MR=34,FAR_Z=16;let selId=null;
+function zoomCls(){map.getContainer().classList.toggle('far',map.getZoom()<FAR_Z)}
+map.on('zoomend',zoomCls);zoomCls();
+function select(id){if(selId===id)return;selId=id;drawCaches()}
+map.on('click',()=>{if(selId!=null&&!$('radial').classList.contains('show')){selId=null;drawCaches()}});
+function badge(j,inner,bg){const a=(-90+j*360/CATS.length)*Math.PI/180,x=MC+Math.cos(a)*MR-12,y=MC+Math.sin(a)*MR-12;return `<span class="s" style="left:${x.toFixed(1)}px;top:${y.toFixed(1)}px;${bg?'background:'+bg:'background:none;border:0;box-shadow:none'}">${inner}</span>`}
+const ti=ic=>`<i class="ti ${ic}"></i>`;
 function markerHTML(c){
-  const a=c.attrs,bg=a.estado==='sad'?'#c0392b':a.estado==='meh'?'#d68910':a.estado==='happy'?'#27ae60':'#2e7d32';
+  const a=c.attrs,bg=a.estado==='sad'?'#7b1010':a.estado==='meh'?'#1e8e3e':a.estado==='happy'?'#ff5a00':'#3a5f3a';
   const found=c.logs.some(l=>l.type==='found');
   let h='';
-  if(a.dif)h+=SLOT('nw',{g:'#2ecc40',a:'#f5a623',r:'#e74c3c'}[a.dif],'ti-traffic-lights');
-  if(a.pub)h+=SLOT('n',{kid:'#e84393',fam:'#9b59b6',adult:'#34495e'}[a.pub],{kid:'ti-mood-kid',fam:'ti-users',adult:'ti-user'}[a.pub]);
-  if(a.tes==='full')h+=SLOT('ne','#f1c40f','ti-gift');
-  if(a.dan&&a.dan!=='ok')h+=SLOT('se',a.dan==='wet'?'#2980b9':'#c0392b',{wet:'ti-droplet',broken:'ti-tool',ruined:'ti-trash'}[a.dan]);
-  const lb=a.libreta||[];
-  if(lb.includes('fullbook'))h+=SLOT('sw2','#e67e22','ti-notebook-off');else if(lb.includes('pen'))h+=SLOT('sw2','#16a085','ti-pencil');
-  return `<div class="cm"><div class="b" style="background:${bg}"><i class="ti ${found?'ti-check':'ti-box'}"></i></div>${h}</div>`;
+  CATS.forEach((k,j)=>{
+    const v=a[k.k];
+    if(k.k==='estado'&&v)h+=badge(j,ti({sad:'ti-mood-sad',meh:'ti-mood-empty',happy:'ti-mood-smile'}[v]),{sad:'#7b1010',meh:'#1e8e3e',happy:'#ff5a00'}[v]);
+    if(k.k==='dif'&&v)h+=badge(j,ti('ti-binoculars'),{g:'#2ecc40',a:'#f5a623',r:'#e74c3c'}[v]);
+    if(k.k==='pub'&&(v||a.dog)){const dg=a.dog?`<b class="plus" style="background:${a.dog==='yes'?'#8d5a2b':'#555'}"><i class="ti ${a.dog==='yes'?'ti-dog':'ti-paw-off'}" style="font-size:10px"></i></b>`:'';
+      h+=v?badge(j,ti({kid:'ti-mood-kid',fam:'ti-users',adult:'ti-user'}[v])+dg,{kid:'#e84393',fam:'#9b59b6',adult:'#34495e'}[v]):badge(j,ti(a.dog==='yes'?'ti-dog':'ti-paw-off'),a.dog==='yes'?'#8d5a2b':'#7f8c8d')}
+    if(k.k==='tes'&&v)h+=badge(j,chestSVG(v,26));
+    if(k.k==='cont'&&v&&v.length){const f=CONT.find(x=>x[0]===(v.includes('bug')?'bug':v[0]));h+=badge(j,ti(f[1])+(v.length>1?`<b class="plus">+${v.length-1}</b>`:''),f[2])}
+    if(k.k==='libreta'&&v&&v.length){const o=v.includes('nobook')?['ti-ban','#7f1d1d']:v.includes('ruinedbook')?['ti-book-off','#c0392b']:v.includes('fullbook')?['ti-notebook-off','#e67e22']:v.includes('room')?['ti-notebook','#2e86de']:['ti-pencil','#16a085'];h+=badge(j,ti(o[0]),o[1])}
+    if(k.k==='dan'&&v&&v!=='ok')h+=badge(j,ti({wet:'ti-droplet',broken:'ti-tool',ruined:'ti-trash'}[v]),v==='wet'?'#2980b9':'#c0392b');
+  });
+  return `<div class="cm${c.id===selId?' on':''}"><div class="b" style="background:${bg}"><i class="ti ${found?'ti-check':'ti-box'}"></i></div>${h}</div>`;
 }
 function drawCaches(){
   layer.clearLayers();
   caches.forEach(c=>{
-    const m=L.marker([c.lat,c.lng],{icon:L.divIcon({className:'cmw',html:markerHTML(c),iconSize:[76,76],iconAnchor:[38,38]})}).addTo(layer);
+    const m=L.marker([c.lat,c.lng],{icon:L.divIcon({className:'cmw',html:markerHTML(c),iconSize:[88,88],iconAnchor:[44,44]})}).addTo(layer);
     let tmr=null;
-    m.on('click',e=>{L.DomEvent.stopPropagation(e);if(tmr){clearTimeout(tmr);tmr=null;openRadial(c.id)}else tmr=setTimeout(()=>{tmr=null;showCache(c.id)},320)});
+    m.on('click',e=>{L.DomEvent.stopPropagation(e);if(tmr){clearTimeout(tmr);tmr=null;select(c.id);openRadial(c.id)}else tmr=setTimeout(()=>{tmr=null;select(c.id);showCache(c.id)},320)});
     m.on('dblclick',e=>L.DomEvent.stopPropagation(e));
   });
   saveC();updNav();
@@ -362,9 +398,9 @@ let rId=null,rCat=null;
 function openRadial(id){
   rId=id;const c=byId(id),p=map.latLngToContainerPoint([c.lat,c.lng]),R0=$('radial');
   R0.style.left=p.x+'px';R0.style.top=p.y+'px';
-  R0.innerHTML=CATS.map((k,j)=>`<button class="rb" data-j="${j}" aria-label="${k.n}" style="background:${k.c}"><i class="ti ${k.i}"></i></button>`).join('');
+  R0.innerHTML=CATS.map((k,j)=>`<button class="rb" data-j="${j}" aria-label="${k.n}" style="background:${k.c}">${k.i.startsWith('chest:')?chestSVG('closed',40):`<i class="ti ${k.i}"></i>`}</button>`).join('');
   R0.classList.add('show');R0.classList.remove('open');
-  requestAnimationFrame(()=>requestAnimationFrame(()=>{R0.classList.add('open');R0.querySelectorAll('.rb').forEach((b,j)=>{const a=-Math.PI/2+j*2*Math.PI/CATS.length;b.style.transform=`translate(${Math.cos(a)*80}px,${Math.sin(a)*80}px) scale(1)`})}));
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{R0.classList.add('open');R0.querySelectorAll('.rb').forEach((b,j)=>{const a=-Math.PI/2+j*2*Math.PI/CATS.length;b.style.transform=`translate(${Math.cos(a)*88}px,${Math.sin(a)*88}px) scale(1)`})}));
   const ro=$('ropt');if(p.y>innerHeight/2){ro.style.top='calc(env(safe-area-inset-top) + 96px)';ro.style.bottom='auto'}else{ro.style.top='auto';ro.style.bottom='calc(env(safe-area-inset-bottom) + 150px)'}
   if(navigator.vibrate)navigator.vibrate(15);
   pickCat(null);
@@ -375,15 +411,17 @@ function pickCat(j){
   if(j==null){$('ropt').classList.remove('show');return}
   const k=CATS[j],a=byId(rId).attrs;
   $('roptT').textContent=k.n+(k.m?' · puedes marcar varias':'');
-  $('roptB').innerHTML=k.o.map(([v,ic,t])=>{const on=k.m?(a[k.k]||[]).includes(v):a[k.k]===v;return `<button class="${on?'on':''}" data-v="${v}">${optIcon(ic)}${t}</button>`}).join('')+`<button data-close style="flex:0 0 auto" aria-label="Cerrar"><i class="ti ti-x"></i></button>`;
+  $('roptB').innerHTML=k.o.map(([v,ic,t])=>{const on=v.startsWith('dog:')?a.dog===v.slice(4):k.m?(a[k.k]||[]).includes(v):a[k.k]===v;return `<button class="${on?'on':''}" data-v="${v}">${optIcon(ic)}${t}</button>`}).join('')+'';
   $('ropt').classList.add('show');
 }
 $('radial').onclick=e=>{const b=e.target.closest('.rb');if(b)pickCat(+b.dataset.j)};
+$('roptX').onclick=()=>closeRadial();
 $('roptB').onclick=e=>{
   const b=e.target.closest('button');if(!b)return;
   if(b.hasAttribute('data-close')){closeRadial();return}
   const k=CATS[rCat],c=byId(rId),v=b.dataset.v;
-  if(k.m){const arr=c.attrs[k.k]=c.attrs[k.k]||[];const i=arr.indexOf(v);i<0?arr.push(v):arr.splice(i,1)}else c.attrs[k.k]=c.attrs[k.k]===v?null:v;
+  if(v.startsWith('dog:')){const d=v.slice(4);c.attrs.dog=c.attrs.dog===d?null:d}
+  else if(k.m){const arr=c.attrs[k.k]=c.attrs[k.k]||[];const i=arr.indexOf(v);i<0?arr.push(v):arr.splice(i,1)}else c.attrs[k.k]=c.attrs[k.k]===v?null:v;
   const keep=rId;drawCaches();rId=keep;pickCat(rCat);
 };
 map.on('click zoomstart',closeRadial);
@@ -399,7 +437,7 @@ $('bNew').onclick=()=>VIEWS.new();
 const head=(ic,t)=>`<h2><i class="ti ${ic}"></i>${t}<button data-x style="margin-left:auto;flex:0 0 auto;min-height:40px" aria-label="Cerrar"><i class="ti ti-x"></i></button></h2>`;
 const VIEWS={
   mine(){
-    openSheet(head('ti-box','Mis caches')+`<p class="hint">Toca uno para ver su ficha. En el mapa: un toque abre la ficha, dos toques abren la valoración rápida.</p><div class="list">${caches.length?caches.map(c=>`<div><span>${esc(c.name)}<br><small class="hint">${esc(fmt(c.lat,c.lng))}${cur?' · '+fmtD(dist(cur.lat,cur.lng,c.lat,c.lng)):''}${c.logs.some(l=>l.type==='found')?' · encontrado':''}</small></span><button data-go="${c.id}"><i class="ti ti-navigation"></i></button><button data-show="${c.id}"><i class="ti ti-pencil"></i></button></div>`).join(''):'<p class="hint">Aún no tienes caches. Añade uno con + Cache.</p>'}</div>`);
+    openSheet(head('ti-box','Mis caches')+`<div class="row" style="margin-bottom:8px"><button data-view="new" class="on"><i class="ti ti-square-plus"></i>Nuevo</button><button data-view="import"><i class="ti ti-file-import"></i>Importar GPX</button></div><p class="hint">Toca uno para ver su ficha. En el mapa: un toque abre la ficha, dos toques abren la valoración rápida.</p><div class="list">${caches.length?caches.map(c=>`<div><span>${esc(c.name)}<br><small class="hint">${esc(fmt(c.lat,c.lng))}${cur?' · '+fmtD(dist(cur.lat,cur.lng,c.lat,c.lng)):''}${c.logs.some(l=>l.type==='found')?' · encontrado':''}</small></span><button data-go="${c.id}"><i class="ti ti-navigation"></i></button><button data-show="${c.id}"><i class="ti ti-pencil"></i></button></div>`).join(''):'<p class="hint">Aún no tienes caches. Añade uno con + Cache.</p>'}</div>`);
   },
   new(pre){
     openSheet(head('ti-square-plus','Nuevo cache')+`<label>Nombre o código GC</label><input type="text" id="nName"><label>Coordenadas</label><input type="text" id="nCoord" placeholder="N 40° 54,398' W 3° 58,553'"><p class="hint">Puedes pegar el texto de la ficha: se leen las coordenadas y el código GC.</p>
@@ -411,6 +449,28 @@ const VIEWS={
   import(){
     openSheet(head('ti-file-import','Importar GPX')+`<p class="hint">Pocket Query, descarga de una ficha o GSAK. Se guardan nombre, pista, tipo, dificultad y terreno.</p><input type="file" id="gpx" accept=".gpx,.xml,application/gpx+xml">`);
     $('gpx').onchange=importGPX;
+  },
+  public(){
+    openSheet(head('ti-world','Caches públicos')+`<p class="hint"><span class="tag">PRONTO</span></p><p>Aquí verás los caches que compartan otras personas, con sus valoraciones y logs. Todos visibles para todos. Necesita la base de datos compartida, así que llegará más adelante.</p>`);
+  },
+  zone(){
+    openSheet(head('ti-map-search','Buscar por zona')+`<label>Pueblo, ciudad, paraje o dirección</label><input type="text" id="zq" placeholder="Simancas, Valladolid"><button id="zGo" class="on" style="width:100%"><i class="ti ti-search"></i>Buscar</button>
+    <div id="zRes" class="list"></div>
+    <label>Radio: <b id="zRv">3 km</b></label><input type="range" id="zR" min="1" max="25" value="3">
+    <div class="row"><button id="zMap"><i class="ti ti-map"></i>Caches en esta zona del mapa</button><button id="zMe"><i class="ti ti-current-location"></i>Cerca de mí</button></div>
+    <div id="zList" class="list" style="margin-top:8px"></div>`);
+    const listNear=(la,lo,label)=>{const r=$('zR').value*1000;const near=caches.map(c=>({c,d:dist(la,lo,c.lat,c.lng)})).filter(x=>x.d<=r).sort((a,b)=>a.d-b.d);
+      $('zList').innerHTML=`<p class="hint">${near.length} caches a menos de ${$('zR').value} km de ${esc(label)}</p>`+near.map(x=>`<div><span>${esc(x.c.name)}<br><small class="hint">${fmtD(x.d)}</small></span><button data-go="${x.c.id}"><i class="ti ti-navigation"></i></button><button data-show="${x.c.id}"><i class="ti ti-pencil"></i></button></div>`).join('');
+      L.circle([la,lo],{radius:r,color:'#2e86de',weight:1,fillOpacity:.05,interactive:false}).addTo(zoneLayer.clearLayers());map.fitBounds(L.latLng(la,lo).toBounds(r*2))};
+    $('zR').oninput=e=>$('zRv').textContent=e.target.value+' km';
+    $('zMe').onclick=()=>{if(!cur){toast('Sin posición todavía');return}listNear(cur.lat,cur.lng,'tu posición')};
+    $('zMap').onclick=()=>{const c=map.getCenter();listNear(c.lat,c.lng,'el centro del mapa')};
+    const go=async()=>{const q=$('zq').value.trim();if(!q)return;$('zRes').innerHTML='<p class="hint">Buscando…</p>';
+      try{const r=await fetch('https://nominatim.openstreetmap.org/search?format=json&limit=6&accept-language=es&q='+encodeURIComponent(q));const d=await r.json();
+        $('zRes').innerHTML=d.length?d.map((x,i)=>`<div><span>${esc(x.display_name)}</span><button data-z="${i}"><i class="ti ti-map-pin"></i></button></div>`).join(''):'<p class="hint">No encuentro ese sitio.</p>';
+        $('zRes').onclick=e=>{const b=e.target.closest('[data-z]');if(!b)return;const x=d[+b.dataset.z];follow=false;$('bFollow').classList.remove('on');$('zRes').innerHTML='';listNear(+x.lat,+x.lon,x.display_name.split(',')[0])}}
+      catch(e){$('zRes').innerHTML='<p class="hint">Sin conexión con el buscador. Prueba en un rato.</p>'}};
+    $('zGo').onclick=go;$('zq').onkeydown=e=>{if(e.key==='Enter')go()};
   },
   diary(){
     const all=caches.flatMap(c=>c.logs.map(l=>({...l,c}))).sort((a,b)=>b.ts-a.ts);
@@ -454,7 +514,7 @@ const VIEWS={
   },
   icon(){
     openSheet(head('ti-user-circle','Icono personalizado')+`<p class="hint"><span class="tag">PREMIUM</span> Abierto para pruebas.</p><div class="prowrap" id="pw"></div>
-    <div class="row" id="icRow">${Object.entries(ICONS).map(([k,v])=>`<button data-ic="${k}" class="${cfg.icon===k?'on':''}" style="flex:0 0 64px">${v?`<i class="ti ${v}"></i>`:'<i class="ti ti-navigation-filled"></i>'}</button>`).join('')}</div>
+    <div class="row" id="icRow">${Object.entries(ICONS).map(([k,v])=>`<button data-ic="${k}" class="${cfg.icon===k?'on':''}" style="flex:0 0 64px">${v==='chest'?chestSVG('full',30):v?`<i class="ti ${v}"></i>`:'<i class="ti ti-navigation-filled"></i>'}</button>`).join('')}</div>
     <div class="sw" style="margin-top:10px"><span>Color del cursor</span><label class="pal" style="margin:0"><button tabindex="-1" style="pointer-events:none"><i class="ti ti-palette"></i><span class="sw3" id="swIc" style="background:${cfg.iconColor}"></span></button><input type="color" id="icCol" value="${cfg.iconColor}" aria-label="Color del cursor"></label></div>`);
     $('icRow').onclick=e=>{const b=e.target.closest('[data-ic]');if(!b)return;cfg.icon=b.dataset.ic;saveCfg();refreshCursor();$('icRow').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))};
     $('icCol').oninput=e=>{cfg.iconColor=e.target.value;$('swIc').style.background=e.target.value;saveCfg();refreshCursor()};
@@ -469,13 +529,13 @@ SC.addEventListener('click',e=>{
   const g=e.target.closest('[data-go]');if(g){closeSheet();go(+g.dataset.go)}
   const s=e.target.closest('[data-show]');if(s)showCache(+s.dataset.show);
 });
-function addCache(name,lat,lng,extra){const c=Object.assign({id:Date.now()+Math.floor(Math.random()*1000),name,lat,lng,notes:'',hint:'',attrs:{libreta:[]},logs:[]},extra||{});caches.push(c);drawCaches();if(!extra){closeSheet();toast('Cache añadido');go(c.id)}return c}
+function addCache(name,lat,lng,extra){const c=Object.assign({id:Date.now()+Math.floor(Math.random()*1000),name,lat,lng,notes:'',hint:'',attrs:{libreta:[],cont:[]},logs:[]},extra||{});caches.push(c);drawCaches();if(!extra){closeSheet();toast('Cache añadido');go(c.id)}return c}
 
 // ---------- Ficha del cache + log ----------
 const LT={found:'Encontrado',dnf:'No encontrado',note:'Nota'};
 function showCache(id){
   closeRadial();const c=byId(id);if(!c)return;const a=c.attrs;
-  const chips=CATS.flatMap(k=>{const vals=k.m?(a[k.k]||[]):(a[k.k]?[a[k.k]]:[]);return vals.map(v=>{const o=k.o.find(x=>x[0]===v);return o?`<span class="chip">${optIcon(o[1])}${o[2]}</span>`:''})}).join('');
+  const chips=CATS.flatMap(k=>{const vals=(k.m?(a[k.k]||[]):(a[k.k]?[a[k.k]]:[])).concat(k.k==='pub'&&a.dog?['dog:'+a.dog]:[]);return vals.map(v=>{const o=k.o.find(x=>x[0]===v);return o?`<span class="chip">${optIcon(o[1])}${o[2]}</span>`:''})}).join('');
   openSheet(head('ti-box',esc(c.name))+`
     <div class="hint">${esc(fmt(c.lat,c.lng))}${cur?' · a '+fmtD(dist(cur.lat,cur.lng,c.lat,c.lng)):''}${c.type?' · '+esc(c.type):''}${c.d?' · D'+esc(c.d)+'/T'+esc(c.t):''}</div>
     <div class="badges">${chips||'<span class="hint">Sin valorar. Toca dos veces el cache en el mapa para valorarlo.</span>'}</div>
@@ -542,12 +602,14 @@ async function wake(){
 }
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&cfg.wake)wake()});
 function copy(t){try{navigator.clipboard.writeText(t).then(()=>toast('Copiado'),()=>toast(t))}catch(e){toast(t)}}
-$('coord').onclick=()=>{if(cur)copy(fmt(cur.lat,cur.lng))};
+$('coord').onclick=()=>{if(cur)copy(fmt(cur.lat,cur.lng));else showPerm()};
 
 setKmLabel();drawCaches();updHead();
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 if(!window.isSecureContext)$('coord').textContent='GPS bloqueado: abre la app desde un enlace https://';
-else{startGPS();if(cfg.wake)wake()}
+else{startGPS();if(cfg.wake)wake();
+  permState().then(st=>{if(st!=='granted')showPerm(st)});
+  setTimeout(()=>{if(!gotFix&&!$('perm').classList.contains('show'))showPerm()},8000)}
 }
 </script>
 </body>
