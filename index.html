@@ -95,10 +95,10 @@ label{display:block;color:var(--mut);font-size:13px;margin:8px 0 4px}
 .cm .b{position:absolute;left:26px;top:26px;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;color:#fff;border:2px solid #fff;box-shadow:0 2px 6px #0009;pointer-events:auto}
 .cm .b .ti{font-size:22px}
 .far .cm.rev .b,.cm.rev .s{border-color:#000!important}.cm.rev .b{border-width:3px}
-.cm .s{display:none!important}.far .cm .b{transform:scale(.8)}.far .cm.on .s{display:grid!important}.far .cm.on .b{transform:none}
+.far .cm .s{display:none!important}.far .cm .b{transform:scale(.8)}.cm.on .s{display:grid!important}.far .cm.on .b{transform:none}
 .cm .s{position:absolute;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;color:#fff;border:2px solid #fff;box-shadow:0 1px 4px #0008;font-size:14px;pointer-events:auto}
 .cm .s .ti{font-size:14px}
-.cm .n{left:26px;top:-2px}.cm .ne{left:52px;top:8px}.cm .se{left:52px;top:44px}.cm .sw2{left:0;top:44px}.cm .nw{left:0;top:8px}.cm .so{left:26px;top:52px}.cm .plus{position:absolute;right:-10px;bottom:-6px;background:#111;color:#fff;border:1px solid #fff;border-radius:8px;font:700 10px system-ui;padding:0 4px;pointer-events:none}
+.cm .n{left:26px;top:-2px}.cm .ne{left:52px;top:8px}.cm .se{left:52px;top:44px}.cm .sw2{left:0;top:44px}.cm .nw{left:0;top:8px}.cm .so{left:26px;top:52px}.cm .plus{position:absolute;right:-8px;bottom:-6px;min-width:16px;height:16px;display:grid;place-items:center;background:#111;color:#fff;border:1.5px solid #fff;border-radius:8px;font:800 9px system-ui;padding:0 3px;pointer-events:none;box-shadow:0 1px 3px #0009}
 /* Menú radial */
 #radial{position:fixed;z-index:1500;width:0;height:0;display:none}
 #radial.show{display:block}
@@ -109,7 +109,7 @@ label{display:block;color:var(--mut);font-size:13px;margin:8px 0 4px}
 .rb.sel{outline:3px solid #fff;outline-offset:2px}
 #ropt{position:fixed;left:10px;right:10px;max-height:46vh;overflow:auto;z-index:1500;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;display:none}
 #ropt.show{display:block}
-#ropt p{margin:0 0 8px;color:var(--mut);font-size:13px}#roptB{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}#roptB button{padding:4px 2px;font-size:12px;flex-direction:column;gap:2px;min-height:56px;text-align:center;line-height:1.1}
+#ropt p{margin:0 0 8px;color:var(--mut);font-size:13px}#roptB{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}#roptB button{padding:6px 3px;font-size:13px;flex-direction:column;gap:3px;min-height:84px;text-align:center;line-height:1.15}#roptB button .ti{font-size:26px!important}#roptB small{font:500 10.5px/1.15 system-ui;color:var(--mut)}#roptB button.on small{color:#ffb08a;opacity:.85}
 #ropt button.on{background:#2b1a12;border-color:var(--acc);color:#ffb08a}
 .pal{position:relative;flex:0 0 auto;min-width:64px}.pal input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}.pal .sw3{width:14px;height:14px;border-radius:50%;border:2px solid #fff;display:inline-block}
 .dot{width:16px;height:16px;border-radius:50%;display:inline-block}
@@ -357,7 +357,7 @@ else compassOn(true);
 
 // ---------- Seguir / centrar / modo preciso ----------
 $('bCenter').onclick=()=>{if(!cur){toast('Esperando GPS…');return}follow=true;$('bCenter').classList.add('on');map.setView([cur.lat,cur.lng],Math.max(map.getZoom(),19))};
-map.on('dragstart',()=>{follow=false;$('bCenter').classList.remove('on');closeRadial()});
+map.on('dragstart',()=>{follow=false;$('bCenter').classList.remove('on')});
 $('bAvg').onclick=()=>{
   if(avg){const n=avg.n;if(n){const la=avg.la/avg.w,lo=avg.lo/avg.w;copy(fmt(la,lo));L.circleMarker([la,lo],{radius:6,color:'#3ccf7a',fillOpacity:1}).addTo(map).bindPopup('Promedio de '+n+' lecturas<br>'+esc(fmt(la,lo)))}
     avg=null;$('bAvg').classList.remove('on');$('avgIc').className='ti ti-target';render();return}
@@ -365,16 +365,16 @@ $('bAvg').onclick=()=>{
 };
 
 // ---------- Caches ----------
-const CONT=[['bug','ti-tag','#27ae60','Trackable'],['gift','ti-shopping-bag','#e84393','Objetos varios'],['jewel','ti-diamond','#00a8cc','Adornos'],['crown','ti-crown','#f39c12','Especial'],['key','ti-key','#7f8c8d','Llave'],['trophy','ti-trophy','#f1c40f','Trofeo'],['toy','ti-puzzle','#9b59b6','Juguetes'],['map','ti-map-2','#16a085','Mapa'],['cards','ti-cards','#2e86de','Coleccionables']];
-const SHORT={estado:'Estado',dif:'Dificultad',pub:'Para quién',tes:'Tesoro',cont:'Dentro',libreta:'Libreta',dan:'Daños'};
+const CONT=[['bug','ti-tag','#27ae60','Trackable','Chapa o moneda viajera'],['gift','ti-shopping-bag','#e84393','Objetos varios','Cosillas variadas'],['jewel','ti-diamond','#00a8cc','Adornos','Joyas, piedras, abalorios'],['crown','ti-crown','#f39c12','Especial','Algo único o valioso'],['key','ti-key','#7f8c8d','Llave','Llave o candado'],['trophy','ti-trophy','#f1c40f','Trofeo','Premio o medalla'],['toy','ti-puzzle','#9b59b6','Juguetes','Muñecos, cochecitos…'],['map','ti-map-2','#16a085','Mapa','Mapa o pista a otro sitio'],['cards','ti-cards','#2e86de','Coleccionables','Cromos, cartas, chapas']];
+const SHORT={estado:'Estado',dif:'Dificultad',pub:'Público',tes:'Tesoro',cont:'Dentro',libreta:'Libreta',dan:'Daños'};
 const CATS=[
- {k:'estado',n:'Estado',c:'#f39c12',i:'ti-mood-smile',o:[['sad','ti-mood-sad','Mal'],['meh','ti-mood-empty','Normal'],['happy','ti-mood-smile','Genial']]},
- {k:'dif',n:'Dificultad para encontrarlo',c:'#27ae60',i:'ti-search',o:[['g','bin:#2ecc40','Fácil'],['a','bin:#f5a623','Media'],['r','bin:#e74c3c','Difícil']]},
- {k:'pub',n:'Para quién',c:'#e84393',i:'ti-users',o:[['kid','ti-mood-kid','Niños'],['fam','ti-users','Familia'],['adult','ti-user','Adultos'],['dog:yes','ti-dog','Con perro'],['dog:no','ti-paw-off','Sin perro']]},
- {k:'tes',n:'Tesoro',c:'#8d5a2b',i:'chest:closed',o:[['closed','chest:closed','Sin revisar'],['full','chest:full','Con tesoro'],['empty','chest:empty','Vacío'],['size:micro','sz:6','Micro'],['size:small','sz:10','Pequeño'],['size:regular','sz:14','Estándar'],['size:large','sz:19','Grande']]},
- {k:'cont',n:'Qué hay dentro',c:'#d4ac0d',m:1,i:'ti-shopping-bag',o:CONT.map(x=>[x[0],x[1],x[3]])},
- {k:'libreta',n:'Libreta',c:'#2e86de',m:1,i:'ti-notebook',o:[['room','ti-notebook','Hay sitio'],['fullbook','ti-notebook-off','Llena'],['pen','ti-pencil','Con lápiz'],['ruinedbook','ti-book-off','Destrozada'],['nobook','ti-ban','No hay']]},
- {k:'dan',n:'Daños',c:'#c0392b',i:'ti-tool',o:[['ok','ti-circle-check','Bien'],['wet','ti-droplet','Mojado'],['broken','ti-tool','Roto'],['ruined','ti-trash','Destrozado']]}
+ {k:'estado',n:'Estado',c:'#f39c12',i:'ti-mood-smile',o:[['sad','ti-mood-sad','Mal','Descuidado o poco recomendable'],['meh','ti-mood-empty','Normal','Correcto, sin más'],['happy','ti-mood-smile','Genial','Merece mucho la pena']]},
+ {k:'dif',n:'Dificultad para encontrarlo',c:'#27ae60',i:'ti-search',o:[['g','bin:#2ecc40','Fácil','Se ve enseguida'],['a','bin:#f5a623','Media','Hay que buscar un poco'],['r','bin:#e74c3c','Difícil','Muy escondido']]},
+ {k:'pub',n:'Para quién',c:'#e84393',i:'ti-users',o:[['kid','ti-mood-kid','Niños','Fácil y seguro para críos'],['fam','ti-users','Familia','Para ir todos juntos'],['adult','ti-user','Adultos','Acceso o búsqueda complicada'],['dog:yes','ti-dog','Con perro','Se puede ir con perro'],['dog:no','ti-paw-off','Sin perro','Mejor sin perro']]},
+ {k:'tes',n:'Tesoro',c:'#8d5a2b',i:'chest:closed',o:[['closed','chest:closed','Sin revisar','Aún no has mirado dentro'],['full','chest:full','Con tesoro','Hay cosas para cambiar'],['empty','chest:empty','Vacío','No queda nada'],['size:micro','sz:6','Micro','Tubito o carrete'],['size:small','sz:10','Pequeño','Táper pequeño'],['size:regular','sz:14','Estándar','Táper o caja mediana'],['size:large','sz:19','Grande','Caja grande o cubo']]},
+ {k:'cont',n:'Qué hay dentro',c:'#d4ac0d',m:1,i:'ti-shopping-bag',o:CONT.map(x=>[x[0],x[1],x[3],x[4]])},
+ {k:'libreta',n:'Libreta',c:'#2e86de',m:1,i:'ti-notebook',o:[['room','ti-notebook','Hay sitio','Se puede firmar'],['fullbook','ti-notebook-off','Llena','Sin hueco para firmar'],['pen','ti-pencil','Con lápiz','Tiene con qué escribir'],['ruinedbook','ti-book-off','Destrozada','Rota o ilegible'],['nobook','ti-ban','No hay','Falta la libreta']]},
+ {k:'dan',n:'Daños',c:'#c0392b',i:'ti-tool',o:[['ok','ti-circle-check','Bien','Sin daños'],['wet','ti-droplet','Mojado','Le entra agua'],['broken','ti-tool','Roto','Recipiente dañado'],['ruined','ti-trash','Destrozado','Hay que reponerlo']]}
 ];
 const OPTC={'ti-mood-sad':'#a01818','ti-mood-empty':'#1e8e3e','ti-mood-smile':'#8e2bd6','ti-mood-kid':'#e84393','ti-users':'#9b59b6','ti-user':'#7f8fa6','ti-box':'#a0a4a8','ti-gift':'#f1c40f','ti-notebook':'#2e86de','ti-notebook-off':'#e67e22','ti-pencil':'#16a085','ti-book-off':'#c0392b','ti-dog':'#8d5a2b','ti-paw-off':'#7f8c8d','ti-ban':'#e74c3c','ti-circle-check':'#2ecc40','ti-droplet':'#3498db','ti-tool':'#e74c3c','ti-trash':'#c0392b'};
 CONT.forEach(x=>OPTC[x[1]]=OPTC[x[1]]||x[2]);
@@ -388,7 +388,11 @@ const byId=id=>caches.find(c=>c.id===id);
 const layer=L.layerGroup().addTo(map),zoneLayer=L.layerGroup().addTo(map);
 const MW=88,MC=44,MR=34,FAR_Z=16;let selId=null;
 function zoomCls(){map.getContainer().classList.toggle('far',map.getZoom()<FAR_Z)}
-map.on('zoomend',()=>{zoomCls();if(typeof drawCaches==='function'&&caches.some(c=>c.fix))drawCaches()});zoomCls();
+let soloId=null; // único cache visible en pantalla: muestra insignias y diana
+function calcSolo(){const b=map.getBounds(),v=caches.filter(c=>passF(c)&&b.contains([c.lat,c.lng]));return v.length===1?v[0].id:null}
+const isOpen=id=>id===selId||id===soloId;
+map.on('zoomend',()=>{zoomCls();if(caches.some(c=>c.fix))drawCaches()});zoomCls();
+map.on('moveend',()=>{if(calcSolo()!==soloId)drawCaches()});
 function select(id){if(selId===id)return;selId=id;drawCaches()}
 map.on('click',()=>{if(selId!=null&&!$('radial').classList.contains('show')){selId=null;drawCaches()}});
 function badge(j,inner,bg){const a=(-90+j*360/CATS.length)*Math.PI/180,x=MC+Math.cos(a)*MR-12,y=MC+Math.sin(a)*MR-12;return `<span class="s" style="left:${x.toFixed(1)}px;top:${y.toFixed(1)}px;${bg?'background:'+bg:'background:none;border:0;box-shadow:none'}">${inner}</span>`}
@@ -410,14 +414,14 @@ function markerHTML(c){
     if(k.k==='dan'&&v)h+=badge(j,ti({ok:'ti-check',wet:'ti-droplet',broken:'ti-tool',ruined:'ti-trash'}[v]),v==='ok'?'#1e8e3e':v==='wet'?'#2980b9':'#c0392b');
   });
   const rev=c.logs.length||['estado','dif','pub','tes','dan','dog','size'].some(x=>a[x])||(a.libreta||[]).length||(a.cont||[]).length;
-  return `<div class="cm${c.id===selId?' on':''}${rev?' rev':''}"><div class="b" style="background:${bg}"><i class="ti ${found?'ti-check':'ti-box'}"></i></div>${h}</div>`;
+  return `<div class="cm${isOpen(c.id)?' on':''}${rev?' rev':''}"><div class="b" style="background:${bg}"><i class="ti ${found?'ti-check':'ti-box'}"></i></div>${h}</div>`;
 }
 const DIANA='<svg width="30" height="30" viewBox="0 0 30 30"><circle cx="15" cy="15" r="13" fill="#fff" stroke="#ff4f00" stroke-width="3"/><circle cx="15" cy="15" r="8" fill="#ff4f00"/><circle cx="15" cy="15" r="3.5" fill="#fff"/></svg>';
 function drawCaches(){
-  layer.clearLayers();
+  layer.clearLayers();soloId=calcSolo();
   caches.forEach(c=>{
     if(!passF(c))return;
-    if(c.fix&&(map.getZoom()>=17||target===c.id)){L.polyline([[c.lat,c.lng],[c.fix.lat,c.fix.lng]],{color:'#ff4f00',weight:2,dashArray:'4 4',interactive:false}).addTo(layer);
+    if(c.fix&&(map.getZoom()>=17||target===c.id||isOpen(c.id))){L.polyline([[c.lat,c.lng],[c.fix.lat,c.fix.lng]],{color:'#ff4f00',weight:2,dashArray:'4 4',interactive:false}).addTo(layer);
       L.marker([c.fix.lat,c.fix.lng],{icon:L.divIcon({className:'',html:DIANA,iconSize:[30,30],iconAnchor:[15,15]})}).addTo(layer).on('click',e=>{L.DomEvent.stopPropagation(e);showCache(c.id)})}
     const m=L.marker([c.lat,c.lng],{icon:L.divIcon({className:'cmw',html:markerHTML(c),iconSize:[88,88],iconAnchor:[44,44]})}).addTo(layer);
     let tmr=null;
@@ -446,7 +450,7 @@ function pickCat(j){
   if(j==null){$('ropt').classList.remove('show');return}
   const k=CATS[j],a=byId(rId).attrs;
   $('roptT').textContent=k.n+(k.m?' · puedes marcar varias':'');
-  $('roptB').innerHTML=k.o.map(([v,ic,t])=>{const on=v.startsWith('size:')?a.size===v.slice(5):v.startsWith('dog:')?a.dog===v.slice(4):k.m?(a[k.k]||[]).includes(v):a[k.k]===v;return `<button class="${on?'on':''}" data-v="${v}">${optIcon(ic)}${t}</button>`}).join('')+'';
+  $('roptB').innerHTML=k.o.map(([v,ic,t,ds])=>{const on=v.startsWith('size:')?a.size===v.slice(5):v.startsWith('dog:')?a.dog===v.slice(4):k.m?(a[k.k]||[]).includes(v):a[k.k]===v;return `<button class="${on?'on':''}" data-v="${v}">${optIcon(ic)}${t}${ds?`<small>${ds}</small>`:''}</button>`}).join('')+'';
   $('ropt').classList.add('show');
 }
 $('radial').onclick=e=>{const b=e.target.closest('.rb');if(b)pickCat(+b.dataset.j)};
@@ -461,7 +465,8 @@ $('roptB').onclick=e=>{
   else if(k.m){const arr=c.attrs[k.k]=c.attrs[k.k]||[];const i=arr.indexOf(v);i<0?arr.push(v):arr.splice(i,1)}else c.attrs[k.k]=c.attrs[k.k]===v?null:v;
   const keep=rId;drawCaches();rId=keep;pickCat(rCat);
 };
-map.on('click zoomstart',closeRadial);
+map.on('click',closeRadial);
+map.on('move zoom',()=>{if(rId==null)return;const c=byId(rId);if(!c)return;const p=map.latLngToContainerPoint([c.lat,c.lng]),R0=$('radial');R0.style.left=p.x+'px';R0.style.top=p.y+'px'});
 
 // ---------- Hojas (menú, ficha, formularios) ----------
 const sheet=$('sheet'),SC=$('sheetC');
