@@ -94,11 +94,10 @@ label{display:block;color:var(--mut);font-size:13px;margin:8px 0 4px}
 .cm{position:relative;width:88px;height:88px;pointer-events:none}
 .cm .b{position:absolute;left:26px;top:26px;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;color:#fff;border:2px solid #fff;box-shadow:0 2px 6px #0009;pointer-events:auto}
 .cm .b .ti{font-size:22px}
-.far .cm.rev .b,.cm.rev .s{border-color:#000!important}.cm.rev .b{border-width:3px}
 .far .cm .s{display:none!important}.far .cm .b{transform:scale(.8)}.cm.on .s{display:grid!important}.far .cm.on .b{transform:none}
 .cm .s{position:absolute;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;color:#fff;border:2px solid #fff;box-shadow:0 1px 4px #0008;font-size:14px;pointer-events:auto}
 .cm .s .ti{font-size:14px}
-.cm .n{left:26px;top:-2px}.cm .ne{left:52px;top:8px}.cm .se{left:52px;top:44px}.cm .sw2{left:0;top:44px}.cm .nw{left:0;top:8px}.cm .so{left:26px;top:52px}.cm .plus{position:absolute;right:-8px;bottom:-6px;min-width:16px;height:16px;display:grid;place-items:center;background:#111;color:#fff;border:1.5px solid #fff;border-radius:8px;font:800 9px system-ui;padding:0 3px;pointer-events:none;box-shadow:0 1px 3px #0009}
+.cm .n{left:26px;top:-2px}.cm .ne{left:52px;top:8px}.cm .se{left:52px;top:44px}.cm .sw2{left:0;top:44px}.cm .nw{left:0;top:8px}.cm .so{left:26px;top:52px}.cm .plus{position:absolute;right:-8px;bottom:-6px;min-width:16px;height:16px;display:grid;place-items:center;background:#111;color:#fff;border:1.5px solid #fff;border-radius:8px;font:800 9px system-ui;padding:0 3px;pointer-events:none;box-shadow:0 1px 3px #0009;z-index:5}
 /* Menú radial */
 #radial{position:fixed;z-index:1500;width:0;height:0;display:none}
 #radial.show{display:block}
@@ -112,6 +111,7 @@ label{display:block;color:var(--mut);font-size:13px;margin:8px 0 4px}
 #ropt p{margin:0 0 8px;color:var(--mut);font-size:13px}#roptB{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}#roptB button{padding:6px 3px;font-size:13px;flex-direction:column;gap:3px;min-height:84px;text-align:center;line-height:1.15}#roptB button .ti{font-size:26px!important}#roptB small{font:500 10.5px/1.15 system-ui;color:var(--mut)}#roptB button.on small{color:#ffb08a;opacity:.85}
 #ropt button.on{background:#2b1a12;border-color:var(--acc);color:#ffb08a}
 .pal{position:relative;flex:0 0 auto;min-width:64px}.pal input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}.pal .sw3{width:14px;height:14px;border-radius:50%;border:2px solid #fff;display:inline-block}
+.list>label{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid #2a2c30;margin:0;color:var(--ink);font-size:15px}.list>label input{width:22px;height:22px;accent-color:var(--acc);flex:none}.selBar{position:sticky;bottom:calc(-16px - env(safe-area-inset-bottom));background:var(--card);padding:8px 0;margin-top:8px}
 .dot{width:16px;height:16px;border-radius:50%;display:inline-block}
 /* Reloj de arena del promediado */
 @keyframes hg{0%{transform:rotate(0);color:#ffcf4d}45%{transform:rotate(0);color:#ff8a3d}55%{transform:rotate(180deg);color:#ff4f00}100%{transform:rotate(180deg);color:#ffcf4d}}
@@ -230,8 +230,8 @@ map.on('overlayadd overlayremove',()=>store.set('overs',Object.keys(overs).filte
 // ---------- Cofre dibujado a medida (3 estados) ----------
 function chestSVG(st,sz,bare){
   const wood=st==='empty'?['#6d6d6d','#9e9e9e','#8a8a8a','#cfcfcf']:['#8d5a2b','#c98a3d','#b5742f','#f1c40f'];
-  const [bg,lid,body,metal]=wood;let inner;
-  if(st==='closed')inner=`<path d="M18 40 Q18 22 40 22 Q62 22 62 40 Z" fill="${lid}"/><rect x="18" y="40" width="44" height="26" rx="3" fill="${body}"/><rect x="18" y="38" width="44" height="5" fill="${metal}"/><rect x="24" y="22" width="4" height="44" fill="${metal}"/><rect x="52" y="22" width="4" height="44" fill="${metal}"/><circle cx="40" cy="50" r="15" fill="#fff" stroke="#5a3a1a" stroke-width="2.5"/><text x="40" y="60" text-anchor="middle" font-family="system-ui,sans-serif" font-size="28" font-weight="900" fill="#5a3a1a">?</text>`;
+  const [,lid,body,metal]=wood,bg='#155e75';let inner;
+  if(st==='closed')inner=`<path d="M18 40 Q18 22 40 22 Q62 22 62 40 Z" fill="${lid}"/><rect x="18" y="40" width="44" height="26" rx="3" fill="${body}"/><rect x="18" y="38" width="44" height="5" fill="${metal}"/><rect x="24" y="22" width="4" height="44" fill="${metal}"/><rect x="52" y="22" width="4" height="44" fill="${metal}"/><text x="40" y="65" text-anchor="middle" font-family="system-ui,sans-serif" font-size="46" font-weight="900" fill="#e53935" stroke="#fff" stroke-width="3" paint-order="stroke">?</text>`;
   else inner=`<path d="M20 34 L24 16 Q40 10 56 16 L60 34 Z" fill="${lid}"/><rect x="20" y="31" width="40" height="4" fill="${metal}"/>`+(st==='full'?`<circle cx="30" cy="40" r="6" fill="#f7dc6f" stroke="#d4ac0d" stroke-width="1.5"/><circle cx="41" cy="37" r="6" fill="#f7dc6f" stroke="#d4ac0d" stroke-width="1.5"/><circle cx="51" cy="41" r="6" fill="#f7dc6f" stroke="#d4ac0d" stroke-width="1.5"/><path d="M37 42 l4 -4 l4 4 l-4 5 z" fill="#5dade2"/><path d="M14 20 l3 -3 M66 20 l-3 -3 M40 6 v4" stroke="#f7dc6f" stroke-width="3" stroke-linecap="round"/>`:`<rect x="22" y="36" width="36" height="8" fill="#3d3d3d"/>`)+`<rect x="18" y="42" width="44" height="24" rx="3" fill="${body}"/><rect x="18" y="42" width="44" height="5" fill="${metal}"/><rect x="35" y="46" width="10" height="9" rx="2" fill="${metal}"/>`;
   return `<svg width="${sz}" height="${sz}" viewBox="0 0 80 80" style="display:block">${bare?'':`<circle cx="40" cy="40" r="38" fill="${bg}" stroke="#fff" stroke-width="4"/>`}<g transform="translate(0,-4)">${inner}</g></svg>`;
 }
@@ -288,7 +288,7 @@ function onPos(p){
   if(c.accuracy>cfg.thr){$('acc').textContent='descartada';return}
   rawDot.setLatLng([c.latitude,c.longitude]);
   kalman(c.latitude,c.longitude,c.accuracy,t,c.speed);
-  cur={lat:K.lat,lng:K.lng,acc:Math.sqrt(K.v)};
+  cur={lat:K.lat,lng:K.lng,acc:Math.sqrt(K.v)};markNear();
   if(c.heading!=null&&!isNaN(c.heading)&&(c.speed||0)>0.8)gpsHead=c.heading;
   $('spd').textContent=c.speed!=null?(c.speed*3.6).toFixed(1)+' km/h':'—';
   if(avg){const w=1/(c.accuracy*c.accuracy);avg.n++;avg.w+=w;avg.la+=c.latitude*w;avg.lo+=c.longitude*w}
@@ -371,22 +371,26 @@ const CATS=[
  {k:'estado',n:'Estado',c:'#f39c12',i:'ti-mood-smile',o:[['sad','ti-mood-sad','Mal','Descuidado o poco recomendable'],['meh','ti-mood-empty','Normal','Correcto, sin más'],['happy','ti-mood-smile','Genial','Merece mucho la pena']]},
  {k:'dif',n:'Dificultad para encontrarlo',c:'#27ae60',i:'ti-search',o:[['g','bin:#2ecc40','Fácil','Se ve enseguida'],['a','bin:#f5a623','Media','Hay que buscar un poco'],['r','bin:#e74c3c','Difícil','Muy escondido']]},
  {k:'pub',n:'Para quién',c:'#e84393',i:'ti-users',o:[['kid','ti-mood-kid','Niños','Fácil y seguro para críos'],['fam','ti-users','Familia','Para ir todos juntos'],['adult','ti-user','Adultos','Acceso o búsqueda complicada'],['dog:yes','ti-dog','Con perro','Se puede ir con perro'],['dog:no','ti-paw-off','Sin perro','Mejor sin perro']]},
- {k:'tes',n:'Tesoro',c:'#8d5a2b',i:'chest:closed',o:[['closed','chest:closed','Sin revisar','Aún no has mirado dentro'],['full','chest:full','Con tesoro','Hay cosas para cambiar'],['empty','chest:empty','Vacío','No queda nada'],['size:micro','sz:6','Micro','Tubito o carrete'],['size:small','sz:10','Pequeño','Táper pequeño'],['size:regular','sz:14','Estándar','Táper o caja mediana'],['size:large','sz:19','Grande','Caja grande o cubo']]},
+ {k:'tes',n:'Tesoro',c:'#155e75',i:'chest:closed',o:[['closed','chest:closed','Sin revisar','Aún no has mirado dentro'],['full','chest:full','Con tesoro','Hay cosas para cambiar'],['empty','chest:empty','Vacío','No queda nada'],['size:micro','szl:XS','Micro','Tubito o carrete'],['size:small','szl:S','Pequeño','Táper pequeño'],['size:regular','szl:M','Estándar','Táper o caja mediana'],['size:large','szl:L','Grande','Caja grande o cubo'],['size:xl','szl:XL','Muy grande','Más que una caja']]},
  {k:'cont',n:'Qué hay dentro',c:'#d4ac0d',m:1,i:'ti-shopping-bag',o:CONT.map(x=>[x[0],x[1],x[3],x[4]])},
  {k:'libreta',n:'Libreta',c:'#2e86de',m:1,i:'ti-notebook',o:[['room','ti-notebook','Hay sitio','Se puede firmar'],['fullbook','ti-notebook-off','Llena','Sin hueco para firmar'],['pen','ti-pencil','Con lápiz','Tiene con qué escribir'],['ruinedbook','ti-book-off','Destrozada','Rota o ilegible'],['nobook','ti-ban','No hay','Falta la libreta']]},
  {k:'dan',n:'Daños',c:'#c0392b',i:'ti-tool',o:[['ok','ti-circle-check','Bien','Sin daños'],['wet','ti-droplet','Mojado','Le entra agua'],['broken','ti-tool','Roto','Recipiente dañado'],['ruined','ti-trash','Destrozado','Hay que reponerlo']]}
 ];
 const OPTC={'ti-mood-sad':'#a01818','ti-mood-empty':'#1e8e3e','ti-mood-smile':'#8e2bd6','ti-mood-kid':'#e84393','ti-users':'#9b59b6','ti-user':'#7f8fa6','ti-box':'#a0a4a8','ti-gift':'#f1c40f','ti-notebook':'#2e86de','ti-notebook-off':'#e67e22','ti-pencil':'#16a085','ti-book-off':'#c0392b','ti-dog':'#8d5a2b','ti-paw-off':'#7f8c8d','ti-ban':'#e74c3c','ti-circle-check':'#2ecc40','ti-droplet':'#3498db','ti-tool':'#e74c3c','ti-trash':'#c0392b'};
 CONT.forEach(x=>OPTC[x[1]]=OPTC[x[1]]||x[2]);
-const optIcon=v=>v.startsWith('sz:')?`<span style="display:grid;place-items:center;width:22px;height:22px"><span style="width:${v.slice(3)}px;height:${v.slice(3)}px;background:#c98a3d;border:2px solid #f1c40f;border-radius:3px"></span></span>`:v.startsWith('bin:')?`<i class="ti ti-search" style="color:${v.slice(4)};font-size:22px"></i>`:v.startsWith('chest:')?chestSVG(v.slice(6),26):v.startsWith('dot:')?`<span class="dot" style="background:${v.slice(4)}"></span>`:`<i class="ti ${v}" style="color:${OPTC[v]||'inherit'};font-size:22px"></i>`;
+const optIcon=v=>v.startsWith('szl:')?`<span style="display:grid;place-items:center;min-width:28px;height:22px;padding:0 5px;border-radius:11px;background:#5a3a1a;border:1.5px solid #fff;color:#fff;font:800 11px system-ui">${v.slice(4)}</span>`:v.startsWith('sz:')?`<span style="display:grid;place-items:center;width:22px;height:22px"><span style="width:${v.slice(3)}px;height:${v.slice(3)}px;background:#c98a3d;border:2px solid #f1c40f;border-radius:3px"></span></span>`:v.startsWith('bin:')?`<i class="ti ti-search" style="color:${v.slice(4)};font-size:22px"></i>`:v.startsWith('chest:')?chestSVG(v.slice(6),26):v.startsWith('dot:')?`<span class="dot" style="background:${v.slice(4)}"></span>`:`<i class="ti ${v}" style="color:${OPTC[v]||'inherit'};font-size:22px"></i>`;
 let caches=store.get('caches',[]).map((c,i)=>Object.assign({id:c.id||Date.now()+i,notes:'',hint:'',attrs:{},logs:[]},c));
-caches.forEach(c=>{c.attrs=Object.assign({libreta:[],cont:[]},c.attrs||{});c.logs=c.logs||[];if(c.orig){c.fix={lat:c.lat,lng:c.lng};c.lat=c.orig.lat;c.lng=c.orig.lng;delete c.orig}});
+caches.forEach(c=>{c.attrs=Object.assign({libreta:[],cont:[]},c.attrs||{});c.logs=c.logs||[];if(!c.src)c.src=(c.type||c.d||c.hint)?'gpx':'app';if(c.seen==null)c.seen=c.logs.some(l=>l.type==='found');if(c.orig){c.fix={lat:c.lat,lng:c.lng};c.lat=c.orig.lat;c.lng=c.orig.lng;delete c.orig}});
 const PREMIUM=true;
+// Valorar: solo los creados en la app (propios) o si has estado a menos de 50 m en los últimos 3 días
+const NEAR_M=50,NEAR_MS=3*864e5,NORATE='Para valorarlo tienes que haber estado a menos de 50 m en los últimos 3 días';
+const canRate=c=>c.src==='app'||(c.near&&Date.now()-c.near<NEAR_MS);
+function markNear(){if(!cur)return;const now=Date.now();let ch=false;caches.forEach(c=>{const d=Math.min(dist(cur.lat,cur.lng,c.lat,c.lng),c.fix?dist(cur.lat,cur.lng,c.fix.lat,c.fix.lng):1/0);if(d<=NEAR_M&&(!c.near||now-c.near>60000)){c.near=now;ch=true}});if(ch)saveC()}
 const T=c=>PREMIUM&&c.fix?c.fix:c; // punto al que se navega: la recolocación (hijo) si existe
 const saveC=()=>store.set('caches',caches);
 const byId=id=>caches.find(c=>c.id===id);
 const layer=L.layerGroup().addTo(map),zoneLayer=L.layerGroup().addTo(map);
-const MW=88,MC=44,MR=34,FAR_Z=16;let selId=null;
+const MW=88,MC=44,MR=34,FAR_Z=17;let selId=null;
 function zoomCls(){map.getContainer().classList.toggle('far',map.getZoom()<FAR_Z)}
 let soloId=null; // único cache visible en pantalla: muestra insignias y diana
 function calcSolo(){const b=map.getBounds(),v=caches.filter(c=>passF(c)&&b.contains([c.lat,c.lng]));return v.length===1?v[0].id:null}
@@ -399,7 +403,7 @@ function badge(j,inner,bg){const a=(-90+j*360/CATS.length)*Math.PI/180,x=MC+Math
 const ti=ic=>`<i class="ti ${ic}"></i>`;
 function markerHTML(c){
   const a=c.attrs,bg=a.estado==='sad'?'#7b1010':a.estado==='meh'?'#1e8e3e':a.estado==='happy'?'#8e2bd6':'#3a5f3a';
-  const found=c.logs.some(l=>l.type==='found');
+  const found=c.seen;
   let h='';
   CATS.forEach((k,j)=>{
     const v=a[k.k];
@@ -407,14 +411,13 @@ function markerHTML(c){
     if(k.k==='dif'&&v)h+=badge(j,ti('ti-search'),{g:'#2ecc40',a:'#f5a623',r:'#e74c3c'}[v]);
     if(k.k==='pub'&&(v||a.dog)){const dg=a.dog?`<b class="plus" style="background:${a.dog==='yes'?'#8d5a2b':'#555'}"><i class="ti ${a.dog==='yes'?'ti-dog':'ti-paw-off'}" style="font-size:10px"></i></b>`:'';
       h+=v?badge(j,ti({kid:'ti-mood-kid',fam:'ti-users',adult:'ti-user'}[v])+dg,{kid:'#e84393',fam:'#9b59b6',adult:'#34495e'}[v]):badge(j,ti(a.dog==='yes'?'ti-dog':'ti-paw-off'),a.dog==='yes'?'#8d5a2b':'#7f8c8d')}
-    if(k.k==='tes'&&(v||a.size)){const L0={micro:'XS',small:'S',regular:'M',large:'L'}[a.size];h+=badge(j,(v?chestSVG(v,26):chestSVG('closed',26))+(L0?`<b class="plus" style="background:#5a3a1a">${L0}</b>`:''))}
+    if(k.k==='tes'&&(v||a.size)){const L0={micro:'XS',small:'S',regular:'M',large:'L',xl:'XL'}[a.size];h+=badge(j,(v?chestSVG(v,26):chestSVG('closed',26))+(L0?`<b class="plus" style="background:#5a3a1a">${L0}</b>`:''))}
     const vc=k.k==='cont'&&v?v.filter(x=>CONT.some(c=>c[0]===x)):[];
     if(k.k==='cont'&&vc.length){const v=vc,f=CONT.find(x=>x[0]===(v.includes('bug')?'bug':v[0]));h+=badge(j,ti(f[1])+(v.length>1?`<b class="plus">+${v.length-1}</b>`:''),f[2])}
     if(k.k==='libreta'&&v&&v.length){const o=v.includes('nobook')?['ti-ban','#7f1d1d']:v.includes('ruinedbook')?['ti-book-off','#c0392b']:v.includes('fullbook')?['ti-notebook-off','#e67e22']:v.includes('room')?['ti-notebook','#2e86de']:['ti-pencil','#16a085'];h+=badge(j,ti(o[0]),o[1])}
     if(k.k==='dan'&&v)h+=badge(j,ti({ok:'ti-check',wet:'ti-droplet',broken:'ti-tool',ruined:'ti-trash'}[v]),v==='ok'?'#1e8e3e':v==='wet'?'#2980b9':'#c0392b');
   });
-  const rev=c.logs.length||['estado','dif','pub','tes','dan','dog','size'].some(x=>a[x])||(a.libreta||[]).length||(a.cont||[]).length;
-  return `<div class="cm${isOpen(c.id)?' on':''}${rev?' rev':''}"><div class="b" style="background:${bg}"><i class="ti ${found?'ti-check':'ti-box'}"></i></div>${h}</div>`;
+  return `<div class="cm${isOpen(c.id)?' on':''}"><div class="b" style="background:${bg}"><i class="ti ${found?'ti-check':'ti-box'}"></i></div>${h}</div>`;
 }
 const DIANA='<svg width="30" height="30" viewBox="0 0 30 30"><circle cx="15" cy="15" r="13" fill="#fff" stroke="#ff4f00" stroke-width="3"/><circle cx="15" cy="15" r="8" fill="#ff4f00"/><circle cx="15" cy="15" r="3.5" fill="#fff"/></svg>';
 function drawCaches(){
@@ -425,7 +428,7 @@ function drawCaches(){
       L.marker([c.fix.lat,c.fix.lng],{icon:L.divIcon({className:'',html:DIANA,iconSize:[30,30],iconAnchor:[15,15]})}).addTo(layer).on('click',e=>{L.DomEvent.stopPropagation(e);showCache(c.id)})}
     const m=L.marker([c.lat,c.lng],{icon:L.divIcon({className:'cmw',html:markerHTML(c),iconSize:[88,88],iconAnchor:[44,44]})}).addTo(layer);
     let tmr=null;
-    m.on('click',e=>{L.DomEvent.stopPropagation(e);if(tmr){clearTimeout(tmr);tmr=null;select(c.id);openRadial(c.id)}else tmr=setTimeout(()=>{tmr=null;select(c.id);showCache(c.id)},320)});
+    m.on('click',e=>{L.DomEvent.stopPropagation(e);if(tmr){clearTimeout(tmr);tmr=null;select(c.id);if(canRate(c))openRadial(c.id);else toast(NORATE,2600)}else tmr=setTimeout(()=>{tmr=null;select(c.id);showCache(c.id)},320)});
     m.on('dblclick',e=>L.DomEvent.stopPropagation(e));
   });
   saveC();updNav();fltUI();
@@ -479,9 +482,24 @@ $('bNew').onclick=()=>VIEWS.new();
 $('bMine').onclick=()=>VIEWS.mine();
 const head=(ic,t)=>`<h2><i class="ti ${ic}"></i>${t}<button data-x style="margin-left:auto;flex:0 0 auto;min-height:40px" aria-label="Cerrar"><i class="ti ti-x"></i></button></h2>`;
 const VIEWS={
-  mine(){
-    openSheet(head('ti-box','Mis caches')+`<div class="row" style="margin-bottom:8px"><button data-view="new" class="on"><i class="ti ti-square-plus"></i>Nuevo</button><button data-view="import"><i class="ti ti-file-import"></i>Importar GPX</button></div><p class="hint">Toca uno para ver su ficha. En el mapa: un toque abre la ficha, dos toques abren la valoración rápida.</p><div class="list">${caches.length?caches.map(c=>`<div><span>${esc(c.name)}<br><small class="hint">${esc(fmt(c.lat,c.lng))}${cur?' · '+fmtD(dist(cur.lat,cur.lng,c.lat,c.lng)):''}${c.logs.some(l=>l.type==='found')?' · encontrado':''}</small></span><button data-go="${c.id}"><i class="ti ti-navigation"></i></button><button data-show="${c.id}"><i class="ti ti-pencil"></i></button></div>`).join(''):'<p class="hint">Aún no tienes caches. Añade uno con + Cache.</p>'}</div>`);
+  mine(sel){
+    const row=c=>`<span>${esc(c.name)}<br><small class="hint">${esc(fmt(c.lat,c.lng))}${cur?' · '+fmtD(dist(cur.lat,cur.lng,c.lat,c.lng)):''}${c.seen?' · visto':''}</small></span>`;
+    const list=caches.length?caches.map(c=>sel?`<label><input type="checkbox" data-ck="${c.id}">${row(c)}</label>`:`<div>${row(c)}<button data-go="${c.id}"><i class="ti ti-navigation"></i></button><button data-show="${c.id}"><i class="ti ti-pencil"></i></button></div>`).join(''):'<p class="hint">Aún no tienes caches. Añade uno con + Cache.</p>';
+    const top=sel?`<div class="row" style="margin-bottom:8px"><button id="sAll"><i class="ti ti-checks"></i>Todos</button>${fltOn()?'<button id="sFlt"><i class="ti ti-filter"></i>Los del filtro</button>':''}<button data-view="mine"><i class="ti ti-x"></i>Terminar</button></div><p class="hint">Marca los caches y elige qué hacer con ellos.</p>`
+      :`<div class="row" style="margin-bottom:8px"><button data-view="new" class="on"><i class="ti ti-square-plus"></i>Nuevo</button><button data-view="import"><i class="ti ti-file-import"></i>Importar GPX</button>${caches.length?'<button data-view="sel"><i class="ti ti-list-check"></i>Seleccionar</button>':''}</div><p class="hint">Toca uno para ver su ficha. En el mapa: un toque abre la ficha y dos toques la valoración rápida (si lo creaste tú o has estado a menos de 50 m en los últimos 3 días).</p>`;
+    openSheet(head('ti-box','Mis caches')+top+`<div class="list">${list}</div>`+(sel?`<div class="selBar row"><button id="sDel"></button><button id="sPub" style="color:var(--mut)"><i class="ti ti-world-upload"></i>Publicar<span class="tag" style="margin-left:4px">PRONTO</span></button></div>`:''));
+    if(!sel)return;
+    const cks=()=>[...SC.querySelectorAll('[data-ck]')],ids=()=>cks().filter(x=>x.checked).map(x=>+x.dataset.ck),d=$('sDel');
+    const upd=()=>{delete d.dataset.k;d.innerHTML=`<i class="ti ti-trash"></i>Eliminar (${ids().length})`};upd();
+    SC.querySelector('.list').onchange=upd;
+    $('sAll').onclick=()=>{const all=cks().every(x=>x.checked);cks().forEach(x=>x.checked=!all);upd()};
+    if($('sFlt'))$('sFlt').onclick=()=>{cks().forEach(x=>x.checked=passF(byId(+x.dataset.ck)));upd()};
+    $('sPub').onclick=()=>toast('Publicar llegará con la base de datos compartida',2400);
+    d.onclick=()=>{const s=ids();if(!s.length){toast('Marca algún cache');return}
+      if(!d.dataset.k){d.dataset.k=1;d.innerHTML=`<i class="ti ti-alert-triangle"></i>¿Borrar ${s.length}? Toca otra vez`;return}
+      caches=caches.filter(x=>!s.includes(x.id));if(s.includes(target))endNav();drawCaches();VIEWS.mine();toast(s.length+' caches borrados')};
   },
+  sel(){VIEWS.mine(true)},
   new(pre){
     openSheet(head('ti-square-plus','Nuevo cache')+`<label>Nombre o código GC</label><input type="text" id="nName"><label>Coordenadas</label><input type="text" id="nCoord" placeholder="N 40° 54,398' W 3° 58,553'"><p class="hint">Puedes pegar el texto de la ficha: se leen las coordenadas y el código GC.</p>
     <div class="row"><button id="nAdd" class="on"><i class="ti ti-plus"></i>Añadir</button><button id="nHere"><i class="ti ti-current-location"></i>Mi posición</button></div>
@@ -569,7 +587,7 @@ SC.addEventListener('click',e=>{
   const g=e.target.closest('[data-go]');if(g){closeSheet();go(+g.dataset.go)}
   const s=e.target.closest('[data-show]');if(s)showCache(+s.dataset.show);
 });
-function addCache(name,lat,lng,extra){const c=Object.assign({id:Date.now()+Math.floor(Math.random()*1000),name,lat,lng,notes:'',hint:'',attrs:{libreta:[],cont:[]},logs:[]},extra||{});caches.push(c);drawCaches();if(!extra){closeSheet();toast('Cache añadido');go(c.id)}return c}
+function addCache(name,lat,lng,extra){const c=Object.assign({id:Date.now()+Math.floor(Math.random()*1000),name,lat,lng,notes:'',hint:'',attrs:{libreta:[],cont:[]},logs:[],src:'app',seen:false},extra||{});caches.push(c);drawCaches();if(!extra){closeSheet();toast('Cache añadido');go(c.id)}return c}
 
 // ---------- Ficha del cache + log ----------
 const LT={found:'Encontrado',dnf:'No encontrado',note:'Nota'};
@@ -577,9 +595,9 @@ function showCache(id){
   closeRadial();const c=byId(id);if(!c)return;const a=c.attrs;
   const chips=CATS.flatMap(k=>{const vals=(k.m?(a[k.k]||[]):(a[k.k]?[a[k.k]]:[])).concat(k.k==='pub'&&a.dog?['dog:'+a.dog]:[]).concat(k.k==='tes'&&a.size?['size:'+a.size]:[]);return vals.map(v=>{const o=k.o.find(x=>x[0]===v);return o?`<span class="chip">${optIcon(o[1])}${o[2]}</span>`:''})}).join('');
   openSheet(head('ti-box',esc(c.name))+`
-    <div class="hint">${esc(fmt(c.lat,c.lng))}${cur?' · a '+fmtD(dist(cur.lat,cur.lng,T(c).lat,T(c).lng)):''}${c.type?' · '+esc(c.type):''}${c.d?' · D'+esc(c.d)+'/T'+esc(c.t):''}</div>
+    <div class="hint"><span id="cCo" style="cursor:pointer;color:var(--ink)"><i class="ti ti-copy"></i> ${esc(fmt(c.lat,c.lng))}</span>${cur?' · a '+fmtD(dist(cur.lat,cur.lng,T(c).lat,T(c).lng)):''}${c.type?' · '+esc(c.type):''}${c.d?' · D'+esc(c.d)+'/T'+esc(c.t):''}</div>
     <div class="badges">${chips||'<span class="hint">Sin valorar. Toca dos veces el cache en el mapa para valorarlo.</span>'}</div>
-    <div class="row"><button class="on" data-go="${c.id}"><i class="ti ti-navigation"></i>Ir</button><button id="cRate"><i class="ti ti-mood-smile"></i>Valorar</button><button id="cCopy"><i class="ti ti-copy"></i>Copiar</button></div>
+    <div class="row"><button id="cSeen" class="${c.seen?'on':''}"><i class="ti ${c.seen?'ti-eye':'ti-eye-off'}"></i>${c.seen?'Visto':'No visto'}</button><button data-go="${c.id}"><i class="ti ti-navigation"></i>Ir</button><button id="cRate"><i class="ti ${canRate(c)?'ti-mood-smile':'ti-lock'}"></i>Valorar</button></div>
     <button id="cMove" style="width:100%;margin-top:8px"><i class="ti ti-arrows-move"></i>Recolocar en el mapa</button>
     ${c.fix?`<div class="pfix"><b><i class="ti ti-target-arrow" style="color:var(--acc)"></i> Pista de precisión</b> <span class="tag">PREMIUM</span><p class="hint">La diana marca dónde está de verdad: a ${fmtD(dist(c.lat,c.lng,c.fix.lat,c.fix.lng))} de la coordenada publicada${(c.fixes||[]).length>1?', media de '+c.fixes.length+' recolocaciones':''}. Se navega hacia la diana.</p><button id="cOrig" style="width:100%"><i class="ti ti-trash"></i>Quitar recolocación</button></div>`:''}
     ${c.hint?`<h3>Pista</h3><button id="cHint" style="width:100%"><i class="ti ti-eye"></i>Ver pista</button><p id="cHintT" class="hint" style="display:none">${esc(c.hint)}</p>`:''}
@@ -591,13 +609,16 @@ function showCache(id){
     <h3>Log</h3>
     <div class="row" id="lType"><button data-t="found" class="on"><i class="ti ti-check"></i>Encontrado</button><button data-t="dnf"><i class="ti ti-x"></i>No encontrado</button><button data-t="note"><i class="ti ti-note"></i>Nota</button></div>
     <textarea id="lText" placeholder="Cómo fue, qué dejaste o cogiste…" style="margin-top:8px"></textarea>
-    <button id="lAdd" style="width:100%"><i class="ti ti-send"></i>Guardar log</button>
+    <button id="lAdd" class="on" style="width:100%"><i class="ti ti-send"></i>Guardar log</button>
     <div id="lList">${c.logs.slice().reverse().map(l=>`<div class="log" style="border-color:${l.type==='found'?'#3ccf7a':l.type==='dnf'?'#e5413b':'#3a3d42'}"><b>${LT[l.type]}</b> · <small>${esc(l.date)}</small><div>${esc(l.text)}</div></div>`).join('')}</div>`);
   let lt='found';
   $('lType').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;lt=b.dataset.t;$('lType').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))};
-  $('lAdd').onclick=()=>{c.logs.push({ts:Date.now(),date:today(),type:lt,text:$('lText').value.trim()});drawCaches();showCache(id);toast('Log guardado')};
-  $('cRate').onclick=()=>{closeSheet();if(!map.getBounds().contains([c.lat,c.lng]))map.setView([c.lat,c.lng],Math.max(map.getZoom(),17));follow=false;$('bCenter').classList.remove('on');setTimeout(()=>openRadial(id),350)};
-  $('cCopy').onclick=()=>copy(fmt(c.lat,c.lng));
+  $('lAdd').onclick=()=>{if(lt==='found')c.seen=true;c.logs.push({ts:Date.now(),date:today(),type:lt,text:$('lText').value.trim()});drawCaches();showCache(id);toast('Log guardado')};
+  $('cRate').onclick=()=>{if(!canRate(c)){toast(NORATE,2600);return}closeSheet();if(!map.getBounds().contains([c.lat,c.lng]))map.setView([c.lat,c.lng],Math.max(map.getZoom(),17));follow=false;$('bCenter').classList.remove('on');setTimeout(()=>openRadial(id),350)};
+  $('cCo').onclick=()=>copy(fmt(c.lat,c.lng));
+  const sb=$('cSeen');sb.onclick=()=>{if(!c.seen){c.seen=true;drawCaches();showCache(id);toast('Marcado como visto');return}
+    if(!sb.dataset.k){sb.dataset.k=1;sb.classList.remove('on');sb.innerHTML='<i class="ti ti-help"></i>¿Olvidar este cache?';return}
+    c.seen=false;drawCaches();showCache(id);toast('Ahora está como no visto. Sus logs se mantienen')};
   $('cMove').onclick=()=>startMove(id);
   if($('cOrig'))$('cOrig').onclick=()=>{delete c.fix;delete c.fixes;drawCaches();toast('Recolocación quitada');showCache(id)};
   if(c.hint)$('cHint').onclick=()=>{$('cHintT').style.display='block';$('cHint').style.display='none'};
@@ -660,7 +681,7 @@ async function importGPX(e){
     const la=parseFloat(w.getAttribute('lat')),lo=parseFloat(w.getAttribute('lon'));if(isNaN(la)||isNaN(lo))continue;
     const code=tx(w,'name'),nm=tx(w,'groundspeak:name')||tx(w,'urlname')||tx(w,'desc');
     const ctn=(tx(w,'groundspeak:container')||'').toLowerCase(),sz={micro:'micro',small:'small',regular:'regular',large:'large'}[ctn];
-    addCache((code+' '+nm).trim()||'WPT',la,lo,{attrs:{libreta:[],cont:[],size:sz||null},hint:tx(w,'groundspeak:encoded_hints'),type:tx(w,'groundspeak:type'),d:tx(w,'groundspeak:difficulty'),t:tx(w,'groundspeak:terrain')});n++;
+    addCache((code+' '+nm).trim()||'WPT',la,lo,{src:'gpx',attrs:{libreta:[],cont:[],size:sz||null},hint:tx(w,'groundspeak:encoded_hints'),type:tx(w,'groundspeak:type'),d:tx(w,'groundspeak:difficulty'),t:tx(w,'groundspeak:terrain')});n++;
   }
   drawCaches();closeSheet();toast(n?n+' caches importados':'No encuentro caches en ese archivo. ¿Es un GPX?',3000);
   if(n)map.fitBounds(L.latLngBounds(caches.map(c=>[c.lat,c.lng])),{padding:[60,60],maxZoom:18});
@@ -683,9 +704,9 @@ $('trkFan').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;const 
 $('trkCol').oninput=e=>{cfg.trkColor=e.target.value;trail.setStyle({color:cfg.trkColor});saveCfg();trkUI()};
 
 // ---------- Filtros (Premium) ----------
-const FEXTRA={seen:{n:'Visto',o:[['found','ti-check','Encontrados'],['notfound','ti-x','No encontrados'],['rev','ti-eye-check','Revisados'],['unrev','ti-help','Sin revisar']]}};
+const FEXTRA={seen:{n:'Visto',o:[['found','ti-eye','Vistos'],['notfound','ti-eye-off','No vistos'],['rev','ti-eye-check','Revisados'],['unrev','ti-help','Sin revisar']]}};
 function cacheVals(c,k){const a=c.attrs;
-  if(k==='seen'){const v=[],f=c.logs.some(l=>l.type==='found');v.push(f?'found':'notfound');const rev=c.logs.length||['estado','dif','pub','tes','dan','dog','size'].some(x=>a[x])||(a.libreta||[]).length||(a.cont||[]).length;v.push(rev?'rev':'unrev');return v}
+  if(k==='seen'){const v=[],f=c.seen;v.push(f?'found':'notfound');const rev=c.logs.length||['estado','dif','pub','tes','dan','dog','size'].some(x=>a[x])||(a.libreta||[]).length||(a.cont||[]).length;v.push(rev?'rev':'unrev');return v}
   const base=Array.isArray(a[k])?a[k]:(a[k]?[a[k]]:[]);
   return base.concat(k==='pub'&&a.dog?['dog:'+a.dog]:[]).concat(k==='tes'&&a.size?['size:'+a.size]:[])}
 function passF(c){const F=cfg.flt||{};return Object.keys(F).every(k=>!F[k].length||cacheVals(c,k).some(v=>F[k].includes(v)))}
