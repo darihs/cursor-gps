@@ -49,8 +49,8 @@ button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 #bMenu{left:10px;top:calc(env(safe-area-inset-top) + 96px);color:var(--ink)}
 .leaflet-container{background:#222}
 .leaflet-top{top:calc(env(safe-area-inset-top) + 92px)}.leaflet-bottom{bottom:calc(env(safe-area-inset-bottom) + 200px)}
-.leaflet-control-layers{font-size:15px}.leaflet-control-layers label{color:#222;margin:6px 0}
-.leaflet-control-layers-toggle{width:44px!important;height:44px!important;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 3 2 8l10 5 10-5z' fill='%23ff4f00'/%3E%3Cpath d='m2 12 10 5 10-5M2 16l10 5 10-5' fill='none' stroke='%23333' stroke-width='2'/%3E%3C/svg%3E") center/26px no-repeat!important}
+.leaflet-control-layers{font-size:15px}.leaflet-control-layers:not(.leaflet-control-layers-expanded){border-radius:50%!important;border:0!important;background:#1f2124!important;box-shadow:0 2px 10px #0008!important}.leaflet-control-layers label{color:#222;margin:6px 0}
+.leaflet-control-layers-toggle{width:52px!important;height:52px!important;border-radius:50%!important;background:#1f2124 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 3 2 8l10 5 10-5z' fill='%23ff4f00'/%3E%3Cpath d='m2 12 10 5 10-5M2 16l10 5 10-5' fill='none' stroke='%23e8eaed' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/28px no-repeat!important}
 .leaflet-control-scale-line{background:#fffd;font-size:13px;border-color:#222}
 /* Menú lateral y hojas */
 .drawer{position:fixed;inset:0;z-index:2000;display:none}
@@ -105,7 +105,7 @@ label{display:block;color:var(--mut);font-size:13px;margin:8px 0 4px}
 .rb .ti{font-size:24px}
 #radial.open .rb{opacity:1}
 .rl{position:absolute;left:0;top:0;z-index:2;white-space:nowrap;font:700 12px system-ui;color:#fff;background:#000c;border-radius:8px;padding:2px 7px;opacity:0;transition:opacity .3s .15s,transform .32s;pointer-events:none}#radial.open .rl{opacity:1}
-.rb.sel{outline:3px solid #fff;outline-offset:2px}
+.rb.sel{outline:3px solid #fff;outline-offset:2px}.rb.done{background:#2b2d31!important;color:#7d838b;border-color:#5a5f66}.rb.done svg{opacity:.4}
 #ropt{position:fixed;left:10px;right:10px;max-height:46vh;overflow:auto;z-index:1500;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;display:none}
 #ropt.show{display:block}
 #ropt p{margin:0 0 8px;color:var(--mut);font-size:13px}#roptB{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}#roptB button{padding:6px 3px;font-size:13px;flex-direction:column;gap:3px;min-height:84px;text-align:center;line-height:1.15}#roptB button .ti{font-size:26px!important}#roptB small{font:500 10.5px/1.15 system-ui;color:var(--mut)}#roptB button.on small{color:#ffb08a;opacity:.85}
@@ -113,6 +113,7 @@ label{display:block;color:var(--mut);font-size:13px;margin:8px 0 4px}
 .pal{position:relative;flex:0 0 auto;min-width:64px}.pal input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}.pal .sw3{width:14px;height:14px;border-radius:50%;border:2px solid #fff;display:inline-block}
 .list>label{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid #2a2c30;margin:0;color:var(--ink);font-size:15px}.list>label input{width:22px;height:22px;accent-color:var(--acc);flex:none}.selBar{position:sticky;bottom:calc(-16px - env(safe-area-inset-bottom));background:var(--card);padding:8px 0;margin-top:8px}
 .cm .s>svg{z-index:0!important}
+.mi{flex:none;align-self:center;width:32px;height:32px;min-height:0;max-height:32px;box-sizing:border-box;border-radius:9px;display:grid;place-items:center;color:#fff;border:2px solid #fff;box-shadow:0 1px 4px #0008;font-weight:400}.mi .ti{font-size:18px}
 .dot{width:16px;height:16px;border-radius:50%;display:inline-block}
 /* Reloj de arena del promediado */
 @keyframes hg{0%{transform:rotate(0);color:#ffcf4d}45%{transform:rotate(0);color:#ff8a3d}55%{transform:rotate(180deg);color:#ff4f00}100%{transform:rotate(180deg);color:#ffcf4d}}
@@ -240,13 +241,16 @@ function chestSVG(st,sz,bare){
 }
 
 // ---------- Cursor ----------
-const ICONS={arrow:null,dot:'ti-point-filled',walk:'ti-walk',chest:'chest',paw:'ti-paw',star:'ti-star'};
+const ICONS={arrow:[null,'Flecha'],dot:['ti-point-filled','Punto'],walk:['ti-walk','Caminante'],chest:['chest','Cofre'],paw:['ti-paw','Huella'],dog:['ti-dog','Perro'],bike:['ti-bike','Bici'],mountain:['ti-mountain','Montaña'],compass:['ti-compass','Brújula'],star:['ti-star-filled','Estrella'],heart:['ti-heart-filled','Corazón'],crown:['ti-crown','Corona'],diamond:['ti-diamond','Diamante'],ghost:['ti-ghost','Fantasma'],mushroom:['ti-mushroom','Seta'],backpack:['ti-backpack','Mochila']};
+const ICOLS=['#ff4f00','#e53935','#f5a623','#2ecc40','#1bb3c6','#2e86de','#8e2bd6','#e84393','#34495e'];
 function cursorHTML(){
-  const c=icoCol(),ic=prem()?ICONS[cfg.icon]:null;
-  const center=ic==='chest'?`<svg x="12" y="12" width="36" height="36" viewBox="0 0 80 80">${chestSVG('full',36).replace(/^<svg[^>]*>|<\/svg>$/g,'')}</svg>`:ic?`<foreignObject x="14" y="14" width="32" height="32"><div xmlns="http://www.w3.org/1999/xhtml" style="width:32px;height:32px;border-radius:50%;background:${c};color:#fff;display:grid;place-items:center;border:2px solid #fff"><i class="ti ${ic}" style="font-size:18px"></i></div></foreignObject>`
-    :`<circle cx="30" cy="30" r="13" fill="#fff" stroke="#00000044"/><path id="arrowHead" d="M30 19 L38 38 L30 34 L22 38 Z" fill="${c}"/><circle id="noHead" cx="30" cy="30" r="7" fill="${c}"/>`;
-  return `<div id="curRot" style="width:60px;height:60px;transition:transform .2s linear"><svg width="60" height="60" viewBox="0 0 60 60" style="overflow:visible"><path id="beam" d="M30 30 L14 2 A32 32 0 0 1 46 2 Z" fill="${c}" opacity=".28"/>${center}</svg></div>`;
+  // El haz y la flecha giran con el rumbo; el icono personalizado se queda siempre derecho
+  const c=icoCol(),ic=prem()?(ICONS[cfg.icon]||[])[0]:null;
+  const head=ic?'':`<circle cx="30" cy="30" r="13" fill="#fff" stroke="#00000044"/><path id="arrowHead" d="M30 19 L38 38 L30 34 L22 38 Z" fill="${c}"/><circle id="noHead" cx="30" cy="30" r="7" fill="${c}"/>`;
+  const over=ic?`<div style="position:absolute;left:12px;top:12px;width:36px;height:36px;border-radius:50%;background:${c};color:#fff;display:grid;place-items:center;border:2.5px solid #fff;box-shadow:0 2px 6px #0008">${ic==='chest'?chestSVG('full',24,1):`<i class="ti ${ic}" style="font-size:20px"></i>`}</div>`:'';
+  return `<div style="position:relative;width:60px;height:60px"><div id="curRot" style="width:60px;height:60px;transition:transform .2s linear"><svg width="60" height="60" viewBox="0 0 60 60" style="overflow:visible"><path id="beam" d="M30 30 L14 2 A32 32 0 0 1 46 2 Z" fill="${c}" opacity=".28"/>${head}</svg></div>${over}</div>`;
 }
+const prevHTML=()=>cursorHTML().replace(/<circle id="noHead"[^>]*>/,'').replace(/ id="[^"]*"/g,'');
 const cursor=L.marker([0,0],{icon:L.divIcon({className:'',html:cursorHTML(),iconSize:[60,60],iconAnchor:[30,30]}),interactive:false,zIndexOffset:1000});
 const ring=L.circle([0,0],{radius:1,color:icoCol(),weight:1.5,fillOpacity:.12,interactive:false});
 const rawDot=L.circleMarker([0,0],{radius:3,color:'#9aa0a6',weight:1,fillOpacity:.8,interactive:false});
@@ -402,8 +406,11 @@ function select(id){if(selId===id)return;selId=id;drawCaches()}
 map.on('click',()=>{if(Date.now()-lastMv<600)return;if(selId!=null&&!$('radial').classList.contains('show')){selId=null;drawCaches()}});
 function badge(j,inner,bg){const a=(-90+j*360/CATS.length)*Math.PI/180,x=MC+Math.cos(a)*MR-12,y=MC+Math.sin(a)*MR-12;return `<span class="s" style="left:${x.toFixed(1)}px;top:${y.toFixed(1)}px;${bg?'background:'+bg:'background:none;border:0;box-shadow:none'}">${inner}</span>`}
 const ti=ic=>`<i class="ti ${ic}"></i>`;
+const estBg=c=>({sad:'#7b1010',meh:'#1e8e3e',happy:'#8e2bd6'})[c.attrs.estado]||'#3a5f3a';
+// Mismo icono que en el mapa: color del estado y tic si está visto
+const miniIco=c=>`<b class="mi" style="background:${estBg(c)}"><i class="ti ${c.seen?'ti-check':'ti-box'}"></i></b>`;
 function markerHTML(c){
-  const a=c.attrs,bg=a.estado==='sad'?'#7b1010':a.estado==='meh'?'#1e8e3e':a.estado==='happy'?'#8e2bd6':'#3a5f3a';
+  const a=c.attrs,bg=estBg(c);
   const found=c.seen;
   let h='';
   CATS.forEach((k,j)=>{
@@ -412,7 +419,7 @@ function markerHTML(c){
     if(k.k==='dif'&&v)h+=badge(j,ti('ti-search'),{g:'#2ecc40',a:'#f5a623',r:'#e74c3c'}[v]);
     if(k.k==='pub'&&(v||a.dog)){const dg=a.dog?`<b class="plus" style="background:${a.dog==='yes'?'#8d5a2b':'#555'}"><i class="ti ${a.dog==='yes'?'ti-dog':'ti-paw-off'}" style="font-size:10px"></i></b>`:'';
       h+=v?badge(j,ti({kid:'ti-mood-kid',fam:'ti-users',adult:'ti-user'}[v])+dg,{kid:'#e84393',fam:'#9b59b6',adult:'#34495e'}[v]):badge(j,ti(a.dog==='yes'?'ti-dog':'ti-paw-off'),a.dog==='yes'?'#8d5a2b':'#7f8c8d')}
-    if(k.k==='tes'&&(v||a.size)){const L0={micro:'XS',small:'S',regular:'M',large:'L',xl:'XL'}[a.size];h+=badge(j,(v?chestSVG(v,26):chestSVG('closed',26))+(L0?`<b class="plus" style="background:#0b5a66">${L0}</b>`:''))}
+    if(k.k==='tes'&&(v||a.size)){const L0={micro:'XS',small:'S',regular:'M',large:'L',xl:'XL'}[a.size];h+=badge(j,chestSVG(v||'closed',19,1)+(L0?`<b class="plus" style="background:#0b5a66">${L0}</b>`:''),TCOL)}
     const vc=k.k==='cont'&&v?v.filter(x=>CONT.some(c=>c[0]===x)):[];
     if(k.k==='cont'&&vc.length){const v=vc,f=CONT.find(x=>x[0]===(v.includes('bug')?'bug':v[0]));h+=badge(j,ti(f[1])+(v.length>1?`<b class="plus">+${v.length-1}</b>`:''),f[2])}
     if(k.k==='libreta'&&v&&v.length){const o=v.includes('nobook')?['ti-ban','#7f1d1d']:v.includes('ruinedbook')?['ti-book-off','#c0392b']:v.includes('fullbook')?['ti-notebook-off','#e67e22']:v.includes('room')?['ti-notebook','#2e86de']:['ti-pencil','#16a085'];h+=badge(j,ti(o[0]),o[1])}
@@ -436,9 +443,9 @@ function drawCaches(){
 }
 
 // ---------- Menú radial (doble toque) ----------
-let rId=null,rCat=null;
+let rId=null,rCat=null,rDone=new Set();
 function openRadial(id){
-  rId=id;const c=byId(id),R0=$('radial');let p=map.latLngToContainerPoint([c.lat,c.lng]);const want=Math.max(220,innerHeight*0.3);
+  rId=id;rDone=new Set();const c=byId(id),R0=$('radial');let p=map.latLngToContainerPoint([c.lat,c.lng]);const want=Math.max(220,innerHeight*0.3);
   if(Math.abs(p.y-want)>15||p.x<100||p.x>innerWidth-100){map.panBy([p.x-innerWidth/2,p.y-want],{animate:false});p=map.latLngToContainerPoint([c.lat,c.lng])}
   R0.style.left=p.x+'px';R0.style.top=p.y+'px';
   R0.innerHTML=CATS.map((k,j)=>`<span class="rl" data-j="${j}">${SHORT[k.k]}</span>`).join('')+CATS.map((k,j)=>`<button class="rb" data-j="${j}" aria-label="${k.n}" style="background:${k.c}">${k.i.startsWith('chest:')?chestSVG('closed',46,1):`<i class="ti ${k.i}"></i>`}</button>`).join('');
@@ -467,6 +474,7 @@ $('roptB').onclick=e=>{
   if(v.startsWith('size:')){const d=v.slice(5);c.attrs.size=c.attrs.size===d?null:d}
   else if(v.startsWith('dog:')){const d=v.slice(4);c.attrs.dog=c.attrs.dog===d?null:d}
   else if(k.m){const arr=c.attrs[k.k]=c.attrs[k.k]||[];const i=arr.indexOf(v);i<0?arr.push(v):arr.splice(i,1)}else c.attrs[k.k]=c.attrs[k.k]===v?null:v;
+  rDone.add(rCat);$('radial').querySelector(`.rb[data-j="${rCat}"]`).classList.add('done');
   const keep=rId;drawCaches();rId=keep;pickCat(rCat);
 };
 let lastMv=0;map.on('click',()=>{if(Date.now()-lastMv>600)closeRadial()}); // un arrastre corto no cuenta como toque
@@ -484,7 +492,7 @@ $('bMine').onclick=()=>VIEWS.mine();
 const head=(ic,t)=>`<h2><i class="ti ${ic}"></i>${t}<button data-x style="margin-left:auto;flex:0 0 auto;min-height:40px" aria-label="Cerrar"><i class="ti ti-x"></i></button></h2>`;
 const VIEWS={
   mine(sel){
-    const row=c=>`<span>${esc(c.name)}<br><small class="hint">${esc(fmt(c.lat,c.lng))}${cur?' · '+fmtD(dist(cur.lat,cur.lng,c.lat,c.lng)):''}${c.seen?' · visto':''}</small></span>`;
+    const row=c=>miniIco(c)+`<span>${esc(c.name)}<br><small class="hint">${esc(fmt(c.lat,c.lng))}${cur?' · '+fmtD(dist(cur.lat,cur.lng,c.lat,c.lng)):''}${c.seen?' · visto':''}</small></span>`;
     const list=caches.length?caches.map(c=>sel?`<label><input type="checkbox" data-ck="${c.id}">${row(c)}</label>`:`<div>${row(c)}<button data-go="${c.id}"><i class="ti ti-navigation"></i></button><button data-show="${c.id}"><i class="ti ti-pencil"></i></button></div>`).join(''):'<p class="hint">Aún no tienes caches. Añade uno con + Cache.</p>';
     const top=sel?`<div class="row" style="margin-bottom:8px"><button id="sAll"><i class="ti ti-checks"></i>Todos</button>${fltOn()?'<button id="sFlt"><i class="ti ti-filter"></i>Los del filtro</button>':''}<button data-view="mine"><i class="ti ti-x"></i>Terminar</button></div><p class="hint">Marca los caches y elige qué hacer con ellos.</p>`
       :`<div class="row" style="margin-bottom:8px"><button data-view="new" class="on"><i class="ti ti-square-plus"></i>Nuevo</button><button data-view="import"><i class="ti ti-file-import"></i>Importar GPX</button>${caches.length?'<button data-view="sel"><i class="ti ti-list-check"></i>Seleccionar</button>':''}</div><p class="hint">Toca uno para ver su ficha. En el mapa: un toque abre la ficha y dos toques la valoración rápida (si lo creaste tú o has estado a menos de 50 m en los últimos 3 días).</p>`;
@@ -578,11 +586,16 @@ const VIEWS={
   },
   icon(){
     if(!prem()){openSheet(head('ti-user-circle','Icono personalizado')+'<p class="hint"><span class="tag">PREMIUM</span> Elegir icono y color del cursor es Premium.</p>');return}
-    openSheet(head('ti-user-circle','Icono personalizado')+`<p class="hint"><span class="tag">PREMIUM</span> Elige icono y color del cursor.</p><div class="prowrap" id="pw"></div>
-    <div class="row" id="icRow">${Object.entries(ICONS).map(([k,v])=>`<button data-ic="${k}" class="${cfg.icon===k?'on':''}" style="flex:0 0 64px">${v==='chest'?chestSVG('full',30):v?`<i class="ti ${v}"></i>`:'<i class="ti ti-navigation-filled"></i>'}</button>`).join('')}</div>
-    <div class="sw" style="margin-top:10px"><span>Color del cursor</span><label class="pal" style="margin:0"><button tabindex="-1" style="pointer-events:none"><i class="ti ti-palette"></i><span class="sw3" id="swIc" style="background:${cfg.iconColor}"></span></button><input type="color" id="icCol" value="${cfg.iconColor}" aria-label="Color del cursor"></label></div>`);
-    $('icRow').onclick=e=>{const b=e.target.closest('[data-ic]');if(!b)return;cfg.icon=b.dataset.ic;saveCfg();refreshCursor();$('icRow').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))};
-    $('icCol').oninput=e=>{cfg.iconColor=e.target.value;$('swIc').style.background=e.target.value;saveCfg();refreshCursor()};
+    const ib=(k,v,n)=>`<button data-ic="${k}" class="${cfg.icon===k?'on':''}" style="flex-direction:column;gap:3px;min-height:66px;font-size:12px;padding:6px 2px">${v==='chest'?chestSVG('full',26):`<i class="ti ${v||'ti-navigation-filled'}" style="font-size:24px"></i>`}${n}</button>`;
+    openSheet(head('ti-user-circle','Icono personalizado')+`<p class="hint"><span class="tag">PREMIUM</span> Elige icono y color del cursor. El icono se queda derecho; el haz marca hacia dónde miras.</p>
+    <div id="icPrev" style="display:grid;place-items:center;height:76px"></div>
+    <div id="icRow" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px">${Object.entries(ICONS).map(([k,[v,n]])=>ib(k,v,n)).join('')}</div>
+    <p class="hint" style="margin:14px 0 6px">Color</p>
+    <div id="icCols" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">${ICOLS.map(x=>`<button data-col="${x}" aria-label="${x}" style="flex:0 0 40px;width:40px;height:40px;min-height:0;padding:0;border-radius:50%;background:${x};border:3px solid ${cfg.iconColor===x?'#fff':'transparent'}"></button>`).join('')}<label class="pal" style="margin:0"><button tabindex="-1" style="pointer-events:none"><i class="ti ti-palette"></i><span class="sw3" id="swIc" style="background:${cfg.iconColor}"></span></button><input type="color" id="icCol" value="${cfg.iconColor}" aria-label="Otro color"></label></div>`);
+    const upd=()=>{$('icPrev').innerHTML=`<div style="transform:scale(1.25)">${prevHTML()}</div>`;$('swIc').style.background=cfg.iconColor;$('icCols').querySelectorAll('[data-col]').forEach(x=>x.style.borderColor=x.dataset.col===cfg.iconColor?'#fff':'transparent');saveCfg();refreshCursor()};upd();
+    $('icRow').onclick=e=>{const b=e.target.closest('[data-ic]');if(!b)return;cfg.icon=b.dataset.ic;$('icRow').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));upd()};
+    $('icCols').onclick=e=>{const b=e.target.closest('[data-col]');if(!b)return;cfg.iconColor=b.dataset.col;upd()};
+    $('icCol').oninput=e=>{cfg.iconColor=e.target.value;upd()};
   },
   publish(){
     openSheet(head('ti-world-upload','Publicar caches')+`<p class="hint"><span class="tag">PREMIUM</span> Próximamente.</p><p>Aquí podrás compartir tus caches, valoraciones y logs con otras personas. Necesita una base de datos compartida, así que de momento está en pausa.</p><div class="prowrap"><button style="width:100%"><i class="ti ti-world-upload"></i>Publicar mis caches</button></div>`);
