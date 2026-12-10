@@ -112,6 +112,7 @@ label{display:block;color:var(--mut);font-size:13px;margin:8px 0 4px}
 #ropt button.on{background:#2b1a12;border-color:var(--acc);color:#ffb08a}
 .pal{position:relative;flex:0 0 auto;min-width:64px}.pal input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}.pal .sw3{width:14px;height:14px;border-radius:50%;border:2px solid #fff;display:inline-block}
 .list>label{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid #2a2c30;margin:0;color:var(--ink);font-size:15px}.list>label input{width:22px;height:22px;accent-color:var(--acc);flex:none}.selBar{position:sticky;bottom:calc(-16px - env(safe-area-inset-bottom));background:var(--card);padding:8px 0;margin-top:8px}
+.cm .s>svg{z-index:0!important}
 .dot{width:16px;height:16px;border-radius:50%;display:inline-block}
 /* Reloj de arena del promediado */
 @keyframes hg{0%{transform:rotate(0);color:#ffcf4d}45%{transform:rotate(0);color:#ff8a3d}55%{transform:rotate(180deg);color:#ff4f00}100%{transform:rotate(180deg);color:#ffcf4d}}
@@ -191,6 +192,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 
 // ---------- Ajustes ----------
 const cfg=Object.assign({thr:store.get('thr',25),baseOp:1,overOp:.85,trkColor:'#ff4f00',trkW:3,km:false,wake:false,trkShow:true,flt:{},icon:'arrow',iconColor:'#ff4f00'},store.get('cfg',{}));
+const prem=()=>!!cfg.premium,icoCol=()=>prem()?cfg.iconColor:'#ff4f00';
 const saveCfg=()=>store.set('cfg',cfg);
 
 // ---------- Mapa ----------
@@ -228,29 +230,30 @@ map.on('overlayadd overlayremove',()=>store.set('overs',Object.keys(overs).filte
 
 
 // ---------- Cofre dibujado a medida (3 estados) ----------
+const TCOL='#1bb3c6'; // azul diamante
 function chestSVG(st,sz,bare){
-  const wood=st==='empty'?['#6d6d6d','#9e9e9e','#8a8a8a','#cfcfcf']:['#8d5a2b','#c98a3d','#b5742f','#f1c40f'];
-  const [,lid,body,metal]=wood,bg='#155e75';let inner;
-  if(st==='closed')inner=`<path d="M18 40 Q18 22 40 22 Q62 22 62 40 Z" fill="${lid}"/><rect x="18" y="40" width="44" height="26" rx="3" fill="${body}"/><rect x="18" y="38" width="44" height="5" fill="${metal}"/><rect x="24" y="22" width="4" height="44" fill="${metal}"/><rect x="52" y="22" width="4" height="44" fill="${metal}"/><text x="40" y="65" text-anchor="middle" font-family="system-ui,sans-serif" font-size="46" font-weight="900" fill="#e53935" stroke="#fff" stroke-width="3" paint-order="stroke">?</text>`;
-  else inner=`<path d="M20 34 L24 16 Q40 10 56 16 L60 34 Z" fill="${lid}"/><rect x="20" y="31" width="40" height="4" fill="${metal}"/>`+(st==='full'?`<circle cx="30" cy="40" r="6" fill="#f7dc6f" stroke="#d4ac0d" stroke-width="1.5"/><circle cx="41" cy="37" r="6" fill="#f7dc6f" stroke="#d4ac0d" stroke-width="1.5"/><circle cx="51" cy="41" r="6" fill="#f7dc6f" stroke="#d4ac0d" stroke-width="1.5"/><path d="M37 42 l4 -4 l4 4 l-4 5 z" fill="#5dade2"/><path d="M14 20 l3 -3 M66 20 l-3 -3 M40 6 v4" stroke="#f7dc6f" stroke-width="3" stroke-linecap="round"/>`:`<rect x="22" y="36" width="36" height="8" fill="#3d3d3d"/>`)+`<rect x="18" y="42" width="44" height="24" rx="3" fill="${body}"/><rect x="18" y="42" width="44" height="5" fill="${metal}"/><rect x="35" y="46" width="10" height="9" rx="2" fill="${metal}"/>`;
-  return `<svg width="${sz}" height="${sz}" viewBox="0 0 80 80" style="display:block">${bare?'':`<circle cx="40" cy="40" r="38" fill="${bg}" stroke="#fff" stroke-width="4"/>`}<g transform="translate(0,-4)">${inner}</g></svg>`;
+  const g=`<g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">`;
+  let inner;
+  if(st==='closed')inner=g+`<path d="M16 38Q16 20 40 20Q64 20 64 38Z"/><rect x="16" y="38" width="48" height="26" rx="3"/></g><text x="40" y="70" text-anchor="middle" font-family="system-ui,sans-serif" font-size="46" font-weight="900" fill="#e53935" stroke="#fff" stroke-width="3" paint-order="stroke">?</text>`;
+  else inner=g+`<rect x="16" y="40" width="48" height="24" rx="3"/><path d="M36 50h8"/>`+(st==='full'?`<circle cx="29" cy="32" r="5.5"/><circle cx="41" cy="28" r="5.5"/><circle cx="52" cy="33" r="5.5"/><path d="M62 12v8M58 16h8"/>`:`<path d="M16 40L22 22H58L64 40"/>`)+`</g>`;
+  return `<svg width="${sz}" height="${sz}" viewBox="0 0 80 80" style="display:block">${bare?'':`<circle cx="40" cy="40" r="38" fill="${TCOL}" stroke="#fff" stroke-width="4"/>`}${inner}</svg>`;
 }
 
 // ---------- Cursor ----------
 const ICONS={arrow:null,dot:'ti-point-filled',walk:'ti-walk',chest:'chest',paw:'ti-paw',star:'ti-star'};
 function cursorHTML(){
-  const c=cfg.iconColor,ic=ICONS[cfg.icon];
+  const c=icoCol(),ic=prem()?ICONS[cfg.icon]:null;
   const center=ic==='chest'?`<svg x="12" y="12" width="36" height="36" viewBox="0 0 80 80">${chestSVG('full',36).replace(/^<svg[^>]*>|<\/svg>$/g,'')}</svg>`:ic?`<foreignObject x="14" y="14" width="32" height="32"><div xmlns="http://www.w3.org/1999/xhtml" style="width:32px;height:32px;border-radius:50%;background:${c};color:#fff;display:grid;place-items:center;border:2px solid #fff"><i class="ti ${ic}" style="font-size:18px"></i></div></foreignObject>`
     :`<circle cx="30" cy="30" r="13" fill="#fff" stroke="#00000044"/><path id="arrowHead" d="M30 19 L38 38 L30 34 L22 38 Z" fill="${c}"/><circle id="noHead" cx="30" cy="30" r="7" fill="${c}"/>`;
   return `<div id="curRot" style="width:60px;height:60px;transition:transform .2s linear"><svg width="60" height="60" viewBox="0 0 60 60" style="overflow:visible"><path id="beam" d="M30 30 L14 2 A32 32 0 0 1 46 2 Z" fill="${c}" opacity=".28"/>${center}</svg></div>`;
 }
 const cursor=L.marker([0,0],{icon:L.divIcon({className:'',html:cursorHTML(),iconSize:[60,60],iconAnchor:[30,30]}),interactive:false,zIndexOffset:1000});
-const ring=L.circle([0,0],{radius:1,color:cfg.iconColor,weight:1.5,fillOpacity:.12,interactive:false});
+const ring=L.circle([0,0],{radius:1,color:icoCol(),weight:1.5,fillOpacity:.12,interactive:false});
 const rawDot=L.circleMarker([0,0],{radius:3,color:'#9aa0a6',weight:1,fillOpacity:.8,interactive:false});
 const trail=L.polyline([],{color:cfg.trkColor,weight:cfg.trkW,opacity:.8,interactive:false}).addTo(map);
 const navLine=L.polyline([],{color:'#3ccf7a',weight:2,dashArray:'6 6',interactive:false}).addTo(map);
 let placed=false;
-function refreshCursor(){cursor.setIcon(L.divIcon({className:'',html:cursorHTML(),iconSize:[60,60],iconAnchor:[30,30]}));ring.setStyle({color:cfg.iconColor});delete rots.cur;updHead()}
+function refreshCursor(){cursor.setIcon(L.divIcon({className:'',html:cursorHTML(),iconSize:[60,60],iconAnchor:[30,30]}));ring.setStyle({color:icoCol()});delete rots.cur;updHead()}
 
 // ---------- Kalman ----------
 const K={v:-1,lat:0,lng:0,t:0};
@@ -371,34 +374,32 @@ const CATS=[
  {k:'estado',n:'Estado',c:'#f39c12',i:'ti-mood-smile',o:[['sad','ti-mood-sad','Mal','Descuidado o poco recomendable'],['meh','ti-mood-empty','Normal','Correcto, sin más'],['happy','ti-mood-smile','Genial','Merece mucho la pena']]},
  {k:'dif',n:'Dificultad para encontrarlo',c:'#27ae60',i:'ti-search',o:[['g','bin:#2ecc40','Fácil','Se ve enseguida'],['a','bin:#f5a623','Media','Hay que buscar un poco'],['r','bin:#e74c3c','Difícil','Muy escondido']]},
  {k:'pub',n:'Para quién',c:'#e84393',i:'ti-users',o:[['kid','ti-mood-kid','Niños','Fácil y seguro para críos'],['fam','ti-users','Familia','Para ir todos juntos'],['adult','ti-user','Adultos','Acceso o búsqueda complicada'],['dog:yes','ti-dog','Con perro','Se puede ir con perro'],['dog:no','ti-paw-off','Sin perro','Mejor sin perro']]},
- {k:'tes',n:'Tesoro',c:'#155e75',i:'chest:closed',o:[['closed','chest:closed','Sin revisar','Aún no has mirado dentro'],['full','chest:full','Con tesoro','Hay cosas para cambiar'],['empty','chest:empty','Vacío','No queda nada'],['size:micro','szl:XS','Micro','Tubito o carrete'],['size:small','szl:S','Pequeño','Táper pequeño'],['size:regular','szl:M','Estándar','Táper o caja mediana'],['size:large','szl:L','Grande','Caja grande o cubo'],['size:xl','szl:XL','Muy grande','Más que una caja']]},
+ {k:'tes',n:'Tesoro',c:TCOL,i:'chest:closed',o:[['closed','chest:closed','Sin revisar','Aún no has mirado dentro'],['full','chest:full','Con tesoro','Hay cosas para cambiar'],['empty','chest:empty','Vacío','No queda nada'],['size:micro','szl:XS','Micro','Tubito o carrete'],['size:small','szl:S','Pequeño','Táper pequeño'],['size:regular','szl:M','Estándar','Táper o caja mediana'],['size:large','szl:L','Grande','Caja grande o cubo'],['size:xl','szl:XL','Muy grande','Más que una caja']]},
  {k:'cont',n:'Qué hay dentro',c:'#d4ac0d',m:1,i:'ti-shopping-bag',o:CONT.map(x=>[x[0],x[1],x[3],x[4]])},
  {k:'libreta',n:'Libreta',c:'#2e86de',m:1,i:'ti-notebook',o:[['room','ti-notebook','Hay sitio','Se puede firmar'],['fullbook','ti-notebook-off','Llena','Sin hueco para firmar'],['pen','ti-pencil','Con lápiz','Tiene con qué escribir'],['ruinedbook','ti-book-off','Destrozada','Rota o ilegible'],['nobook','ti-ban','No hay','Falta la libreta']]},
  {k:'dan',n:'Daños',c:'#c0392b',i:'ti-tool',o:[['ok','ti-circle-check','Bien','Sin daños'],['wet','ti-droplet','Mojado','Le entra agua'],['broken','ti-tool','Roto','Recipiente dañado'],['ruined','ti-trash','Destrozado','Hay que reponerlo']]}
 ];
 const OPTC={'ti-mood-sad':'#a01818','ti-mood-empty':'#1e8e3e','ti-mood-smile':'#8e2bd6','ti-mood-kid':'#e84393','ti-users':'#9b59b6','ti-user':'#7f8fa6','ti-box':'#a0a4a8','ti-gift':'#f1c40f','ti-notebook':'#2e86de','ti-notebook-off':'#e67e22','ti-pencil':'#16a085','ti-book-off':'#c0392b','ti-dog':'#8d5a2b','ti-paw-off':'#7f8c8d','ti-ban':'#e74c3c','ti-circle-check':'#2ecc40','ti-droplet':'#3498db','ti-tool':'#e74c3c','ti-trash':'#c0392b'};
 CONT.forEach(x=>OPTC[x[1]]=OPTC[x[1]]||x[2]);
-const optIcon=v=>v.startsWith('szl:')?`<span style="display:grid;place-items:center;min-width:28px;height:22px;padding:0 5px;border-radius:11px;background:#5a3a1a;border:1.5px solid #fff;color:#fff;font:800 11px system-ui">${v.slice(4)}</span>`:v.startsWith('sz:')?`<span style="display:grid;place-items:center;width:22px;height:22px"><span style="width:${v.slice(3)}px;height:${v.slice(3)}px;background:#c98a3d;border:2px solid #f1c40f;border-radius:3px"></span></span>`:v.startsWith('bin:')?`<i class="ti ti-search" style="color:${v.slice(4)};font-size:22px"></i>`:v.startsWith('chest:')?chestSVG(v.slice(6),26):v.startsWith('dot:')?`<span class="dot" style="background:${v.slice(4)}"></span>`:`<i class="ti ${v}" style="color:${OPTC[v]||'inherit'};font-size:22px"></i>`;
+const optIcon=v=>v.startsWith('szl:')?`<span style="display:grid;place-items:center;min-width:28px;height:22px;padding:0 5px;border-radius:11px;background:#0b5a66;border:1.5px solid #fff;color:#fff;font:800 11px system-ui">${v.slice(4)}</span>`:v.startsWith('sz:')?`<span style="display:grid;place-items:center;width:22px;height:22px"><span style="width:${v.slice(3)}px;height:${v.slice(3)}px;background:#c98a3d;border:2px solid #f1c40f;border-radius:3px"></span></span>`:v.startsWith('bin:')?`<i class="ti ti-search" style="color:${v.slice(4)};font-size:22px"></i>`:v.startsWith('chest:')?chestSVG(v.slice(6),26):v.startsWith('dot:')?`<span class="dot" style="background:${v.slice(4)}"></span>`:`<i class="ti ${v}" style="color:${OPTC[v]||'inherit'};font-size:22px"></i>`;
 let caches=store.get('caches',[]).map((c,i)=>Object.assign({id:c.id||Date.now()+i,notes:'',hint:'',attrs:{},logs:[]},c));
 caches.forEach(c=>{c.attrs=Object.assign({libreta:[],cont:[]},c.attrs||{});c.logs=c.logs||[];if(!c.src)c.src=(c.type||c.d||c.hint)?'gpx':'app';if(c.seen==null)c.seen=c.logs.some(l=>l.type==='found');if(c.orig){c.fix={lat:c.lat,lng:c.lng};c.lat=c.orig.lat;c.lng=c.orig.lng;delete c.orig}});
-const PREMIUM=true;
 // Valorar: solo los creados en la app (propios) o si has estado a menos de 50 m en los últimos 3 días
 const NEAR_M=50,NEAR_MS=3*864e5,NORATE='Para valorarlo tienes que haber estado a menos de 50 m en los últimos 3 días';
-const canRate=c=>c.src==='app'||(c.near&&Date.now()-c.near<NEAR_MS);
+const canRate=c=>cfg.master||c.src==='app'||(c.near&&Date.now()-c.near<NEAR_MS);
 function markNear(){if(!cur)return;const now=Date.now();let ch=false;caches.forEach(c=>{const d=Math.min(dist(cur.lat,cur.lng,c.lat,c.lng),c.fix?dist(cur.lat,cur.lng,c.fix.lat,c.fix.lng):1/0);if(d<=NEAR_M&&(!c.near||now-c.near>60000)){c.near=now;ch=true}});if(ch)saveC()}
-const T=c=>PREMIUM&&c.fix?c.fix:c; // punto al que se navega: la recolocación (hijo) si existe
+const T=c=>prem()&&c.fix?c.fix:c; // punto al que se navega: la recolocación (hijo) si existe
 const saveC=()=>store.set('caches',caches);
 const byId=id=>caches.find(c=>c.id===id);
 const layer=L.layerGroup().addTo(map),zoneLayer=L.layerGroup().addTo(map);
-const MW=88,MC=44,MR=34,FAR_Z=17;let selId=null;
-function zoomCls(){map.getContainer().classList.toggle('far',map.getZoom()<FAR_Z)}
-let soloId=null; // único cache visible en pantalla: muestra insignias y diana
-function calcSolo(){const b=map.getBounds(),v=caches.filter(c=>passF(c)&&b.contains([c.lat,c.lng]));return v.length===1?v[0].id:null}
-const isOpen=id=>id===selId||id===soloId;
-map.on('zoomend',()=>{zoomCls();if(caches.some(c=>c.fix))drawCaches()});zoomCls();
-map.on('moveend',()=>{if(calcSolo()!==soloId)drawCaches()});
+const MW=88,MC=44,MR=34;let selId=null;
+// Insignias y diana: se ocultan al bajar a zoom 16 y vuelven al subir a 18 (en 17 se queda como estaba)
+let farZ=map.getZoom()<18;
+function zoomCls(){const z=map.getZoom(),was=farZ;if(z<=16)farZ=true;else if(z>=18)farZ=false;map.getContainer().classList.toggle('far',farZ);return was!==farZ}
+const isOpen=id=>id===selId;
+map.on('zoomend',()=>{if(zoomCls()){if(farZ)selId=null;drawCaches()}});zoomCls();
 function select(id){if(selId===id)return;selId=id;drawCaches()}
-map.on('click',()=>{if(selId!=null&&!$('radial').classList.contains('show')){selId=null;drawCaches()}});
+map.on('click',()=>{if(Date.now()-lastMv<600)return;if(selId!=null&&!$('radial').classList.contains('show')){selId=null;drawCaches()}});
 function badge(j,inner,bg){const a=(-90+j*360/CATS.length)*Math.PI/180,x=MC+Math.cos(a)*MR-12,y=MC+Math.sin(a)*MR-12;return `<span class="s" style="left:${x.toFixed(1)}px;top:${y.toFixed(1)}px;${bg?'background:'+bg:'background:none;border:0;box-shadow:none'}">${inner}</span>`}
 const ti=ic=>`<i class="ti ${ic}"></i>`;
 function markerHTML(c){
@@ -411,7 +412,7 @@ function markerHTML(c){
     if(k.k==='dif'&&v)h+=badge(j,ti('ti-search'),{g:'#2ecc40',a:'#f5a623',r:'#e74c3c'}[v]);
     if(k.k==='pub'&&(v||a.dog)){const dg=a.dog?`<b class="plus" style="background:${a.dog==='yes'?'#8d5a2b':'#555'}"><i class="ti ${a.dog==='yes'?'ti-dog':'ti-paw-off'}" style="font-size:10px"></i></b>`:'';
       h+=v?badge(j,ti({kid:'ti-mood-kid',fam:'ti-users',adult:'ti-user'}[v])+dg,{kid:'#e84393',fam:'#9b59b6',adult:'#34495e'}[v]):badge(j,ti(a.dog==='yes'?'ti-dog':'ti-paw-off'),a.dog==='yes'?'#8d5a2b':'#7f8c8d')}
-    if(k.k==='tes'&&(v||a.size)){const L0={micro:'XS',small:'S',regular:'M',large:'L',xl:'XL'}[a.size];h+=badge(j,(v?chestSVG(v,26):chestSVG('closed',26))+(L0?`<b class="plus" style="background:#5a3a1a">${L0}</b>`:''))}
+    if(k.k==='tes'&&(v||a.size)){const L0={micro:'XS',small:'S',regular:'M',large:'L',xl:'XL'}[a.size];h+=badge(j,(v?chestSVG(v,26):chestSVG('closed',26))+(L0?`<b class="plus" style="background:#0b5a66">${L0}</b>`:''))}
     const vc=k.k==='cont'&&v?v.filter(x=>CONT.some(c=>c[0]===x)):[];
     if(k.k==='cont'&&vc.length){const v=vc,f=CONT.find(x=>x[0]===(v.includes('bug')?'bug':v[0]));h+=badge(j,ti(f[1])+(v.length>1?`<b class="plus">+${v.length-1}</b>`:''),f[2])}
     if(k.k==='libreta'&&v&&v.length){const o=v.includes('nobook')?['ti-ban','#7f1d1d']:v.includes('ruinedbook')?['ti-book-off','#c0392b']:v.includes('fullbook')?['ti-notebook-off','#e67e22']:v.includes('room')?['ti-notebook','#2e86de']:['ti-pencil','#16a085'];h+=badge(j,ti(o[0]),o[1])}
@@ -421,10 +422,10 @@ function markerHTML(c){
 }
 const DIANA='<svg width="30" height="30" viewBox="0 0 30 30"><circle cx="15" cy="15" r="13" fill="#fff" stroke="#ff4f00" stroke-width="3"/><circle cx="15" cy="15" r="8" fill="#ff4f00"/><circle cx="15" cy="15" r="3.5" fill="#fff"/></svg>';
 function drawCaches(){
-  layer.clearLayers();soloId=calcSolo();
+  layer.clearLayers();
   caches.forEach(c=>{
     if(!passF(c))return;
-    if(c.fix&&(map.getZoom()>=17||target===c.id||isOpen(c.id))){L.polyline([[c.lat,c.lng],[c.fix.lat,c.fix.lng]],{color:'#ff4f00',weight:2,dashArray:'4 4',interactive:false}).addTo(layer);
+    if(c.fix&&prem()&&(!farZ||target===c.id||isOpen(c.id))){L.polyline([[c.lat,c.lng],[c.fix.lat,c.fix.lng]],{color:'#ff4f00',weight:2,dashArray:'4 4',interactive:false}).addTo(layer);
       L.marker([c.fix.lat,c.fix.lng],{icon:L.divIcon({className:'',html:DIANA,iconSize:[30,30],iconAnchor:[15,15]})}).addTo(layer).on('click',e=>{L.DomEvent.stopPropagation(e);showCache(c.id)})}
     const m=L.marker([c.lat,c.lng],{icon:L.divIcon({className:'cmw',html:markerHTML(c),iconSize:[88,88],iconAnchor:[44,44]})}).addTo(layer);
     let tmr=null;
@@ -468,8 +469,8 @@ $('roptB').onclick=e=>{
   else if(k.m){const arr=c.attrs[k.k]=c.attrs[k.k]||[];const i=arr.indexOf(v);i<0?arr.push(v):arr.splice(i,1)}else c.attrs[k.k]=c.attrs[k.k]===v?null:v;
   const keep=rId;drawCaches();rId=keep;pickCat(rCat);
 };
-map.on('click',closeRadial);
-map.on('move zoom',()=>{if(rId==null)return;const c=byId(rId);if(!c)return;const p=map.latLngToContainerPoint([c.lat,c.lng]),R0=$('radial');R0.style.left=p.x+'px';R0.style.top=p.y+'px'});
+let lastMv=0;map.on('click',()=>{if(Date.now()-lastMv>600)closeRadial()}); // un arrastre corto no cuenta como toque
+map.on('move zoom',()=>{lastMv=Date.now();if(rId==null)return;const c=byId(rId);if(!c)return;const p=map.latLngToContainerPoint([c.lat,c.lng]),R0=$('radial');R0.style.left=p.x+'px';R0.style.top=p.y+'px'});
 
 // ---------- Hojas (menú, ficha, formularios) ----------
 const sheet=$('sheet'),SC=$('sheetC');
@@ -537,6 +538,9 @@ const VIEWS={
   },
   settings(){
     openSheet(head('ti-adjustments','Ajustes')+`
+    <h3>Pruebas</h3>
+    <div class="row"><button id="sMaster" class="${cfg.master?'on':''}"><i class="ti ti-crown"></i>Máster</button><button id="sPrem" class="${cfg.premium?'on':''}"><i class="ti ti-diamond"></i>Premium</button></div>
+    <p class="hint">Máster: valorar cualquier cache sin límite de tiempo ni de distancia. Premium: filtros, pista de precisión e icono propio.</p>
     <h3>Mapa</h3>
     <label>Opacidad del mapa base: <b id="vBo">${Math.round(cfg.baseOp*100)}%</b></label><input type="range" id="sBo" min="20" max="100" value="${cfg.baseOp*100}">
     <label>Opacidad de capas encima (rutas, topo…): <b id="vOo">${Math.round(cfg.overOp*100)}%</b></label><input type="range" id="sOo" min="10" max="100" value="${cfg.overOp*100}">
@@ -555,6 +559,8 @@ const VIEWS={
     <textarea id="bkIn" placeholder="Pega aquí la copia y toca Restaurar" style="display:none;margin-top:8px"></textarea><button id="bkGo" style="display:none;width:100%">Restaurar</button>
     <h3>Tracestrack</h3>
     <input type="text" id="tsKey" placeholder="Pega aquí tu clave" autocomplete="off" value="${esc(tsKey)}"><button id="saveKey" style="width:100%"><i class="ti ti-key"></i>Guardar clave y recargar</button>`);
+    $('sMaster').onclick=e=>{cfg.master=!cfg.master;saveCfg();e.currentTarget.classList.toggle('on',cfg.master);toast(cfg.master?'Máster activado':'Máster desactivado')};
+    $('sPrem').onclick=e=>{cfg.premium=!cfg.premium;saveCfg();e.currentTarget.classList.toggle('on',cfg.premium);refreshCursor();drawCaches();toast(cfg.premium?'Premium activado':'Premium desactivado')};
     const bind=(id,fn)=>$(id).oninput=e=>{fn(e.target);saveCfg()};
     bind('sBo',t=>{cfg.baseOp=t.value/100;$('vBo').textContent=t.value+'%';applyOpacity()});
     bind('sOo',t=>{cfg.overOp=t.value/100;$('vOo').textContent=t.value+'%';applyOpacity()});
@@ -571,7 +577,8 @@ const VIEWS={
     $('saveKey').onclick=()=>{const k=$('tsKey').value.trim();store.set('tskey',k);if(k)store.set('base','Topográfico Tracestrack');location.reload()};
   },
   icon(){
-    openSheet(head('ti-user-circle','Icono personalizado')+`<p class="hint"><span class="tag">PREMIUM</span> Premium activado para pruebas.</p><div class="prowrap" id="pw"></div>
+    if(!prem()){openSheet(head('ti-user-circle','Icono personalizado')+'<p class="hint"><span class="tag">PREMIUM</span> Elegir icono y color del cursor es Premium.</p>');return}
+    openSheet(head('ti-user-circle','Icono personalizado')+`<p class="hint"><span class="tag">PREMIUM</span> Elige icono y color del cursor.</p><div class="prowrap" id="pw"></div>
     <div class="row" id="icRow">${Object.entries(ICONS).map(([k,v])=>`<button data-ic="${k}" class="${cfg.icon===k?'on':''}" style="flex:0 0 64px">${v==='chest'?chestSVG('full',30):v?`<i class="ti ${v}"></i>`:'<i class="ti ti-navigation-filled"></i>'}</button>`).join('')}</div>
     <div class="sw" style="margin-top:10px"><span>Color del cursor</span><label class="pal" style="margin:0"><button tabindex="-1" style="pointer-events:none"><i class="ti ti-palette"></i><span class="sw3" id="swIc" style="background:${cfg.iconColor}"></span></button><input type="color" id="icCol" value="${cfg.iconColor}" aria-label="Color del cursor"></label></div>`);
     $('icRow').onclick=e=>{const b=e.target.closest('[data-ic]');if(!b)return;cfg.icon=b.dataset.ic;saveCfg();refreshCursor();$('icRow').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))};
@@ -599,7 +606,7 @@ function showCache(id){
     <div class="badges">${chips||'<span class="hint">Sin valorar. Toca dos veces el cache en el mapa para valorarlo.</span>'}</div>
     <div class="row"><button id="cSeen" class="${c.seen?'on':''}"><i class="ti ${c.seen?'ti-eye':'ti-eye-off'}"></i>${c.seen?'Visto':'No visto'}</button><button data-go="${c.id}"><i class="ti ti-navigation"></i>Ir</button><button id="cRate"><i class="ti ${canRate(c)?'ti-mood-smile':'ti-lock'}"></i>Valorar</button></div>
     <button id="cMove" style="width:100%;margin-top:8px"><i class="ti ti-arrows-move"></i>Recolocar en el mapa</button>
-    ${c.fix?`<div class="pfix"><b><i class="ti ti-target-arrow" style="color:var(--acc)"></i> Pista de precisión</b> <span class="tag">PREMIUM</span><p class="hint">La diana marca dónde está de verdad: a ${fmtD(dist(c.lat,c.lng,c.fix.lat,c.fix.lng))} de la coordenada publicada${(c.fixes||[]).length>1?', media de '+c.fixes.length+' recolocaciones':''}. Se navega hacia la diana.</p><button id="cOrig" style="width:100%"><i class="ti ti-trash"></i>Quitar recolocación</button></div>`:''}
+    ${c.fix&&!prem()?`<div class="pfix"><p class="hint" style="margin:0 0 8px">Tiene una recolocación guardada. Ver la diana es <span class="tag">PREMIUM</span></p><button id="cOrig" style="width:100%"><i class="ti ti-trash"></i>Quitar recolocación</button></div>`:''}${c.fix&&prem()?`<div class="pfix"><b><i class="ti ti-target-arrow" style="color:var(--acc)"></i> Pista de precisión</b> <span class="tag">PREMIUM</span><p class="hint">La diana marca dónde está de verdad: a ${fmtD(dist(c.lat,c.lng,c.fix.lat,c.fix.lng))} de la coordenada publicada${(c.fixes||[]).length>1?', media de '+c.fixes.length+' recolocaciones':''}. Se navega hacia la diana.</p><button id="cOrig" style="width:100%"><i class="ti ti-trash"></i>Quitar recolocación</button></div>`:''}
     ${c.hint?`<h3>Pista</h3><button id="cHint" style="width:100%"><i class="ti ti-eye"></i>Ver pista</button><p id="cHintT" class="hint" style="display:none">${esc(c.hint)}</p>`:''}
     <h3>Editar</h3>
     <label>Nombre</label><input type="text" id="eName" value="${esc(c.name)}">
@@ -709,11 +716,11 @@ function cacheVals(c,k){const a=c.attrs;
   if(k==='seen'){const v=[],f=c.seen;v.push(f?'found':'notfound');const rev=c.logs.length||['estado','dif','pub','tes','dan','dog','size'].some(x=>a[x])||(a.libreta||[]).length||(a.cont||[]).length;v.push(rev?'rev':'unrev');return v}
   const base=Array.isArray(a[k])?a[k]:(a[k]?[a[k]]:[]);
   return base.concat(k==='pub'&&a.dog?['dog:'+a.dog]:[]).concat(k==='tes'&&a.size?['size:'+a.size]:[])}
-function passF(c){const F=cfg.flt||{};return Object.keys(F).every(k=>!F[k].length||cacheVals(c,k).some(v=>F[k].includes(v)))}
-function fltOn(){return Object.values(cfg.flt||{}).some(x=>x.length)}
+function passF(c){if(!prem())return true;const F=cfg.flt||{};return Object.keys(F).every(k=>!F[k].length||cacheVals(c,k).some(v=>F[k].includes(v)))}
+function fltOn(){return prem()&&Object.values(cfg.flt||{}).some(x=>x.length)}
 function fltUI(){const on=fltOn();$('bFlt').classList.toggle('on',on);$('fltBar').classList.toggle('show',on);if(on)$('fltTxt').textContent='Filtro: '+caches.filter(passF).length+' de '+caches.length}
 $('fltOff').onclick=()=>{cfg.flt={};saveCfg();drawCaches()};
-$('bFlt').onclick=()=>VIEWS.filters();
+$('bFlt').onclick=()=>prem()?VIEWS.filters():toast('Los filtros son Premium',2000);
 VIEWS.filters=()=>{
   const groups=[['seen',FEXTRA.seen.n,FEXTRA.seen.o]].concat(CATS.map(k=>[k.k,SHORT[k.k],k.o]));
   const html=groups.map(([k,n,o])=>`<h3>${n}</h3><div class="fg">${o.map(([v,ic,t])=>`<button data-fk="${k}" data-fv="${v}" class="${(cfg.flt[k]||[]).includes(v)?'on':''}">${optIcon(ic)}${t}</button>`).join('')}</div>`).join('');
