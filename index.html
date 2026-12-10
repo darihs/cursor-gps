@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
-<title>Cursor GPS Preciso</title>
+<title>VeoCofre</title>
 <meta name="theme-color" content="#141517">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
@@ -154,15 +154,15 @@ label{display:block;color:var(--mut);font-size:13px;margin:8px 0 4px}
   <div class="row">
     <button id="bStart" class="on"><i class="ti ti-satellite"></i>GPS</button>
     <button id="bCompass"><i class="ti ti-compass"></i>Brújula</button>
-    <button id="bAvg"><i class="ti ti-target" id="avgIc"></i>Precisa</button>
-    <button id="bNew"><i class="ti ti-square-plus"></i>Cache</button>
+    <button id="bAvg"><i class="ti ti-target" id="avgIc"></i>Precisión</button>
+    <button id="bNew"><i class="ti ti-square-plus"></i>Nuevo</button>
     <button id="bMine"><i class="ti ti-box"></i>Mis caches</button>
   </div>
 </div>
 
 <!-- Menú ☰ -->
 <div class="drawer" id="drawer"><div class="shade" data-close></div><nav>
-  <h2>Cursor GPS</h2>
+  <button class="mi" id="uBtn" data-open="account" style="min-height:60px;gap:10px;margin-bottom:6px;border-bottom:1px solid var(--line);border-radius:10px 10px 0 0"><i class="ti ti-brand-google"></i>Iniciar sesión</button>
   <button class="mi" data-open="mine"><i class="ti ti-box"></i>Mis caches</button>
   <button class="mi pro" style="color:var(--mut)" data-open="public"><i class="ti ti-world"></i>Caches públicos<span class="tag">PRONTO</span></button>
   <button class="mi" data-open="zone"><i class="ti ti-map-search"></i>Buscar por zona</button>
@@ -170,6 +170,7 @@ label{display:block;color:var(--mut);font-size:13px;margin:8px 0 4px}
   <button class="mi" data-open="settings"><i class="ti ti-adjustments"></i>Ajustes</button>
   <button class="mi pro" data-open="icon"><i class="ti ti-user-circle"></i>Icono personalizado<span class="tag">PREMIUM</span></button>
   <button class="mi pro" style="color:var(--mut)" data-open="publish"><i class="ti ti-world-upload"></i>Publicar caches<span class="tag">PRONTO</span></button>
+  <p class="hint" style="margin:auto 10px 0;padding-top:12px">VeoCofre</p>
 </nav></div>
 
 <div class="sheet" id="sheet"><div class="card" id="sheetC"></div></div>
@@ -388,6 +389,7 @@ const CATS=[
 const OPTC={'ti-mood-sad':'#a01818','ti-mood-empty':'#1e8e3e','ti-mood-smile':'#8e2bd6','ti-mood-kid':'#e84393','ti-users':'#9b59b6','ti-user':'#7f8fa6','ti-box':'#a0a4a8','ti-gift':'#f1c40f','ti-notebook':'#2e86de','ti-notebook-off':'#e67e22','ti-pencil':'#16a085','ti-book-off':'#c0392b','ti-dog':'#8d5a2b','ti-paw-off':'#7f8c8d','ti-ban':'#e74c3c','ti-circle-check':'#2ecc40','ti-droplet':'#3498db','ti-tool':'#e74c3c','ti-trash':'#c0392b'};
 CONT.forEach(x=>OPTC[x[1]]=OPTC[x[1]]||x[2]);
 const optIcon=v=>v.startsWith('szl:')?`<span style="display:grid;place-items:center;min-width:28px;height:22px;padding:0 5px;border-radius:11px;background:#0b5a66;border:1.5px solid #fff;color:#fff;font:800 11px system-ui">${v.slice(4)}</span>`:v.startsWith('sz:')?`<span style="display:grid;place-items:center;width:22px;height:22px"><span style="width:${v.slice(3)}px;height:${v.slice(3)}px;background:#c98a3d;border:2px solid #f1c40f;border-radius:3px"></span></span>`:v.startsWith('bin:')?`<i class="ti ti-search" style="color:${v.slice(4)};font-size:22px"></i>`:v.startsWith('chest:')?chestSVG(v.slice(6),26):v.startsWith('dot:')?`<span class="dot" style="background:${v.slice(4)}"></span>`:`<i class="ti ${v}" style="color:${OPTC[v]||'inherit'};font-size:22px"></i>`;
+const normC=(c,i)=>{c=Object.assign({id:c.id||Date.now()+(i||0),notes:'',hint:'',attrs:{},logs:[]},c);c.attrs=Object.assign({libreta:[],cont:[]},c.attrs||{});c.logs=c.logs||[];if(c.seen==null)c.seen=c.logs.some(l=>l.type==='found');return c};
 let caches=store.get('caches',[]).map((c,i)=>Object.assign({id:c.id||Date.now()+i,notes:'',hint:'',attrs:{},logs:[]},c));
 caches.forEach(c=>{c.attrs=Object.assign({libreta:[],cont:[]},c.attrs||{});c.logs=c.logs||[];if(!c.src)c.src=(c.type||c.d||c.hint)?'gpx':'app';if(c.seen==null)c.seen=c.logs.some(l=>l.type==='found');if(c.orig){c.fix={lat:c.lat,lng:c.lng};c.lat=c.orig.lat;c.lng=c.orig.lng;delete c.orig}});
 // Valorar: solo los creados en la app (propios) o si has estado a menos de 50 m en los últimos 3 días
@@ -395,7 +397,7 @@ const NEAR_M=50,NEAR_MS=3*864e5,NORATE='Para valorarlo tienes que haber estado a
 const canRate=c=>cfg.master||c.src==='app'||(c.near&&Date.now()-c.near<NEAR_MS);
 function markNear(){if(!cur)return;const now=Date.now();let ch=false;caches.forEach(c=>{const d=Math.min(dist(cur.lat,cur.lng,c.lat,c.lng),c.fix?dist(cur.lat,cur.lng,c.fix.lat,c.fix.lng):1/0);if(d<=NEAR_M&&(!c.near||now-c.near>60000)){c.near=now;ch=true}});if(ch)saveC()}
 const T=c=>prem()&&c.fix?c.fix:c; // punto al que se navega: la recolocación (hijo) si existe
-const saveC=()=>store.set('caches',caches);
+const saveC=()=>{store.set('caches',caches);if(synced)queueSync()};
 const byId=id=>caches.find(c=>c.id===id);
 const layer=L.layerGroup().addTo(map),zoneLayer=L.layerGroup().addTo(map);
 const MW=88,MC=44,MR=34;let selId=null;
@@ -495,9 +497,9 @@ const head=(ic,t)=>`<h2><i class="ti ${ic}"></i>${t}<button data-x style="margin
 const VIEWS={
   mine(sel){
     const row=c=>miniIco(c)+`<span>${esc(c.name)}<br><small class="hint">${esc(fmt(c.lat,c.lng))}${cur?' · '+fmtD(dist(cur.lat,cur.lng,c.lat,c.lng)):''}${c.seen?' · visto':''}</small></span>`;
-    const list=caches.length?caches.map(c=>sel?`<label><input type="checkbox" data-ck="${c.id}">${row(c)}</label>`:`<div>${row(c)}<button data-go="${c.id}"><i class="ti ti-navigation"></i></button><button data-show="${c.id}"><i class="ti ti-pencil"></i></button></div>`).join(''):'<p class="hint">Aún no tienes caches. Añade uno con + Cache.</p>';
+    const list=caches.length?caches.map(c=>sel?`<label><input type="checkbox" data-ck="${c.id}">${row(c)}</label>`:`<div>${row(c)}<button data-go="${c.id}"><i class="ti ti-navigation"></i></button><button data-show="${c.id}"><i class="ti ti-pencil"></i></button></div>`).join(''):'<p class="hint">Aún no tienes caches. Añade uno con Nuevo.</p>';
     const top=sel?`<div class="row" style="margin-bottom:8px"><button id="sAll"><i class="ti ti-checks"></i>Todos</button>${fltOn()?'<button id="sFlt"><i class="ti ti-filter"></i>Los del filtro</button>':''}<button data-view="mine"><i class="ti ti-x"></i>Terminar</button></div><p class="hint">Marca los caches y elige qué hacer con ellos.</p>`
-      :`<div class="row" style="margin-bottom:8px"><button data-view="new" class="on"><i class="ti ti-square-plus"></i>Nuevo</button><button data-view="import"><i class="ti ti-file-import"></i>Importar GPX</button>${caches.length?'<button data-view="sel"><i class="ti ti-list-check"></i>Seleccionar</button>':''}</div><p class="hint">Toca uno para ver su ficha. En el mapa: un toque abre la ficha y dos toques la valoración rápida (si lo creaste tú o has estado a menos de 50 m en los últimos 3 días).</p>`;
+      :`${caches.length?'<div class="row" style="margin-bottom:8px"><button data-view="sel"><i class="ti ti-list-check"></i>Seleccionar</button></div>':''}<p class="hint">Toca uno para ver su ficha. En el mapa: un toque abre la ficha y dos toques la valoración rápida (si lo creaste tú o has estado a menos de 50 m en los últimos 3 días).</p>`;
     openSheet(head('ti-box','Mis caches')+top+`<div class="list">${list}</div>`+(sel?`<div class="selBar row"><button id="sDel"></button><button id="sPub" style="color:var(--mut)"><i class="ti ti-world-upload"></i>Publicar<span class="tag" style="margin-left:4px">PRONTO</span></button></div>`:''));
     if(!sel)return;
     const cks=()=>[...SC.querySelectorAll('[data-ck]')],ids=()=>cks().filter(x=>x.checked).map(x=>+x.dataset.ck),d=$('sDel');
@@ -744,6 +746,76 @@ VIEWS.filters=()=>{
   SC.querySelectorAll('[data-fk]').forEach(b=>b.onclick=()=>{const k=b.dataset.fk,v=b.dataset.fv,a=cfg.flt[k]=cfg.flt[k]||[];const i=a.indexOf(v);i<0?a.push(v):a.splice(i,1);b.classList.toggle('on',i<0);saveCfg();drawCaches();cnt()});
   $('fClear').onclick=()=>{cfg.flt={};saveCfg();drawCaches();VIEWS.filters()};
 };
+
+// ---------- Cuenta y sincronización (Firebase, plan gratuito) ----------
+// Datos: users/{uid} (nombre, foto, última vez) y users/{uid}/caches/{id} (cada cache tal cual, con upd; borrado = {del:true}).
+// Preparado para después: caches/{id} públicos, caches/{id}/visits, caches/{id}/stats y ledger/{uid} (ver reglas).
+const FBV='13.4.0',FBC={apiKey:"AIzaSyCxxxsGurRSloaWw1FHLzjIWHMt-ExM2EE",authDomain:"veocofre-cf92b.firebaseapp.com",projectId:"veocofre-cf92b",storageBucket:"veocofre-cf92b.firebasestorage.app",messagingSenderId:"839108827687",appId:"1:839108827687:web:6fac47f0f1fd5bcbdf0c02"};
+var FB=null,user=null,synced=null,syncT=null,syncing=false,syncErr='';
+const stab=v=>Array.isArray(v)?'['+v.map(stab).join(',')+']':v&&typeof v==='object'?'{'+Object.keys(v).sort().filter(k=>v[k]!==undefined).map(k=>JSON.stringify(k)+':'+stab(v[k])).join(',')+'}':JSON.stringify(v===undefined?null:v);
+const hashC=c=>stab(Object.assign({},c,{upd:0}));
+async function fbLoad(){
+  if(FB)return FB;const u='https://www.gstatic.com/firebasejs/'+FBV+'/firebase-';
+  const[A,Au,S]=await Promise.all([import(u+'app.js'),import(u+'auth.js'),import(u+'firestore-lite.js')]);
+  const app=A.initializeApp(FBC);FB={a:Au,s:S,auth:Au.getAuth(app),db:S.getFirestore(app)};return FB;
+}
+function login(){
+  if(!FB){toast('Conectando con el servidor… vuelve a tocar en un momento',2200);fbLoad().catch(()=>toast('Sin conexión'));return}
+  FB.a.signInWithPopup(FB.auth,new FB.a.GoogleAuthProvider()).catch(e=>{if(!/popup-closed|cancelled-popup/.test(e&&e.code||''))toast('No se pudo iniciar sesión ('+(e.code||e.message)+')',3500)});
+}
+async function logout(){clearTimeout(syncT);await push();synced=null;await FB.a.signOut(FB.auth);closeSheet();toast('Sesión cerrada. Tus caches siguen en este móvil',2600)}
+// Al entrar: junta lo de la nube con lo del móvil (gana el cambio más reciente) y sube lo que falte
+async function pull(){
+  if(!user)return;const S=FB.s,db=FB.db;syncing=true;userUI();
+  try{
+    S.setDoc(S.doc(db,'users',user.uid),{name:user.displayName||'',photo:user.photoURL||'',last:Date.now()},{merge:true}).catch(()=>{});
+    const snap=await S.getDocs(S.collection(db,'users',user.uid,'caches'));
+    const loc=new Map(caches.map(c=>[String(c.id),c])),sy=new Map();
+    snap.forEach(d=>{const r=d.data(),id=d.id,l=loc.get(id);sy.set(id,r.del?'del':hashC(r));
+      if(r.del){if(l&&(l.upd||0)<=(r.upd||0))loc.delete(id);return}
+      if(!l||(r.upd||0)>(l.upd||0))loc.set(id,normC(r))});
+    caches=[...loc.values()];synced=sy;syncErr='';
+    if(target!=null&&!byId(target))endNav();
+  }catch(e){syncErr=e.code||e.message||'error'}
+  syncing=false;drawCaches();userUI();
+}
+function queueSync(){clearTimeout(syncT);syncT=setTimeout(push,1500)}
+async function push(){
+  if(!user||!synced)return;if(syncing){queueSync();return}
+  const S=FB.s,db=FB.db,now=Date.now(),ops=[],seen=new Set();
+  caches.forEach(c=>{const id=String(c.id),h=hashC(c);seen.add(id);if(synced.get(id)!==h){c.upd=now;ops.push([id,h,JSON.parse(JSON.stringify(c))])}});
+  synced.forEach((h,id)=>{if(h!=='del'&&!seen.has(id))ops.push([id,'del',{del:true,upd:now}])});
+  if(!ops.length)return;
+  syncing=true;userUI();store.set('caches',caches);
+  try{for(let i=0;i<ops.length;i+=400){const part=ops.slice(i,i+400),b=S.writeBatch(db);part.forEach(([id,,d])=>b.set(S.doc(db,'users',user.uid,'caches',id),d));await b.commit();part.forEach(([id,h])=>synced.set(id,h))}syncErr=''}
+  catch(e){syncErr=e.code||e.message||'error'}
+  syncing=false;userUI();
+}
+const avatar=s=>user&&user.photoURL?`<img src="${esc(user.photoURL)}" referrerpolicy="no-referrer" alt="" style="width:${s}px;height:${s}px;border-radius:50%;flex:none;object-fit:cover">`:`<span style="width:${s}px;height:${s}px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font-weight:700;flex:none;font-size:${s/2}px">${esc(((user&&(user.displayName||user.email))||'?')[0].toUpperCase())}</span>`;
+const syncTxt=()=>syncErr?'Sin sincronizar':syncing?'Sincronizando…':synced?'Sincronizado':'Conectando…';
+function userUI(){
+  const b=$('uBtn');if(!b)return;
+  b.innerHTML=user?`${avatar(32)}<span style="flex:1;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.25">${esc(user.displayName||user.email)}<br><small style="color:${syncErr?'#e5413b':'var(--mut)'}">${syncTxt()}</small></span>`
+    :`<i class="ti ti-brand-google"></i><span style="flex:1;text-align:left;line-height:1.25">Iniciar sesión<br><small style="color:var(--mut)">Guarda tus caches en tu cuenta</small></span>`;
+  if($('acSync'))$('acSync').textContent=syncTxt()+(syncErr?' ('+syncErr+')':'');
+}
+VIEWS.account=()=>{
+  if(!user){login();return}
+  openSheet(head('ti-user-circle','Mi cuenta')+`
+    <div style="display:flex;align-items:center;gap:12px;margin:4px 0 10px">${avatar(56)}<div style="min-width:0"><b>${esc(user.displayName||'')}</b><br><small class="hint">${esc(user.email||'')}</small></div></div>
+    <h3>Sincronización</h3>
+    <p class="hint" id="acSync">${syncTxt()}</p>
+    <button id="acNow" style="width:100%"><i class="ti ti-refresh"></i>Sincronizar ahora</button>
+    <h3>Privacidad</h3>
+    <p class="hint">Tus caches, valoraciones y logs se guardan en tu cuenta y solo los ves tú. Cuando llegue Publicar, la comunidad verá solo lo que tú publiques. De Google solo se usan tu nombre, tu correo y tu foto para identificarte.</p>
+    <h3>Sesión</h3>
+    <button id="acOut" style="width:100%"><i class="ti ti-logout"></i>Cerrar sesión</button>`);
+  $('acNow').onclick=async()=>{await push();await pull();toast(syncErr?'No se pudo sincronizar':'Sincronizado')};
+  $('acOut').onclick=logout;
+};
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&synced){clearTimeout(syncT);push()}});
+setTimeout(()=>fbLoad().then(F=>F.a.onAuthStateChanged(F.auth,u=>{user=u;synced=null;syncErr='';userUI();if(u)pull()})).catch(()=>{}),300);
+userUI();
 
 // ---------- Km, pantalla encendida, copiar ----------
 function setKmLabel(){$('rawL').textContent=cfg.km?'recorrido':'GPS bruto';$('raw').textContent=cfg.km?fmtD(km):'—'}
