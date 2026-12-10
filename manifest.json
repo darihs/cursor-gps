@@ -1,6 +1,6 @@
 {
- "name": "Cursor GPS Preciso",
- "short_name": "Cursor GPS",
+ "name": "VeoCofre",
+ "short_name": "VeoCofre",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
