@@ -170,7 +170,7 @@ label{display:block;color:var(--mut);font-size:13px;margin:8px 0 4px}
   <button class="mi" data-open="settings"><i class="ti ti-adjustments"></i>Ajustes</button>
   <button class="mi pro" data-open="icon"><i class="ti ti-user-circle"></i>Icono personalizado<span class="tag">PREMIUM</span></button>
   <button class="mi" data-open="publish"><i class="ti ti-world-upload"></i>Publicar caches</button>
-  <p class="hint" style="margin:auto 10px 0;padding-top:12px">VeoCofre</p>
+  <p class="hint" style="margin:auto 10px 0;padding-top:12px">VeoCofre · alfa 0.5 (11-12-2026)</p>
 </nav></div>
 
 <div class="sheet" id="sheet"><div class="card" id="sheetC"></div></div>
@@ -220,7 +220,7 @@ const overs={
 };
 function applyOpacity(){Object.values(bases).forEach(l=>l.setOpacity(cfg.baseOp));Object.values(overs).forEach(l=>l.setOpacity(cfg.overOp))}
 applyOpacity();
-const DEF='Satélite Esri (mundial)',savedB=store.get('base',DEF),savedO=store.get('overs',['Rutas de senderismo (GR, PR, SL)']);
+const DEF='Satélite PNOA (España, muy nítido)',savedB=store.get('base',DEF),savedO=store.get('overs',['Rutas de senderismo (GR, PR, SL)']);
 let curBase=bases[savedB]||bases[DEF];curBase.addTo(map);
 savedO.forEach(n=>overs[n]&&overs[n].addTo(map));
 const order=Object.keys(bases);let fails=0,loaded=0;
@@ -559,7 +559,7 @@ const VIEWS={
   },
   settings(){
     openSheet(head('ti-adjustments','Ajustes')+`
-    <h3>Pruebas</h3>
+    <h3>Pruebas (solo durante la alfa)</h3>
     <div class="row"><button id="sMaster" class="${cfg.master?'on':''}"><i class="ti ti-crown"></i>Máster</button><button id="sPrem" class="${cfg.premium?'on':''}"><i class="ti ti-diamond"></i>Premium</button></div>
     <p class="hint">Máster: valorar cualquier cache sin límite de tiempo ni de distancia. Premium: filtros, pista de precisión e icono propio.</p>
     <h3>Mapa</h3>
@@ -890,7 +890,9 @@ function login(){
   if(!FB){toast('Conectando con el servidor… vuelve a tocar en un momento',2200);fbLoad().catch(()=>toast('Sin conexión'));return}
   FB.a.signInWithPopup(FB.auth,new FB.a.GoogleAuthProvider()).catch(e=>{if(!/popup-closed|cancelled-popup/.test(e&&e.code||''))toast('No se pudo iniciar sesión ('+(e.code||e.message)+')',3500)});
 }
-async function logout(){clearTimeout(syncT);await push();synced=null;await FB.a.signOut(FB.auth);closeSheet();toast('Sesión cerrada. Tus caches siguen en este móvil',2600)}
+async function logout(wipe){clearTimeout(syncT);await push();synced=null;await FB.a.signOut(FB.auth);closeSheet();
+  if(wipe){caches=[];target=null;navOff=true;store.set('caches',[]);store.set('vhash',{});Object.keys(vh).forEach(k=>delete vh[k]);buildPubs();drawCaches();toast('Sesión cerrada y caches borrados de este móvil. Siguen guardados en tu cuenta',3200)}
+  else toast('Sesión cerrada. Tus caches siguen en este móvil',2600)}
 // Al entrar: junta lo de la nube con lo del móvil (gana el cambio más reciente) y sube lo que falte
 async function pull(){
   if(!user)return;const S=FB.s,db=FB.db;syncing=true;userUI();
@@ -936,9 +938,11 @@ VIEWS.account=()=>{
     <h3>Privacidad</h3>
     <p class="hint">Tus caches, valoraciones y logs se guardan en tu cuenta y solo los ves tú. Lo que es público: los caches que publiques (con tu nombre de Google como autor) y tu valoración y tus logs de los caches públicos. De Google solo se usan tu nombre, tu correo y tu foto para identificarte.</p>
     <h3>Sesión</h3>
-    <button id="acOut" style="width:100%"><i class="ti ti-logout"></i>Cerrar sesión</button>`);
+    <button id="acOut" style="width:100%"><i class="ti ti-logout"></i>Cerrar sesión</button>
+    <div id="acOutQ" style="display:none"><p class="hint">¿Qué hacemos con los caches guardados en este móvil? En tu cuenta se quedan siempre.</p><button id="acKeep" style="width:100%;margin-bottom:8px"><i class="ti ti-device-mobile"></i>Dejarlos en este móvil</button><button id="acWipe" style="width:100%"><i class="ti ti-trash"></i>Borrarlos de este móvil (móvil prestado o compartido)</button></div>`);
   $('acNow').onclick=async()=>{await push();await pull();toast(syncErr?'No se pudo sincronizar':'Sincronizado')};
-  $('acOut').onclick=logout;
+  $('acOut').onclick=()=>{$('acOut').style.display='none';$('acOutQ').style.display='block'};
+  $('acKeep').onclick=()=>logout(false);$('acWipe').onclick=()=>logout(true);
 };
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&synced){clearTimeout(syncT);push()}});
 {const s=store.get('pubs',null);if(s){pubDocs=s.d||[];pubVisits=s.v||[];buildPubs()}}
