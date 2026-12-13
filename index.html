@@ -163,6 +163,8 @@ label{display:block;color:var(--mut);font-size:13px;margin:8px 0 4px}
 <!-- Menú ☰ -->
 <div class="drawer" id="drawer"><div class="shade" data-close></div><nav>
   <button class="mi" id="uBtn" data-open="account" style="min-height:60px;gap:10px;margin-bottom:6px;border-bottom:1px solid var(--line);border-radius:10px 10px 0 0"><i class="ti ti-brand-google"></i>Iniciar sesión</button>
+  <button class="mi" data-open="steps" id="mSteps" style="display:none"><i class="ti ti-shoe"></i>Pasitos al cofre<b id="mStepsN" style="margin-left:auto;color:var(--acc)"></b></button>
+  <button class="mi" data-open="admin" id="mAdm" style="display:none"><i class="ti ti-shield-check"></i>Administración</button>
   <button class="mi" data-open="mine"><i class="ti ti-box"></i>Mis caches</button>
   <button class="mi" data-open="public"><i class="ti ti-world"></i>Caches públicos</button>
   <button class="mi" data-open="zone"><i class="ti ti-map-search"></i>Buscar por zona</button>
@@ -170,7 +172,7 @@ label{display:block;color:var(--mut);font-size:13px;margin:8px 0 4px}
   <button class="mi" data-open="settings"><i class="ti ti-adjustments"></i>Ajustes</button>
   <button class="mi pro" data-open="icon"><i class="ti ti-user-circle"></i>Icono personalizado<span class="tag">PREMIUM</span></button>
   <button class="mi" data-open="publish"><i class="ti ti-world-upload"></i>Publicar caches</button>
-  <p class="hint" style="margin:auto 10px 0;padding-top:12px">VeoCofre · alfa 0.6 (13-12-2026)</p>
+  <p class="hint" style="margin:auto 10px 0;padding-top:12px">VeoCofre · alfa 0.8 (13-12-2026)</p>
 </nav></div>
 
 <div class="sheet" id="sheet"><div class="card" id="sheetC"></div></div>
@@ -194,7 +196,9 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 
 // ---------- Ajustes ----------
 const cfg=Object.assign({thr:store.get('thr',25),baseOp:1,overOp:.85,trkColor:'#ff4f00',trkW:3,km:false,wake:false,trkShow:true,flt:{},icon:'arrow',iconColor:'#ff4f00'},store.get('cfg',{}));
-const prem=()=>!!cfg.premium,icoCol=()=>prem()?cfg.iconColor:'#ff4f00';
+var STAFF=store.get('staff',null),LED=store.get('led',null); // rol (admin/tester) y pasitos; se leen de la nube al entrar
+const isTester=()=>!!(user&&STAFF&&STAFF.uid===user.uid&&['admin','tester'].includes(STAFF.role)),isAdmin=()=>!!(user&&STAFF&&STAFF.uid===user.uid&&STAFF.role==='admin');
+const prem=()=>!!(cfg.premium&&isTester())||!!(user&&LED&&LED.uid===user.uid&&LED.prem>Date.now()),master=()=>!!(cfg.master&&isTester()),icoCol=()=>prem()?cfg.iconColor:'#ff4f00';
 const saveCfg=()=>store.set('cfg',cfg);
 
 // ---------- Mapa ----------
@@ -378,6 +382,8 @@ $('bAvg').onclick=()=>{
 
 // ---------- Caches ----------
 const CONT=[['bug','ti-tag','#27ae60','Trackable','Chapa o moneda viajera'],['gift','ti-shopping-bag','#e84393','Objetos varios','Cosillas variadas'],['jewel','ti-diamond','#00a8cc','Adornos','Joyas, piedras, abalorios'],['crown','ti-crown','#f39c12','Especial','Algo único o valioso'],['key','ti-key','#7f8c8d','Llave','Llave o candado'],['trophy','ti-trophy','#f1c40f','Trofeo','Premio o medalla'],['toy','ti-puzzle','#9b59b6','Juguetes','Muñecos, cochecitos…'],['map','ti-map-2','#16a085','Mapa','Mapa o pista a otro sitio'],['cards','ti-cards','#2e86de','Coleccionables','Cromos, cartas, chapas']];
+// Colores del Estado (estilo WoW): mal verde, normal azul, genial morado
+const ESTC={sad:'#1e9e1e',meh:'#0070dd',happy:'#a335ee'};
 const SHORT={estado:'Estado',dif:'Dificultad',pub:'Público',tes:'Tesoro',cont:'Dentro',libreta:'Libreta',dan:'Daños'};
 const CATS=[
  {k:'estado',n:'Estado',c:'#f39c12',i:'ti-mood-smile',o:[['sad','ti-mood-sad','Mal','Descuidado o poco recomendable'],['meh','ti-mood-empty','Normal','Correcto, sin más'],['happy','ti-mood-smile','Genial','Merece mucho la pena']]},
@@ -388,7 +394,7 @@ const CATS=[
  {k:'libreta',n:'Libreta',c:'#2e86de',m:1,i:'ti-notebook',o:[['room','ti-notebook','Hay sitio','Se puede firmar'],['fullbook','ti-notebook-off','Llena','Sin hueco para firmar'],['pen','ti-pencil','Con lápiz','Tiene con qué escribir'],['ruinedbook','ti-book-off','Destrozada','Rota o ilegible'],['nobook','ti-ban','No hay','Falta la libreta']]},
  {k:'dan',n:'Daños',c:'#c0392b',i:'ti-tool',o:[['ok','ti-circle-check','Bien','Sin daños'],['wet','ti-droplet','Mojado','Le entra agua'],['broken','ti-tool','Roto','Recipiente dañado'],['ruined','ti-trash','Destrozado','Hay que reponerlo']]}
 ];
-const OPTC={'ti-mood-sad':'#a01818','ti-mood-empty':'#1e8e3e','ti-mood-smile':'#8e2bd6','ti-mood-kid':'#e84393','ti-users':'#9b59b6','ti-user':'#7f8fa6','ti-box':'#a0a4a8','ti-gift':'#f1c40f','ti-notebook':'#2e86de','ti-notebook-off':'#e67e22','ti-pencil':'#16a085','ti-book-off':'#c0392b','ti-dog':'#8d5a2b','ti-paw-off':'#7f8c8d','ti-ban':'#e74c3c','ti-circle-check':'#2ecc40','ti-droplet':'#3498db','ti-tool':'#e74c3c','ti-trash':'#c0392b'};
+const OPTC={'ti-mood-sad':ESTC.sad,'ti-mood-empty':ESTC.meh,'ti-mood-smile':ESTC.happy,'ti-mood-kid':'#e84393','ti-users':'#9b59b6','ti-user':'#7f8fa6','ti-box':'#a0a4a8','ti-gift':'#f1c40f','ti-notebook':'#2e86de','ti-notebook-off':'#e67e22','ti-pencil':'#16a085','ti-book-off':'#c0392b','ti-dog':'#8d5a2b','ti-paw-off':'#7f8c8d','ti-ban':'#e74c3c','ti-circle-check':'#2ecc40','ti-droplet':'#3498db','ti-tool':'#e74c3c','ti-trash':'#c0392b'};
 CONT.forEach(x=>OPTC[x[1]]=OPTC[x[1]]||x[2]);
 const optIcon=v=>v.startsWith('szl:')?`<span style="display:grid;place-items:center;min-width:28px;height:22px;padding:0 5px;border-radius:11px;background:#0b5a66;border:1.5px solid #fff;color:#fff;font:800 11px system-ui">${v.slice(4)}</span>`:v.startsWith('sz:')?`<span style="display:grid;place-items:center;width:22px;height:22px"><span style="width:${v.slice(3)}px;height:${v.slice(3)}px;background:#c98a3d;border:2px solid #f1c40f;border-radius:3px"></span></span>`:v.startsWith('bin:')?`<i class="ti ti-search" style="color:${v.slice(4)};font-size:22px"></i>`:v.startsWith('chest:')?chestSVG(v.slice(6),26):v.startsWith('dot:')?`<span class="dot" style="background:${v.slice(4)}"></span>`:`<i class="ti ${v}" style="color:${OPTC[v]||'inherit'};font-size:22px"></i>`;
 const normC=(c,i)=>{c=Object.assign({id:c.id||Date.now()+(i||0),notes:'',hint:'',attrs:{},logs:[]},c);c.attrs=Object.assign({libreta:[],cont:[]},c.attrs||{});c.logs=c.logs||[];if(c.seen==null)c.seen=c.logs.some(l=>l.type==='found');return c};
@@ -397,7 +403,7 @@ caches.forEach(c=>{c.attrs=Object.assign({libreta:[],cont:[]},c.attrs||{});c.log
 // Valorar: solo los creados en la app (propios) o si has estado a menos de 50 m en los últimos 3 días
 const NEAR_M=50,NEAR_MS=3*864e5,NORATE='Para valorarlo tienes que haber estado a menos de 50 m en los últimos 3 días';
 const pnear=store.get('pnear',{}),PUB_M=100,DUP_M=15;
-const canRate=c=>cfg.master||c.src==='app'||(c.src==='pubx'?!!(pnear[c.pid]&&Date.now()-pnear[c.pid]<NEAR_MS):!!(c.near&&Date.now()-c.near<NEAR_MS));
+const canRate=c=>master()||c.src==='app'||(c.src==='pubx'?!!(pnear[c.pid]&&Date.now()-pnear[c.pid]<NEAR_MS):!!(c.near&&Date.now()-c.near<NEAR_MS));
 function markNear(){if(!cur)return;const now=Date.now();let ch=false;caches.forEach(c=>{const d=Math.min(dist(cur.lat,cur.lng,c.lat,c.lng),c.fix?dist(cur.lat,cur.lng,c.fix.lat,c.fix.lng):1/0);if(d<=NEAR_M&&(!c.near||now-c.near>60000)){c.near=now;ch=true}});if(ch)saveC();
   let pc=false;pubList.forEach(c=>{if(dist(cur.lat,cur.lng,c.lat,c.lng)<=NEAR_M&&(!pnear[c.pid]||now-pnear[c.pid]>60000)){pnear[c.pid]=now;pc=true}});if(pc)store.set('pnear',pnear)}
 const fixOf=c=>c.fix||(c.pub&&aggOf(c.pub).fix)||null;
@@ -419,7 +425,7 @@ function select(id){if(selId===id)return;selId=id;drawCaches()}
 map.on('click',()=>{if(Date.now()-lastMv<600)return;if(selId!=null&&!$('radial').classList.contains('show')){selId=null;drawCaches()}});
 function badge(j,inner,bg){const a=(-90+j*360/CATS.length)*Math.PI/180,x=MC+Math.cos(a)*MR-12,y=MC+Math.sin(a)*MR-12;return `<span class="s" style="left:${x.toFixed(1)}px;top:${y.toFixed(1)}px;${bg?'background:'+bg:'background:none;border:0;box-shadow:none'}">${inner}</span>`}
 const ti=ic=>`<i class="ti ${ic}"></i>`;
-const estBg=c=>({sad:'#7b1010',meh:'#1e8e3e',happy:'#8e2bd6'})[c.attrs.estado]||'#3a5f3a';
+const estBg=c=>ESTC[c.attrs.estado]||'#ff4f00'; // sin valorar: naranja de la app
 // Mismo icono que en el mapa: color del estado y tic si está visto
 const miniIco=c=>`<b class="cmi" style="background:${estBg(c)}"><i class="ti ${c.seen?'ti-check':'ti-box'}"></i></b>`;
 function markerHTML(c){
@@ -428,7 +434,7 @@ function markerHTML(c){
   let h='';
   CATS.forEach((k,j)=>{
     const v=a[k.k];
-    if(k.k==='estado'&&v)h+=badge(j,ti({sad:'ti-mood-sad',meh:'ti-mood-empty',happy:'ti-mood-smile'}[v]),{sad:'#7b1010',meh:'#1e8e3e',happy:'#8e2bd6'}[v]);
+    if(k.k==='estado'&&v)h+=badge(j,ti({sad:'ti-mood-sad',meh:'ti-mood-empty',happy:'ti-mood-smile'}[v]),ESTC[v]);
     if(k.k==='dif'&&v)h+=badge(j,ti('ti-search'),{g:'#2ecc40',a:'#f5a623',r:'#e74c3c'}[v]);
     if(k.k==='pub'&&(v||a.dog)){const dg=a.dog?`<b class="plus" style="background:${a.dog==='yes'?'#8d5a2b':'#555'}"><i class="ti ${a.dog==='yes'?'ti-dog':'ti-paw-off'}" style="font-size:10px"></i></b>`:'';
       h+=v?badge(j,ti({kid:'ti-mood-kid',fam:'ti-users',adult:'ti-user'}[v])+dg,{kid:'#e84393',fam:'#9b59b6',adult:'#34495e'}[v]):badge(j,ti(a.dog==='yes'?'ti-dog':'ti-paw-off'),a.dog==='yes'?'#8d5a2b':'#7f8c8d')}
@@ -561,9 +567,9 @@ const VIEWS={
   },
   settings(){
     openSheet(head('ti-adjustments','Ajustes')+`
-    <h3>Pruebas (solo durante la alfa)</h3>
+    ${isTester()?`<h3>Pruebas (solo testers)</h3>
     <div class="row"><button id="sMaster" class="${cfg.master?'on':''}"><i class="ti ti-crown"></i>Máster</button><button id="sPrem" class="${cfg.premium?'on':''}"><i class="ti ti-diamond"></i>Premium</button></div>
-    <p class="hint">Máster: valorar cualquier cache sin límite de tiempo ni de distancia. Premium: filtros, pista de precisión e icono propio.</p>
+    <p class="hint">Máster: valorar cualquier cache sin límite de tiempo ni de distancia. Premium: filtros, pista de precisión e icono propio.</p>`:''}
     <h3>Mapa</h3>
     <label>Opacidad del mapa base: <b id="vBo">${Math.round(cfg.baseOp*100)}%</b></label><input type="range" id="sBo" min="20" max="100" value="${cfg.baseOp*100}">
     <label>Opacidad de capas encima (rutas, topo…): <b id="vOo">${Math.round(cfg.overOp*100)}%</b></label><input type="range" id="sOo" min="10" max="100" value="${cfg.overOp*100}">
@@ -582,8 +588,8 @@ const VIEWS={
     <textarea id="bkIn" placeholder="Pega aquí la copia y toca Restaurar" style="display:none;margin-top:8px"></textarea><button id="bkGo" style="display:none;width:100%">Restaurar</button>
     <h3>Tracestrack</h3>
     <input type="text" id="tsKey" placeholder="Pega aquí tu clave" autocomplete="off" value="${esc(tsKey)}"><button id="saveKey" style="width:100%"><i class="ti ti-key"></i>Guardar clave y recargar</button>`);
-    $('sMaster').onclick=e=>{cfg.master=!cfg.master;saveCfg();e.currentTarget.classList.toggle('on',cfg.master);toast(cfg.master?'Máster activado':'Máster desactivado')};
-    $('sPrem').onclick=e=>{cfg.premium=!cfg.premium;saveCfg();e.currentTarget.classList.toggle('on',cfg.premium);refreshCursor();drawCaches();toast(cfg.premium?'Premium activado':'Premium desactivado')};
+    if($('sMaster'))$('sMaster').onclick=e=>{cfg.master=!cfg.master;saveCfg();e.currentTarget.classList.toggle('on',cfg.master);toast(cfg.master?'Máster activado':'Máster desactivado')};
+    if($('sPrem'))$('sPrem').onclick=e=>{cfg.premium=!cfg.premium;saveCfg();e.currentTarget.classList.toggle('on',cfg.premium);refreshCursor();drawCaches();toast(cfg.premium?'Premium activado':'Premium desactivado')};
     const bind=(id,fn)=>$(id).oninput=e=>{fn(e.target);saveCfg()};
     bind('sBo',t=>{cfg.baseOp=t.value/100;$('vBo').textContent=t.value+'%';applyOpacity()});
     bind('sOo',t=>{cfg.overOp=t.value/100;$('vOo').textContent=t.value+'%';applyOpacity()});
@@ -649,7 +655,7 @@ function showCache(id){
     <div class="row" id="lType"><button data-t="found" class="on"><i class="ti ti-check"></i>Encontrado</button><button data-t="dnf"><i class="ti ti-x"></i>No encontrado</button><button data-t="note"><i class="ti ti-note"></i>Nota</button></div>
     <textarea id="lText" maxlength="500" placeholder="Cómo fue, qué dejaste o cogiste…" style="margin-top:8px"></textarea>
     <button id="lAdd" class="on" style="width:100%"><i class="ti ti-send"></i>Guardar log</button>
-    ${c.pub&&!c.pubOwn?repHTML():''}
+    ${c.pub?'<div id="xBox"></div>':''}${c.pub&&!c.pubOwn?repHTML():''}
     <div id="lList">${c.logs.slice().reverse().map(l=>`<div class="log" style="border-color:${l.type==='found'?'#3ccf7a':l.type==='dnf'?'#e5413b':'#3a3d42'}"><b>${LT[l.type]}</b> · <small>${esc(l.date)}</small><div>${esc(l.text)}</div></div>`).join('')}</div>`);
   let lt='found';
   $('lType').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;lt=b.dataset.t;$('lType').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))};
@@ -663,6 +669,7 @@ function showCache(id){
   if($('cOrig'))$('cOrig').onclick=()=>{delete c.fix;delete c.fixes;drawCaches();toast('Recolocación quitada');showCache(id)};
   if(c.hint)$('cHint').onclick=()=>{$('cHintT').style.display='block';$('cHint').style.display='none'};
   if($('pRep'))repBind(c.pub);
+  xBox(c.pub,!!c.pubOwn);
   $('eSave').onclick=()=>{const p=parseCoord($('eCoord').value);if(!p){toast('Coordenada no válida');return}c.name=$('eName').value.trim()||c.name;c.lat=p[0];c.lng=p[1];c.notes=$('eNotes').value;if(c.pubOwn){c.pname=$('ePName').value.trim()||c.pname;c.pdesc=$('ePDesc').value.trim()}drawCaches();toast('Guardado');showCache(id)};
   const del=$('eDel');del.onclick=()=>{if(!del.dataset.k){del.dataset.k=1;del.innerHTML='<i class="ti ti-alert-triangle"></i>'+(c.pubOwn?'¿Seguro? También se retira del público':'¿Seguro? Toca otra vez');return}if(c.pubOwn)retirePub(c.pub);caches=caches.filter(x=>x.id!==id);if(target===id)endNav();drawCaches();closeSheet();toast('Cache borrado')};
 }
@@ -709,7 +716,7 @@ async function pushPub(){
   for(const c of caches){if(!c.pub)continue;
     const v={uid:user.uid,alias:myAlias(),attrs:c.attrs,fix:c.fix||null,logs:(c.logs||[]).slice(-20).map(l=>({day:dia(l.ts),type:l.type||'',text:String(l.text||'').slice(0,500)})),seen:!!c.seen},h=stab(v);
     const empty=!Object.values(c.attrs).some(hasVal)&&!c.fix&&!(c.logs||[]).length;
-    if(vh['v'+c.pub]!==h&&!(empty&&!vh['v'+c.pub])){try{v.day=dia();await S.setDoc(S.doc(db,'caches',c.pub,'visits',user.uid),JSON.parse(JSON.stringify(v)));vh['v'+c.pub]=h;updLocalVisit(c.pub,v);ch=true}catch(e){syncErr=e.code||'error'}}
+    if(vh['v'+c.pub]!==h&&!(empty&&!vh['v'+c.pub])){try{v.day=dia();await S.setDoc(S.doc(db,'caches',c.pub,'visits',user.uid),JSON.parse(JSON.stringify(v)));vh['v'+c.pub]=h;updLocalVisit(c.pub,v);ch=true;revEarn(c)}catch(e){syncErr=e.code||'error'}}
     if(c.pubOwn){const o={name:c.pname||c.name,desc:c.pdesc||'',alias:myAlias()},oh=stab(o);if(vh['o'+c.pub]!==oh){try{const pd=pubDocs.find(x=>x.id===c.pub),mig={ownerName:S.deleteField()};if(pd&&typeof pd.created==='number')mig.created=dia(pd.created);await S.updateDoc(S.doc(db,'caches',c.pub),Object.assign({upd:dia()},o,mig));if(pd){delete pd.ownerName;if(mig.created)pd.created=mig.created}vh['o'+c.pub]=oh;const d=pubDocs.find(x=>x.id===c.pub);if(d)Object.assign(d,o);ch=true}catch(e){syncErr=e.code||'error'}}}
   }
   store.set('vhash',vh);if(ch)drawCaches();
@@ -735,7 +742,8 @@ function showPub(c){
     <div class="row" style="margin-top:8px"><button data-go="${c.id}"><i class="ti ti-navigation"></i>Ir</button><button id="cRate"><i class="ti ${canRate(c)?'ti-mood-smile':'ti-lock'}"></i>Valorar</button><button id="pSave"><i class="ti ti-bookmark"></i>A mis caches</button></div>
     ${c.fix&&prem()?`<div class="pfix"><b><i class="ti ti-target-arrow" style="color:var(--acc)"></i> Pista de precisión</b> <span class="tag">PREMIUM</span><p class="hint">La comunidad lo ha recolocado a ${fmtD(dist(c.lat,c.lng,c.fix.lat,c.fix.lng))} de la coordenada publicada.</p></div>`:''}
     ${c.hint?`<h3>Pista</h3><button id="cHint" style="width:100%"><i class="ti ti-eye"></i>Ver pista</button><p id="cHintT" class="hint" style="display:none">${esc(c.hint)}</p>`:''}
-    ${commHTML(c.pid)}${repHTML()}`);
+    <div id="xBox"></div>${commHTML(c.pid)}${repHTML()}`);
+  xBox(c.pid,false);
   $('cCo').onclick=()=>copy(fmt(c.lat,c.lng));
   if(c.hint)$('cHint').onclick=()=>{$('cHintT').style.display='block';$('cHint').style.display='none'};
   $('cRate').onclick=()=>{if(!canRate(c)){toast(NORATE,2600);return}rateFrom(adopt(c.pid))};
@@ -748,9 +756,9 @@ VIEWS.pub=id=>{
   if(c.pub){toast(c.pubOwn?'Ya lo publicaste':'Ya es un cache público');return}
   if(!user){openSheet(head('ti-world-upload','Publicar')+`<p>Para publicar tienes que iniciar sesión con Google.</p><button id="ppLog" class="on" style="width:100%"><i class="ti ti-brand-google"></i>Iniciar sesión</button>`);$('ppLog').onclick=()=>{closeSheet();login()};return}
   if(!myAlias()){aliasSheet(()=>VIEWS.pub(id));return}
-  const o=c.fix||c,here=cur?dist(cur.lat,cur.lng,o.lat,o.lng):null,near=cfg.master||(here!=null&&here<=PUB_M),gpx=c.src==='gpx';
+  const o=c.fix||c,here=cur?dist(cur.lat,cur.lng,o.lat,o.lng):null,near=master()||(here!=null&&here<=PUB_M),gpx=c.src==='gpx';
   openSheet(head('ti-world-upload','Publicar en VeoCofre')+`
-    ${near?`<p class="hint"><i class="ti ti-map-pin-check" style="color:var(--ok)"></i> ${here!=null?'Estás a '+fmtD(here)+'. ':''}${cfg.master&&!(here!=null&&here<=PUB_M)?'(Modo Máster: se permite desde lejos.) ':''}Se publica con ${gpx?'tu posición GPS (o tu recolocación)':'su posición'}.</p>`
+    ${near?`<p class="hint"><i class="ti ti-map-pin-check" style="color:var(--ok)"></i> ${here!=null?'Estás a '+fmtD(here)+'. ':''}${master()&&!(here!=null&&here<=PUB_M)?'(Modo Máster: se permite desde lejos.) ':''}Se publica con ${gpx?'tu posición GPS (o tu recolocación)':'su posición'}.</p>`
       :`<p><i class="ti ti-alert-triangle" style="color:var(--acc)"></i> Estás lejos (${here!=null?fmtD(here):'sin GPS'}). Solo puedes publicarlo si eres su dueño. Si no, acércate a menos de ${PUB_M} m.</p>`}
     <div class="sw"><span>Soy el dueño de este cache y tengo derecho a publicarlo${gpx?' (se publican también su pista, tipo y dificultad)':''}</span><input type="checkbox" id="ppOwn"></div>
     <label>Nombre público</label><input type="text" id="ppName" maxlength="60" value="${gpx?'':esc(c.name)}" placeholder="${gpx?'Escribe un nombre tuyo':''}">
@@ -778,7 +786,7 @@ async function doPublish(c,o){
   toast('Publicando…');
   try{await S.setDoc(ref,d)}catch(e){toast('No se pudo publicar ('+(e.code||e.message)+')',3500);return}
   c.pub=ref.id;c.pubOwn=true;c.pname=o.name;c.pdesc=o.desc;vh['o'+ref.id]=stab({name:o.name,desc:o.desc});store.set('vhash',vh);
-  pubDocs.push(Object.assign({},d,{id:ref.id}));store.set('pubs',{d:pubDocs,v:pubVisits});buildPubs();drawCaches();closeSheet();toast('¡Publicado! Ya lo puede ver todo el mundo',2600);
+  pubDocs.push(Object.assign({},d,{id:ref.id}));store.set('pubs',{d:pubDocs,v:pubVisits});buildPubs();drawCaches();closeSheet();toast('¡Publicado! Ya lo puede ver todo el mundo. Puedes añadirle fotos desde su ficha',3000);setTimeout(()=>earn('p'+ref.id,EARN.pub,'Publicar un cache'),3100);
 }
 
 // ---------- Recolocar con el dedo ----------
@@ -910,7 +918,7 @@ async function pull(){
     caches=[...loc.values()];synced=sy;syncErr='';
     if(target!=null&&!byId(target))endNav();
   }catch(e){syncErr=e.code||e.message||'error'}
-  syncing=false;buildPubs();drawCaches();userUI();loadProfile();
+  syncing=false;buildPubs();drawCaches();userUI();loadProfile();loadStaff();
 }
 function queueSync(){clearTimeout(syncT);syncT=setTimeout(push,1500)}
 async function push(){
@@ -957,6 +965,7 @@ function userUI(){
   const b=$('uBtn');if(!b)return;
   b.innerHTML=user?`${avatar(32)}<span style="flex:1;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.25">${esc(user.displayName||user.email)}<br><small style="color:${syncErr?'#e5413b':'var(--mut)'}">${syncTxt()}</small></span>`
     :`<i class="ti ti-brand-google"></i><span style="flex:1;text-align:left;line-height:1.25">Iniciar sesión<br><small style="color:var(--mut)">Guarda tus caches en tu cuenta</small></span>`;
+  $('mSteps').style.display=user?'':'none';$('mStepsN').textContent=user?nf(steps()):'';$('mAdm').style.display=isAdmin()?'':'none';
   if($('acSync'))$('acSync').textContent=syncTxt()+(syncErr?' ('+syncErr+')':'');
 }
 VIEWS.account=()=>{
@@ -983,6 +992,135 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
 setTimeout(()=>fbLoad().then(F=>{loadPubs();F.a.onAuthStateChanged(F.auth,u=>{user=u;synced=null;syncErr='';userUI();if(u)pull().then(loadPubs)})}).catch(()=>{}),300);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&FB&&Date.now()-pubAt>3e5)loadPubs()});
 userUI();
+
+// ---------- Pasitos al cofre, fotos y administración ----------
+// staff/{uid}: role ('admin' | 'tester'). Los testers los marca el admin; el primer admin se crea a mano en la consola.
+// ledger/{uid}: steps (pasitos), inf + real (modo infinito del admin y su saldo real), prem (Premium hasta, ms), fotos {pid:1} (desbloqueadas)
+// caches/{id}/fotos/{ubi|cache}: img (JPEG reducido en el móvil, ≤190 KB), day. En caches/{id}, ph = 'u', 'c' o 'uc' (qué fotos tiene)
+const INF=1000000,P_DAY=30,P_FOTO=3,EARN={rev:5,revOld:10,pub:6};
+const earnK=store.get('earnk',{}),fotoMem={},nf=n=>(n||0).toLocaleString('es');
+const steps=()=>LED&&user&&LED.uid===user.uid?LED.steps||0:0;
+function setLed(d){LED=Object.assign({fotos:{}},d||{steps:0},{uid:user.uid});store.set('led',LED);userUI();refreshCursor();drawCaches()}
+async function loadStaff(){
+  if(!user)return;const S=FB.s;
+  try{const[a,b]=await Promise.all([S.getDoc(S.doc(FB.db,'staff',user.uid)),S.getDoc(S.doc(FB.db,'ledger',user.uid))]);
+    STAFF=a.exists()?{uid:user.uid,role:a.data().role}:null;store.set('staff',STAFF);setLed(b.exists()?b.data():null)}
+  catch(e){console.warn('Pasitos:',e)}
+}
+// Cambia un saldo leyendo antes el último valor de la nube (así no se pisa con lo que haga el admin)
+async function ledTx(fn,uid){
+  uid=uid||user.uid;const S=FB.s,ref=S.doc(FB.db,'ledger',uid);
+  const out=await S.runTransaction(FB.db,async t=>{const s=await t.get(ref),o=s.exists()?s.data():{steps:0},n=fn(JSON.parse(JSON.stringify(o)));if(!n)return null;t.set(ref,n);return n});
+  if(out&&uid===user.uid)setLed(out);return out;
+}
+async function earn(key,n,why){
+  if(!user||!FB||earnK[key])return;earnK[key]=1;store.set('earnk',earnK);
+  try{await ledTx(o=>{if(o.inf)o.real=(o.real||0)+n;else o.steps=(o.steps||0)+n;return o});toast(`+${n} pasitos al cofre · ${why}`,2600)}
+  catch(e){delete earnK[key];store.set('earnk',earnK);console.warn('Pasitos:',e)}
+}
+async function spend(n,fn){
+  if(!user){login();return false}
+  try{let poor=false;const r=await ledTx(o=>{if((o.steps||0)<n){poor=true;return null}poor=false;o.steps-=n;fn&&fn(o);return o});
+    if(poor){toast(`Te faltan pasitos: necesitas ${n} y tienes ${steps()}`,2800);return false}return !!r}
+  catch(e){toast('No se pudo ('+(e.code||'error')+')',3000);return false}
+}
+// Revisar un cache público estando cerca: una vez al día por cache; más si nadie lo revisaba desde hace 3 meses
+function revEarn(c){
+  if(c.pubOwn||!(c.near&&Date.now()-c.near<NEAR_MS))return;const p=pubDocs.find(x=>x.id===c.pub);
+  const last=[typeof p?.created==='string'?p.created:''].concat((aggOf(c.pub).visits||[]).filter(v=>v.vid!==user.uid).map(v=>v.day||'')).sort().pop()||'';
+  const old=!last||Date.now()-new Date(last).getTime()>90*864e5;
+  earn('r'+c.pub+dia(),old?EARN.revOld:EARN.rev,old?'Revisar un cache olvidado':'Revisar un cache');
+}
+VIEWS.steps=()=>{
+  if(!user){login();return}const pu=LED&&LED.prem>Date.now();
+  openSheet(head('ti-shoe','Pasitos al cofre')+`<p style="font-size:22px;margin:4px 0"><b>${nf(steps())}</b> pasitos${LED&&LED.inf?' <span class="tag">INFINITO</span>':''}</p>
+    ${pu?`<p class="hint"><i class="ti ti-diamond" style="color:var(--acc)"></i> Premium activo hasta el ${new Date(LED.prem).toLocaleString('es',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}.</p>`:''}
+    <button id="stDay" class="on" style="width:100%"><i class="ti ti-diamond"></i>${pu?'Añadir':'Canjear'} 1 día de Premium · ${P_DAY} pasitos</button>
+    <h3>Cómo se ganan</h3><div class="list">
+    <div><span style="flex:1">Revisar un cache público estando a menos de 50 m (una vez al día por cache)</span><b>+${EARN.rev}</b></div>
+    <div><span style="flex:1">…si nadie lo revisaba desde hace 3 meses</span><b>+${EARN.revOld}</b></div>
+    <div><span style="flex:1">Publicar un cache nuevo</span><b>+${EARN.pub}</b></div></div>
+    <h3>En qué se gastan</h3><div class="list">
+    <div><span style="flex:1">1 día de Premium: filtros, pista de precisión e icono propio</span><b>${P_DAY}</b></div>
+    <div><span style="flex:1">Ver las fotos que subió el creador de un cache</span><b>${P_FOTO}</b></div></div>
+    <p class="hint">Durante la alfa los pasitos son de prueba y pueden reiniciarse.</p>`);
+  $('stDay').onclick=async()=>{const now=Date.now();if(await spend(P_DAY,o=>{o.prem=Math.max(o.prem||0,now)+864e5})){toast('¡Día de Premium activado!',2600);VIEWS.steps()}};
+};
+// Fotos del creador: se reducen en el móvil (sin datos GPS) y se guardan en Firestore
+function compress(file){return new Promise((ok,ko)=>{const u=URL.createObjectURL(file),im=new Image();
+  im.onload=()=>{URL.revokeObjectURL(u);let side=1000,q=.7;for(let i=0;i<7;i++){const k=Math.min(1,side/Math.max(im.width,im.height)),cv=document.createElement('canvas');cv.width=Math.round(im.width*k);cv.height=Math.round(im.height*k);cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);const out=cv.toDataURL('image/jpeg',q);if(out.length<=190000)return ok(out);side*=.8;q=Math.max(.4,q-.1)}ko(new Error('foto demasiado grande'))};
+  im.onerror=()=>{URL.revokeObjectURL(u);ko(new Error('no es una imagen'))};im.src=u})}
+const FK={ubi:['u','La ubicación','ti-map-pin'],cache:['c','Cómo es el cache','ti-box']};
+const phOf=pid=>(pubDocs.find(x=>x.id===pid)||{}).ph||'';
+async function getFotos(pid){
+  if(fotoMem[pid])return fotoMem[pid];const S=FB.s,r={},ph=phOf(pid);
+  await Promise.all(Object.keys(FK).filter(k=>ph.includes(FK[k][0])).map(async k=>{const d=await S.getDoc(S.doc(FB.db,'caches',pid,'fotos',k));if(d.exists()&&/^data:image\/(jpeg|webp|png);base64,/.test(d.data().img||''))r[k]=d.data().img}));
+  return fotoMem[pid]=r;
+}
+async function putFoto(pid,k,img){
+  const S=FB.s,ref=S.doc(FB.db,'caches',pid,'fotos',k),d=pubDocs.find(x=>x.id===pid);
+  if(img)await S.setDoc(ref,{img,day:dia()});else await S.deleteDoc(ref);
+  const set=new Set(((d&&d.ph)||'').split(''));img?set.add(FK[k][0]):set.delete(FK[k][0]);const ph=['u','c'].filter(x=>set.has(x)).join('');
+  await S.updateDoc(S.doc(FB.db,'caches',pid),{ph,upd:dia()});if(d)d.ph=ph;store.set('pubs',{d:pubDocs,v:pubVisits});
+  const m=fotoMem[pid];if(m){if(img)m[k]=img;else delete m[k]}
+}
+const imgHTML=r=>Object.keys(FK).filter(k=>r[k]).map(k=>`<figure style="margin:8px 0"><img src="${esc(r[k])}" alt="${FK[k][1]}" style="width:100%;border-radius:10px;display:block"><figcaption class="hint"><i class="ti ${FK[k][2]}"></i> ${FK[k][1]}</figcaption></figure>`).join('');
+// Caja de fotos (y botón de admin) en las fichas de caches públicos
+function xBox(pid,own){
+  const el=$('xBox');if(!el||!pid)return;const ph=phOf(pid),n=ph.length,unl=own||!!(LED&&LED.fotos&&LED.fotos[pid]);let h='';
+  if(own&&user)h+=`<h3>Fotos públicas</h3><p class="hint">Sube hasta dos: la ubicación y cómo es el cache. Se reducen en el móvil y se les quita la posición GPS. Los demás las ven por ${P_FOTO} pasitos.</p>`
+    +Object.keys(FK).map(k=>`<div class="row" style="margin-bottom:6px"><label class="pal" style="flex:1;margin:0"><button tabindex="-1" style="pointer-events:none;width:100%"><i class="ti ${FK[k][2]}"></i>${ph.includes(FK[k][0])?'Cambiar':'Subir'}: ${FK[k][1].toLowerCase()}</button><input type="file" accept="image/*" data-fk="${k}"></label>${ph.includes(FK[k][0])?`<button data-fdel="${k}" style="flex:0 0 auto" aria-label="Quitar foto"><i class="ti ti-trash"></i></button>`:''}</div>`).join('')+'<div id="xImgs"></div>';
+  else if(n)h+=`<h3>Fotos del creador (${n})</h3>`+(unl?'':`<button id="xUnl" style="width:100%"><i class="ti ti-lock-open"></i>Ver fotos · ${P_FOTO} pasitos</button>`)+'<div id="xImgs"></div>';
+  if(isAdmin())h+=`<h3>Administración</h3><button id="xRet" style="width:100%"><i class="ti ti-trash"></i>Retirar del mapa para todos</button>`;
+  el.innerHTML=h;
+  const show=async()=>{const b=$('xImgs');if(!b)return;b.innerHTML='<p class="hint">Cargando fotos…</p>';try{b.innerHTML=imgHTML(await getFotos(pid))}catch(e){b.innerHTML='<p class="hint">No se pudieron cargar las fotos</p>'}};
+  if(n&&unl)show();
+  if($('xUnl'))$('xUnl').onclick=async()=>{if(await spend(P_FOTO,o=>{o.fotos=o.fotos||{};o.fotos[pid]=1})){$('xUnl').remove();show()}};
+  el.querySelectorAll('[data-fk]').forEach(i=>i.onchange=async()=>{const f=i.files[0];if(!f)return;toast('Preparando foto…',4000);try{await putFoto(pid,i.dataset.fk,await compress(f));toast('Foto subida');xBox(pid,own)}catch(e){toast('No se pudo subir ('+(e.code||e.message)+')',3000)}});
+  el.querySelectorAll('[data-fdel]').forEach(b=>b.onclick=async()=>{try{await putFoto(pid,b.dataset.fdel,null);toast('Foto quitada');xBox(pid,own)}catch(e){toast('No se pudo ('+(e.code||'error')+')',3000)}});
+  if($('xRet'))$('xRet').onclick=e=>{const b=e.currentTarget;if(!b.dataset.k){b.dataset.k=1;b.innerHTML='<i class="ti ti-alert-triangle"></i>¿Retirarlo para todos? Toca otra vez';return}admRetire(pid).then(()=>{closeSheet();toast('Cache retirado')}).catch(e=>toast('No se pudo ('+(e.code||'error')+')',3000))};
+}
+async function admRetire(pid){const S=FB.s;await S.updateDoc(S.doc(FB.db,'caches',pid),{del:true,upd:dia()});const d=pubDocs.find(x=>x.id===pid);if(d)d.del=true;store.set('pubs',{d:pubDocs,v:pubVisits});buildPubs();drawCaches()}
+// Pantalla de administración (solo la cuenta con staff/{uid}.role = 'admin')
+VIEWS.admin=()=>{
+  if(!isAdmin())return;const S=FB.s,inf=!!(LED&&LED.inf);let profs=null;
+  openSheet(head('ti-shield-check','Administración')+`
+    <h3>Tus pasitos</h3><p class="hint">Tienes <b>${nf(steps())}</b>. ${inf?`Modo infinito activo; tus pasitos de verdad: ${nf(LED.real)}.`:'Activa el modo infinito para probar a gastar; quítalo para probar a ganarlos.'}</p>
+    <button id="adInf" class="${inf?'on':''}" style="width:100%"><i class="ti ti-infinity"></i>${inf?'Quitar':'Activar'} pasitos infinitos (${nf(INF)})</button>
+    <h3>Usuarios</h3><div class="row"><input type="text" id="adQ" placeholder="Apodo o parte de él" style="flex:1"><button id="adGo" style="flex:0 0 auto" aria-label="Buscar"><i class="ti ti-search"></i></button></div>
+    <label>Cantidad para dar o quitar</label><input type="number" id="adN" value="100" min="1" inputmode="numeric">
+    <div class="list" id="adU"></div>
+    <h3>Denuncias</h3><div class="list" id="adR"><p class="hint">Cargando…</p></div>
+    <h3>Caches públicos</h3><input type="text" id="adC" placeholder="Buscar por nombre o apodo"><div class="list" id="adCL"></div>`);
+  const err=e=>toast('No se pudo ('+(e.code||e.message||'error')+')',3000);
+  $('adInf').onclick=async()=>{try{await ledTx(o=>{if(o.inf){o.steps=o.real||0;o.inf=false;delete o.real}else{o.real=o.steps||0;o.steps=INF;o.inf=true}return o});toast(LED.inf?'Pasitos infinitos activados':'Pasitos infinitos quitados');VIEWS.admin()}catch(e){err(e)}};
+  const uRow=(p,l,role)=>`<div data-u="${p.uid}" style="display:block"><b>${esc(p.alias)}</b>${p.uid===user.uid?' (tú)':''}<br><small class="hint">${nf(l.steps)} pasitos${l.inf?' · infinito':''}${l.prem>Date.now()?' · Premium':''}${role?' · '+role:''}</small>
+    <div class="row" style="margin-top:6px"><button data-d="1"><i class="ti ti-plus"></i>Dar</button><button data-d="-1"><i class="ti ti-minus"></i>Quitar</button>${p.uid===user.uid?'':`<button data-t="1" class="${role==='tester'?'on':''}"><i class="ti ti-flask"></i>Tester</button>`}</div></div>`;
+  $('adGo').onclick=async()=>{const q=$('adQ').value.trim().toLowerCase(),el=$('adU');el.innerHTML='<p class="hint">Buscando…</p>';
+    try{if(!profs){profs=[];(await S.getDocs(S.collection(FB.db,'profiles'))).forEach(d=>profs.push({uid:d.id,alias:d.data().alias||''}))}
+      const hits=profs.filter(p=>p.alias.toLowerCase().includes(q)).slice(0,10);
+      if(!hits.length){el.innerHTML='<p class="hint">Nadie con ese apodo.</p>';return}
+      el.innerHTML=(await Promise.all(hits.map(async p=>{const[l,s]=await Promise.all([S.getDoc(S.doc(FB.db,'ledger',p.uid)),S.getDoc(S.doc(FB.db,'staff',p.uid))]);return uRow(p,l.exists()?l.data():{},s.exists()?s.data().role:'')}))).join('');
+    }catch(e){el.innerHTML='<p class="hint">Error: '+esc(e.code||e.message)+'</p>'}};
+  $('adQ').onkeydown=e=>{if(e.key==='Enter')$('adGo').click()};
+  $('adU').onclick=async e=>{const b=e.target.closest('button');if(!b)return;const uid=b.closest('[data-u]').dataset.u,p=profs.find(x=>x.uid===uid);
+    try{if(b.dataset.t){const r=S.doc(FB.db,'staff',uid),on=b.classList.contains('on');if(on)await S.deleteDoc(r);else await S.setDoc(r,{role:'tester',alias:p.alias.slice(0,20)});toast(on?p.alias+' ya no es tester':p.alias+' ahora es tester',2400)}
+      else{const n=Math.max(1,parseInt($('adN').value)||0)*(+b.dataset.d);await ledTx(o=>{o.steps=Math.max(0,(o.steps||0)+n);return o},uid);toast((n>0?'+':'')+nf(n)+' pasitos a '+p.alias,2400)}
+      $('adGo').click()}catch(e){err(e)}};
+  const rep=async()=>{const el=$('adR');if(!el)return;try{const s=await S.getDocs(S.collection(FB.db,'reports')),L=[];s.forEach(d=>L.push(Object.assign({},d.data(),{id:d.id})));L.sort((a,b)=>(b.ts||0)-(a.ts||0));
+    el.innerHTML=L.length?L.map(r=>{const p=pubDocs.find(x=>x.id===r.pid);return`<div data-r="${esc(r.id)}" data-p="${esc(r.pid)}" style="display:block"><b>${esc(p?p.name:'(cache que ya no existe)')}</b>${p&&p.del?' <small class="hint">· retirado</small>':''}<br><small class="hint">${r.ts?new Date(r.ts).toLocaleDateString('es'):''}</small><p style="margin:4px 0">${esc(r.text)}</p>
+      <div class="row">${p?'<button data-a="see"><i class="ti ti-eye"></i>Ver</button>':''}${p&&!p.del?'<button data-a="ret"><i class="ti ti-trash"></i>Retirar cache</button>':''}<button data-a="ok"><i class="ti ti-check"></i>Resuelta</button></div></div>`}).join(''):'<p class="hint">No hay denuncias.</p>'}
+    catch(e){el.innerHTML='<p class="hint">Error: '+esc(e.code||e.message)+'</p>'}};rep();
+  $('adR').onclick=async e=>{const b=e.target.closest('[data-a]');if(!b)return;const w=b.closest('[data-r]'),pid=w.dataset.p,a=b.dataset.a;
+    try{if(a==='see'){const c=pubList.find(x=>x.pid===pid)||caches.find(x=>x.pub===pid),p=pubDocs.find(x=>x.id===pid);closeSheet();map.setView([p.lat,p.lng],18);follow=false;$('bCenter').classList.remove('on');if(c)showCache(c.id);return}
+      if(a==='ret'){await admRetire(pid);toast('Cache retirado')}
+      if(a==='ok'){await S.deleteDoc(S.doc(FB.db,'reports',w.dataset.r));toast('Denuncia cerrada')}
+      rep()}catch(e){err(e)}};
+  const cl=()=>{const q=$('adC').value.trim().toLowerCase(),L=pubDocs.filter(p=>!p.del&&(!q||(p.name+' '+(p.alias||'')).toLowerCase().includes(q))).slice(0,30);
+    $('adCL').innerHTML=L.map(p=>`<div data-p="${esc(p.id)}"><span style="flex:1">${esc(p.name)}<br><small class="hint">${esc(p.alias||'')} · ${fmtDia(p.created)}${p.ph?' · '+p.ph.length+' foto'+(p.ph.length>1?'s':''):''}</small></span><button data-a="ret" style="flex:0 0 auto"><i class="ti ti-trash"></i>Retirar</button></div>`).join('')||'<p class="hint">Ninguno.</p>'};cl();
+  $('adC').oninput=cl;
+  $('adCL').onclick=async e=>{const b=e.target.closest('[data-a]');if(!b)return;if(!b.dataset.k){b.dataset.k=1;b.innerHTML='¿Seguro?';return}try{await admRetire(b.closest('[data-p]').dataset.p);toast('Cache retirado');cl()}catch(e){err(e)}};
+};
 
 // ---------- Km, pantalla encendida, copiar ----------
 function setKmLabel(){$('rawL').textContent=cfg.km?'recorrido':'GPS bruto';$('raw').textContent=cfg.km?fmtD(km):'—'}
