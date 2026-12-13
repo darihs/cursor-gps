@@ -87,6 +87,13 @@ label{display:block;color:var(--mut);font-size:13px;margin:8px 0 4px}
 #mvX{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:1400;pointer-events:none;display:none}#mvBar{position:fixed;left:10px;right:10px;top:calc(env(safe-area-inset-top) + 92px);z-index:1600;background:var(--card);border:1px solid var(--acc);border-radius:14px;padding:12px;display:none}#mvBar p{margin:0 0 10px}#mvD{color:var(--acc);font-weight:700}body.moving #mvX,body.moving #mvBar{display:block}body.moving .bot,body.moving .fab,body.moving .leaflet-control-layers{visibility:hidden}
 .pfix{border:1px solid #6a6d72;border-radius:12px;padding:10px;margin:10px 0}
 #perm{position:fixed;inset:0;z-index:2500;background:#000a;display:none;align-items:center;justify-content:center;padding:20px}#perm.show{display:flex}#perm .pc{background:var(--card);border-radius:16px;padding:20px;max-width:360px;width:100%;text-align:center}#perm h2{margin:8px 0;font-size:20px}#perm p{color:var(--mut);margin:0 0 14px;text-align:left}
+#tour{position:fixed;inset:0;z-index:2600;display:none}#tour.show{display:block}
+#tourR{position:fixed;border-radius:16px;box-shadow:0 0 0 9999px #000b;transition:all .35s ease;pointer-events:none}#tourR.ring{outline:3px solid var(--acc);outline-offset:3px;animation:tourP 1.4s ease-in-out infinite}
+@keyframes tourP{50%{outline-offset:9px;outline-color:#ff4f0066}}
+#tourC{position:fixed;left:12px;right:12px;max-width:440px;margin:0 auto;background:var(--card);border:1px solid var(--acc);border-radius:16px;padding:16px;box-shadow:0 6px 24px #000c;transition:top .35s,bottom .35s}
+#tourC.in{animation:tourIn .3s ease}@keyframes tourIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+#tourC .ti.big{font-size:38px;color:var(--acc)}#tourC h2{margin:6px 0;font-size:19px}#tourC p{margin:0 0 12px;color:var(--ink)}
+#tourD{display:flex;gap:6px;justify-content:center;margin-bottom:12px}#tourD i{width:8px;height:8px;border-radius:50%;background:var(--line);transition:all .3s}#tourD i.on{background:var(--acc);width:20px;border-radius:4px}
 .toast{pointer-events:none;position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);background:#000d;padding:10px 16px;border-radius:10px;z-index:3000;display:none;max-width:86vw;text-align:center}
 .prowrap{}
 /* Iconos de cache en el mapa */
@@ -113,11 +120,26 @@ label{display:block;color:var(--mut);font-size:13px;margin:8px 0 4px}
 .pal{position:relative;flex:0 0 auto;min-width:64px}.pal input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}.pal .sw3{width:14px;height:14px;border-radius:50%;border:2px solid #fff;display:inline-block}
 .list>label{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid #2a2c30;margin:0;color:var(--ink);font-size:15px}.list>label input{width:22px;height:22px;accent-color:var(--acc);flex:none}.selBar{position:sticky;bottom:calc(-16px - env(safe-area-inset-bottom));background:var(--card);padding:8px 0;margin-top:8px}
 .cm .s>svg{z-index:0!important}
+.cm .b .stb{position:absolute;left:-9px;top:-9px;width:19px;height:19px;border-radius:50%;display:grid;place-items:center;border:1.5px solid #fff;color:#fff;box-shadow:0 1px 3px #0009;z-index:5}.cm .b .stb .ti{font-size:11px}
 .cmi{flex:none;align-self:center;width:32px;height:32px;min-height:0;max-height:32px;box-sizing:border-box;border-radius:9px;display:grid;place-items:center;color:#fff;border:2px solid #fff;box-shadow:0 1px 4px #0008;font-weight:400}.cmi .ti{font-size:18px;line-height:1;display:block;margin:0;width:auto}
 .dot{width:16px;height:16px;border-radius:50%;display:inline-block}
 /* Reloj de arena del promediado */
 @keyframes hg{0%{transform:rotate(0);color:#ffcf4d}45%{transform:rotate(0);color:#ff8a3d}55%{transform:rotate(180deg);color:#ff4f00}100%{transform:rotate(180deg);color:#ffcf4d}}
 .hg{display:inline-block;animation:hg 1.6s ease-in-out infinite}
+/* Sonidos y animaciones: botón que se hunde, menú y hojas que entran, pulso del cache cercano, celebración */
+button{transition:transform .08s,background-color .15s}
+button:not(.rb):not(:disabled):active{transform:scale(.95)}
+.drawer.show .shade{animation:vcFade .2s ease-out}.drawer.show nav{animation:vcLeft .24s cubic-bezier(.2,.8,.3,1)}
+.sheet.show{animation:vcFade .2s ease-out}.sheet.show .card{animation:vcUp .26s cubic-bezier(.2,.8,.3,1)}
+@keyframes vcFade{from{opacity:0}}@keyframes vcLeft{from{transform:translateX(-100%)}}@keyframes vcUp{from{transform:translateY(40%);opacity:.3}}
+.cm.pulse .b::after{content:'';position:absolute;inset:-4px;border-radius:12px;border:3px solid #fff;animation:vcPulse 1.3s ease-out infinite;pointer-events:none}
+@keyframes vcPulse{from{transform:scale(1);opacity:.9}to{transform:scale(1.9);opacity:0}}
+.party{position:fixed;left:50%;top:30%;transform:translate(-50%,-50%);z-index:3001;pointer-events:none;text-align:center;animation:vcParty 2s ease forwards}
+.party .pc1{display:inline-block;animation:vcBounce .6s cubic-bezier(.3,1.6,.5,1)}
+.party b{display:block;margin-top:6px;font:800 22px system-ui;color:#fff;text-shadow:0 2px 6px #000;white-space:nowrap;animation:vcRise 1.6s .35s ease-out both}
+@keyframes vcParty{0%{opacity:0}8%{opacity:1}80%{opacity:1}100%{opacity:0}}@keyframes vcBounce{from{transform:scale(.2) rotate(-20deg)}to{transform:none}}
+@keyframes vcRise{from{opacity:0;transform:translateY(16px)}30%{opacity:1;transform:none}to{opacity:1;transform:translateY(-30px)}}
+#mStepsN{display:inline-block}#mStepsN.bump{animation:vcBump .4s ease}@keyframes vcBump{50%{transform:scale(1.35)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -172,7 +194,7 @@ label{display:block;color:var(--mut);font-size:13px;margin:8px 0 4px}
   <button class="mi" data-open="settings"><i class="ti ti-adjustments"></i>Ajustes</button>
   <button class="mi pro" data-open="icon"><i class="ti ti-user-circle"></i>Icono personalizado<span class="tag">PREMIUM</span></button>
   <button class="mi" data-open="publish"><i class="ti ti-world-upload"></i>Publicar caches</button>
-  <p class="hint" style="margin:auto 10px 0;padding-top:12px">VeoCofre · alfa 0.8 (13-12-2026)</p>
+  <p class="hint" style="margin:auto 10px 0;padding-top:12px">VeoCofre · alfa 0.9 (13-12-2026)</p>
 </nav></div>
 
 <div class="sheet" id="sheet"><div class="card" id="sheetC"></div></div>
@@ -182,6 +204,7 @@ label{display:block;color:var(--mut);font-size:13px;margin:8px 0 4px}
 <input type="file" id="gpxFile" style="display:none">
 <div id="mvX"><svg width="64" height="64" viewBox="0 0 64 64"><circle cx="32" cy="32" r="14" fill="none" stroke="#fff" stroke-width="4"/><circle cx="32" cy="32" r="14" fill="none" stroke="#ff4f00" stroke-width="2"/><path d="M32 2v18M32 44v18M2 32h18M44 32h18" stroke="#fff" stroke-width="4"/><path d="M32 2v18M32 44v18M2 32h18M44 32h18" stroke="#ff4f00" stroke-width="2"/><circle cx="32" cy="32" r="2.5" fill="#ff4f00"/></svg></div>
 <div id="mvBar"><p><b id="mvN"></b><br>Arrastra el mapa hasta el sitio real del cache. <span id="mvD"></span></p><div class="row"><button id="mvOk" class="on"><i class="ti ti-check"></i>Guardar aquí</button><button id="mvNo"><i class="ti ti-x"></i>Cancelar</button></div></div>
+<div id="tour"><div id="tourR"></div><div id="tourC"><div id="tourB"></div><div id="tourD"></div><div class="row"><button id="tourX">Saltar</button><button id="tourN" class="on"></button></div></div></div>
 <div class="toast" id="toast"></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
@@ -190,12 +213,12 @@ if(typeof L==='undefined'){document.getElementById('coord').textContent='No se p
 {
 if(typeof L==='undefined')throw new Error('Leaflet no cargó');
 const $=id=>document.getElementById(id);
-const toast=(t,ms)=>{const e=$('toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',ms||1700)};
+const toast=(t,ms)=>{const e=$('toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',ms||1700);if(/^(No se pudo|Error|Te faltan|Coordenada no válida|Esa copia no es)/.test(t))sfx('error')};
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 // ---------- Ajustes ----------
-const cfg=Object.assign({thr:store.get('thr',25),baseOp:1,overOp:.85,trkColor:'#ff4f00',trkW:3,km:false,wake:false,trkShow:true,flt:{},icon:'arrow',iconColor:'#ff4f00'},store.get('cfg',{}));
+const cfg=Object.assign({thr:store.get('thr',25),baseOp:1,overOp:.85,trkColor:'#ff4f00',trkW:3,km:false,wake:false,trkShow:true,flt:{},icon:'arrow',iconColor:'#ff4f00',sound:true},store.get('cfg',{}));
 var STAFF=store.get('staff',null),LED=store.get('led',null); // rol (admin/tester) y pasitos; se leen de la nube al entrar
 const isTester=()=>!!(user&&STAFF&&STAFF.uid===user.uid&&['admin','tester'].includes(STAFF.role)),isAdmin=()=>!!(user&&STAFF&&STAFF.uid===user.uid&&STAFF.role==='admin');
 const prem=()=>!!(cfg.premium&&isTester())||!!(user&&LED&&LED.uid===user.uid&&LED.prem>Date.now()),master=()=>!!(cfg.master&&isTester()),icoCol=()=>prem()?cfg.iconColor:'#ff4f00';
@@ -425,9 +448,10 @@ function select(id){if(selId===id)return;selId=id;drawCaches()}
 map.on('click',()=>{if(Date.now()-lastMv<600)return;if(selId!=null&&!$('radial').classList.contains('show')){selId=null;drawCaches()}});
 function badge(j,inner,bg){const a=(-90+j*360/CATS.length)*Math.PI/180,x=MC+Math.cos(a)*MR-12,y=MC+Math.sin(a)*MR-12;return `<span class="s" style="left:${x.toFixed(1)}px;top:${y.toFixed(1)}px;${bg?'background:'+bg:'background:none;border:0;box-shadow:none'}">${inner}</span>`}
 const ti=ic=>`<i class="ti ${ic}"></i>`;
-const estBg=c=>ESTC[c.attrs.estado]||'#ff4f00'; // sin valorar: naranja de la app
+const estBg=c=>{const s=sitC(c);return s&&(s.k==='lost'||s.k==='arch')?'#6b6f75':ESTC[c.attrs.estado]||'#ff4f00'}; // sin valorar: naranja de la app; perdido o archivado: gris
 // Mismo icono que en el mapa: color del estado y tic si está visto
-const miniIco=c=>`<b class="cmi" style="background:${estBg(c)}"><i class="ti ${c.seen?'ti-check':'ti-box'}"></i></b>`;
+const sitIco=c=>{const s=sitC(c);return s&&s.k==='lost'?'ti-help':s&&s.k==='arch'?'ti-archive':''};
+const miniIco=c=>`<b class="cmi" style="background:${estBg(c)}"><i class="ti ${sitIco(c)||(c.seen?'ti-check':'ti-box')}"></i></b>`;
 function markerHTML(c){
   const a=c.attrs,bg=estBg(c);
   const found=c.seen;
@@ -444,16 +468,18 @@ function markerHTML(c){
     if(k.k==='libreta'&&v&&v.length){const o=v.includes('nobook')?['ti-ban','#7f1d1d']:v.includes('ruinedbook')?['ti-book-off','#c0392b']:v.includes('fullbook')?['ti-notebook-off','#e67e22']:v.includes('room')?['ti-notebook','#2e86de']:['ti-pencil','#16a085'];h+=badge(j,ti(o[0]),o[1])}
     if(k.k==='dan'&&v)h+=badge(j,ti({ok:'ti-check',wet:'ti-droplet',broken:'ti-tool',ruined:'ti-trash'}[v]),v==='ok'?'#1e8e3e':v==='wet'?'#2980b9':'#c0392b');
   });
-  return `<div class="cm${isOpen(c.id)?' on':''}"><div class="b" style="background:${bg}"><i class="ti ${found?'ti-check':c.src==='pubx'?'ti-world':'ti-box'}"></i></div>${h}</div>`;
+  const st=sitC(c),stb=st&&st.k==='mant'?'<b class="stb" style="background:#e67e22"><i class="ti ti-tool"></i></b>':'';
+  return `<div class="cm${isOpen(c.id)?' on':''}"><div class="b" style="background:${bg}"><i class="ti ${sitIco(c)||(found?'ti-check':c.src==='pubx'?'ti-world':'ti-box')}"></i>${stb}</div>${h}</div>`;
 }
 const DIANA='<svg width="30" height="30" viewBox="0 0 30 30"><circle cx="15" cy="15" r="13" fill="#fff" stroke="#ff4f00" stroke-width="3"/><circle cx="15" cy="15" r="8" fill="#ff4f00"/><circle cx="15" cy="15" r="3.5" fill="#fff"/></svg>';
+var MK=new Map(); // marcador de cada cache (para el pulso)
 function drawCaches(){
-  layer.clearLayers();
+  layer.clearLayers();MK.clear();
   caches.concat(pubList).forEach(c=>{
-    if(!passF(c))return;const fx=fixOf(c);
+    if(!passF(c))return;if(c.src==='pubx'&&sitC(c)?.k==='arch'&&!(prem()&&((cfg.flt||{}).sit||[]).includes('arch')))return;const fx=fixOf(c);
     if(fx&&prem()&&(!farZ||target===c.id||isOpen(c.id))){L.polyline([[c.lat,c.lng],[fx.lat,fx.lng]],{color:'#ff4f00',weight:2,dashArray:'4 4',interactive:false}).addTo(layer);
       L.marker([fx.lat,fx.lng],{icon:L.divIcon({className:'',html:DIANA,iconSize:[30,30],iconAnchor:[15,15]})}).addTo(layer).on('click',e=>{L.DomEvent.stopPropagation(e);showCache(c.id)})}
-    const m=L.marker([c.lat,c.lng],{icon:L.divIcon({className:'cmw',html:markerHTML(disp(c)),iconSize:[88,88],iconAnchor:[44,44]})}).addTo(layer);
+    const m=L.marker([c.lat,c.lng],{icon:L.divIcon({className:'cmw',html:markerHTML(disp(c)),iconSize:[88,88],iconAnchor:[44,44]})}).addTo(layer);MK.set(c.id,m);
     let tmr=null;
     m.on('click',e=>{L.DomEvent.stopPropagation(e);if(tmr){clearTimeout(tmr);tmr=null;select(c.id);if(canRate(c))openRadial(c.src==='pubx'?adopt(c.pid):c.id);else toast(NORATE,2600)}else tmr=setTimeout(()=>{tmr=null;select(c.id);showCache(c.id)},320)});
     m.on('dblclick',e=>L.DomEvent.stopPropagation(e));
@@ -471,7 +497,7 @@ function openRadial(id){
   R0.classList.add('show');R0.classList.remove('open');
   requestAnimationFrame(()=>requestAnimationFrame(()=>{R0.classList.add('open');R0.querySelectorAll('.rb').forEach((b,j)=>{const a=-Math.PI/2+j*2*Math.PI/CATS.length;b.style.transform=`translate(${Math.cos(a)*88}px,${Math.sin(a)*88}px) scale(1)`});R0.querySelectorAll('.rl').forEach((l,j)=>{const a=-Math.PI/2+j*2*Math.PI/CATS.length,w=l.offsetWidth||70;let dx=Math.cos(a)*88;const cx=Math.min(Math.max(p.x+dx,w/2+6),innerWidth-w/2-6);dx=cx-p.x;l.style.transform=`translate(${dx-w/2}px,${Math.sin(a)*88+29}px)`})}));
   const ro=$('ropt');ro.style.top='auto';ro.style.bottom='calc(env(safe-area-inset-bottom) + 10px)';
-  if(navigator.vibrate)navigator.vibrate(15);
+  if(navigator.vibrate)navigator.vibrate(15);sfx('tic');
   pickCat(null);
 }
 function closeRadial(){rId=null;$('radial').classList.remove('show','open');$('ropt').classList.remove('show')}
@@ -493,7 +519,7 @@ $('roptB').onclick=e=>{
   if(v.startsWith('size:')){const d=v.slice(5);c.attrs.size=c.attrs.size===d?null:d}
   else if(v.startsWith('dog:')){const d=v.slice(4);c.attrs.dog=c.attrs.dog===d?null:d}
   else if(k.m){const arr=c.attrs[k.k]=c.attrs[k.k]||[];const i=arr.indexOf(v);i<0?arr.push(v):arr.splice(i,1)}else c.attrs[k.k]=c.attrs[k.k]===v?null:v;
-  rDone.add(rCat);$('radial').querySelector(`.rb[data-j="${rCat}"]`).classList.add('done');
+  sfx('tic');rDone.add(rCat);$('radial').querySelector(`.rb[data-j="${rCat}"]`).classList.add('done');
   const keep=rId;drawCaches();rId=keep;pickCat(rCat);
 };
 let lastMv=0;map.on('click',()=>{if(Date.now()-lastMv>600)closeRadial()}); // un arrastre corto no cuenta como toque
@@ -504,7 +530,7 @@ const sheet=$('sheet'),SC=$('sheetC');
 function openSheet(html){SC.innerHTML=html;sheet.classList.add('show');SC.scrollTop=0}
 function closeSheet(){sheet.classList.remove('show')}
 sheet.onclick=e=>{if(e.target===sheet)closeSheet()};
-$('bMenu').onclick=()=>$('drawer').classList.add('show');
+$('bMenu').onclick=()=>{$('drawer').classList.add('show');rollSteps()};
 $('drawer').onclick=e=>{const o=e.target.closest('[data-open]');if(e.target.hasAttribute('data-close')||o)$('drawer').classList.remove('show');if(o)VIEWS[o.dataset.open]()};
 $('bNew').onclick=()=>VIEWS.new();
 $('bMine').onclick=()=>VIEWS.mine();
@@ -562,7 +588,7 @@ const VIEWS={
   },
   diary(){
     const all=caches.flatMap(c=>c.logs.map(l=>({...l,c}))).sort((a,b)=>b.ts-a.ts);
-    openSheet(head('ti-notebook','Diario de logs')+(all.length?all.map(l=>`<div class="log" style="border-color:${l.type==='found'?'#3ccf7a':l.type==='dnf'?'#e5413b':'#3a3d42'}"><b>${esc(l.c.name)}</b> · ${LT[l.type]}<br><small>${esc(l.date)}</small><div>${esc(l.text)}</div></div>`).join('')+`<button id="cpDiary" style="width:100%;margin-top:10px"><i class="ti ti-copy"></i>Copiar todo el diario</button>`:'<p class="hint">Aún no has escrito ningún log. Se hacen desde la ficha de cada cache.</p>'));
+    openSheet(head('ti-notebook','Diario de logs')+(all.length?all.map(l=>`<div class="log" style="border-color:${LC(l.type)}"><b>${esc(l.c.name)}</b> · ${LT[l.type]}<br><small>${esc(l.date)}</small><div>${esc(l.text)}</div></div>`).join('')+`<button id="cpDiary" style="width:100%;margin-top:10px"><i class="ti ti-copy"></i>Copiar todo el diario</button>`:'<p class="hint">Aún no has escrito ningún log. Se hacen desde la ficha de cada cache.</p>'));
     if(all.length)$('cpDiary').onclick=()=>copy(all.map(l=>`${l.date} · ${l.c.name} · ${LT[l.type]}\n${l.text}`).join('\n\n'));
   },
   settings(){
@@ -570,6 +596,9 @@ const VIEWS={
     ${isTester()?`<h3>Pruebas (solo testers)</h3>
     <div class="row"><button id="sMaster" class="${cfg.master?'on':''}"><i class="ti ti-crown"></i>Máster</button><button id="sPrem" class="${cfg.premium?'on':''}"><i class="ti ti-diamond"></i>Premium</button></div>
     <p class="hint">Máster: valorar cualquier cache sin límite de tiempo ni de distancia. Premium: filtros, pista de precisión e icono propio.</p>`:''}
+    <button id="sTour" style="width:100%"><i class="ti ti-map-2"></i>Ver la guía de bienvenida</button>
+    <h3>Sonido</h3>
+    <div class="sw"><span>Sonidos de la app (botones, guía, acercarte a un cache, pasitos)</span><input type="checkbox" id="sSnd" ${cfg.sound!==false?'checked':''}></div>
     <h3>Mapa</h3>
     <label>Opacidad del mapa base: <b id="vBo">${Math.round(cfg.baseOp*100)}%</b></label><input type="range" id="sBo" min="20" max="100" value="${cfg.baseOp*100}">
     <label>Opacidad de capas encima (rutas, topo…): <b id="vOo">${Math.round(cfg.overOp*100)}%</b></label><input type="range" id="sOo" min="10" max="100" value="${cfg.overOp*100}">
@@ -596,8 +625,10 @@ const VIEWS={
     bind('sTc',t=>{cfg.trkColor=t.value;$('swTc').style.background=t.value;trail.setStyle({color:t.value})});
     bind('sTw',t=>{cfg.trkW=+t.value;$('vTw').textContent=t.value+' px';trail.setStyle({weight:+t.value})});
     bind('sThr',t=>{cfg.thr=+t.value;$('vThr').textContent=t.value});
+    $('sSnd').onchange=e=>{cfg.sound=e.target.checked;saveCfg();if(cfg.sound)sfx('tic')};
     $('sKm').onchange=e=>{cfg.km=e.target.checked;saveCfg();setKmLabel()};
     $('sWake').onchange=e=>{cfg.wake=e.target.checked;saveCfg();wake()};
+    $('sTour').onclick=()=>{closeSheet();tour()};
     $('kmReset').onclick=()=>{km=0;lastKm=null;store.set('km',0);setKmLabel();toast('Km a cero')};
     $('trkClear').onclick=()=>{trail.setLatLngs([]);toast('Recorrido borrado')};
     $('bkOut').onclick=()=>copy(JSON.stringify({v:1,caches,cfg,km,tskey:tsKey}));
@@ -633,7 +664,8 @@ SC.addEventListener('click',e=>{
 function addCache(name,lat,lng,extra){const c=Object.assign({id:Date.now()+Math.floor(Math.random()*1000),name,lat,lng,notes:'',hint:'',attrs:{libreta:[],cont:[]},logs:[],src:'app',seen:false},extra||{});caches.push(c);drawCaches();if(!extra){closeSheet();toast('Cache añadido');go(c.id)}return c}
 
 // ---------- Ficha del cache + log ----------
-const LT={found:'Encontrado',dnf:'No encontrado',note:'Nota'};
+const LT={found:'Encontrado',dnf:'No encontrado',note:'Nota',maint:'Mantenimiento'};
+const LC=t=>t==='found'?'#3ccf7a':t==='dnf'?'#e5413b':t==='maint'?'#f39c12':'#3a3d42';
 function showCache(id){
   closeRadial();const c=byId(id);if(!c)return;if(c.src==='pubx'){showPub(c);return}const a=c.attrs;
   const chips=chipsOf(a);
@@ -642,7 +674,7 @@ function showCache(id){
     <div class="badges">${chips||'<span class="hint">Sin valorar. Toca dos veces el cache en el mapa para valorarlo.</span>'}</div>
     <div class="row"><button id="cSeen" class="${c.seen?'on':''}"><i class="ti ${c.seen?'ti-eye':'ti-eye-off'}"></i>${c.seen?'Visto':'No visto'}</button><button data-go="${c.id}"><i class="ti ti-navigation"></i>Ir</button><button id="cRate"><i class="ti ${canRate(c)?'ti-mood-smile':'ti-lock'}"></i>Valorar</button></div>
     <button id="cMove" style="width:100%;margin-top:8px"><i class="ti ti-arrows-move"></i>Recolocar en el mapa</button>
-    ${c.pub?`<p class="hint" style="margin-top:10px"><i class="ti ti-world" style="color:var(--acc)"></i> ${c.pubOwn?'Lo publicaste tú: todo el mundo lo ve.':'Es un cache público: tu valoración y tus logs los ve la comunidad.'}</p>${commHTML(c.pub)}`:`<button data-pub="${c.id}" style="width:100%;margin-top:8px"><i class="ti ti-world-upload"></i>Publicar en VeoCofre</button>`}
+    ${c.pub?`<p class="hint" style="margin-top:10px"><i class="ti ti-world" style="color:var(--acc)"></i> ${c.pubOwn?'Lo publicaste tú: todo el mundo lo ve.':'Es un cache público: tu valoración y tus logs los ve la comunidad.'}</p>${sitHTML(c.pub,!!c.pubOwn)}${commHTML(c.pub)}`:`<button data-pub="${c.id}" style="width:100%;margin-top:8px"><i class="ti ti-world-upload"></i>Publicar en VeoCofre</button>`}
     ${c.fix&&!prem()?`<div class="pfix"><p class="hint" style="margin:0 0 8px">Tiene una recolocación guardada. Ver la diana es <span class="tag">PREMIUM</span></p><button id="cOrig" style="width:100%"><i class="ti ti-trash"></i>Quitar recolocación</button></div>`:''}${c.fix&&prem()?`<div class="pfix"><b><i class="ti ti-target-arrow" style="color:var(--acc)"></i> Pista de precisión</b> <span class="tag">PREMIUM</span><p class="hint">La diana marca dónde está de verdad: a ${fmtD(dist(c.lat,c.lng,c.fix.lat,c.fix.lng))} de la coordenada publicada${(c.fixes||[]).length>1?', media de '+c.fixes.length+' recolocaciones':''}. Se navega hacia la diana.</p><button id="cOrig" style="width:100%"><i class="ti ti-trash"></i>Quitar recolocación</button></div>`:''}
     ${c.hint?`<h3>Pista</h3><button id="cHint" style="width:100%"><i class="ti ti-eye"></i>Ver pista</button><p id="cHintT" class="hint" style="display:none">${esc(c.hint)}</p>`:''}
     <h3>Editar</h3>
@@ -652,17 +684,17 @@ function showCache(id){
     <label>Notas (solo tuyas)</label><textarea id="eNotes">${esc(c.notes)}</textarea>
     <div class="row"><button id="eSave"><i class="ti ti-device-floppy"></i>Guardar</button><button id="eDel"><i class="ti ti-trash"></i>Borrar</button></div>
     <h3>Log</h3>
-    <div class="row" id="lType"><button data-t="found" class="on"><i class="ti ti-check"></i>Encontrado</button><button data-t="dnf"><i class="ti ti-x"></i>No encontrado</button><button data-t="note"><i class="ti ti-note"></i>Nota</button></div>
+    <div class="row" id="lType"><button data-t="found" class="on"><i class="ti ti-check"></i>Encontrado</button><button data-t="dnf"><i class="ti ti-x"></i>No encontrado</button><button data-t="note"><i class="ti ti-note"></i>Nota</button>${c.pubOwn?'<button data-t="maint"><i class="ti ti-tool"></i>Mantenimiento</button>':''}</div>
     <textarea id="lText" maxlength="500" placeholder="Cómo fue, qué dejaste o cogiste…" style="margin-top:8px"></textarea>
     <button id="lAdd" class="on" style="width:100%"><i class="ti ti-send"></i>Guardar log</button>
     ${c.pub?'<div id="xBox"></div>':''}${c.pub&&!c.pubOwn?repHTML():''}
-    <div id="lList">${c.logs.slice().reverse().map(l=>`<div class="log" style="border-color:${l.type==='found'?'#3ccf7a':l.type==='dnf'?'#e5413b':'#3a3d42'}"><b>${LT[l.type]}</b> · <small>${esc(l.date)}</small><div>${esc(l.text)}</div></div>`).join('')}</div>`);
+    <div id="lList">${c.logs.slice().reverse().map(l=>`<div class="log" style="border-color:${LC(l.type)}"><b>${LT[l.type]}</b> · <small>${esc(l.date)}</small><div>${esc(l.text)}</div></div>`).join('')}</div>`);
   let lt='found';
   $('lType').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;lt=b.dataset.t;$('lType').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))};
-  $('lAdd').onclick=()=>{if(lt==='found')c.seen=true;c.logs.push({ts:Date.now(),date:today(),type:lt,text:$('lText').value.trim()});drawCaches();showCache(id);toast('Log guardado')};
+  $('lAdd').onclick=()=>{if(lt==='found'){c.seen=true;sfx('found');party('¡Encontrado!')}c.logs.push({ts:Date.now(),date:today(),type:lt,text:$('lText').value.trim()});drawCaches();showCache(id);toast(lt==='maint'?'Mantenimiento guardado: el cache vuelve a estar activo al sincronizar':'Log guardado',lt==='maint'?2800:0)};
   $('cRate').onclick=()=>{if(!canRate(c)){toast(NORATE,2600);return}closeSheet();if(!map.getBounds().contains([c.lat,c.lng]))map.setView([c.lat,c.lng],Math.max(map.getZoom(),17));follow=false;$('bCenter').classList.remove('on');setTimeout(()=>openRadial(id),350)};
   $('cCo').onclick=()=>copy(fmt(c.lat,c.lng));
-  const sb=$('cSeen');sb.onclick=()=>{if(!c.seen){c.seen=true;drawCaches();showCache(id);toast('Marcado como visto');return}
+  const sb=$('cSeen');sb.onclick=()=>{if(!c.seen){c.seen=true;drawCaches();showCache(id);toast('Marcado como visto');sfx('found');party('¡Encontrado!');return}
     if(!sb.dataset.k){sb.dataset.k=1;sb.classList.remove('on');sb.innerHTML='<i class="ti ti-help"></i>¿Olvidar este cache?';return}
     c.seen=false;drawCaches();showCache(id);toast('Ahora está como no visto. Sus logs se mantienen')};
   $('cMove').onclick=()=>startMove(id);
@@ -684,6 +716,38 @@ function chipsOf(a,cnt){return CATS.flatMap(k=>valsOf(a,k).map(v=>{const o=k.o.f
 const hasVal=x=>Array.isArray(x)?x.length:x;
 // En el mapa, los públicos que tienes en Mis caches muestran tu valoración y, donde no hayas puesto nada, la de la comunidad
 function disp(c){if(!c.pub)return c;const g=aggOf(c.pub).attrs;if(!g)return c;const a=Object.assign({},g);Object.entries(c.attrs).forEach(([k,v])=>{if(hasVal(v))a[k]=v});return Object.assign({},c,{attrs:a})}
+// Situación de un público (se calcula en cada móvil con los logs públicos, sin servidor):
+// lost = 3 personas distintas "No encontrado" desde el último Encontrado o Mantenimiento del dueño; arch = 30 días perdido sin mantenimiento;
+// mant = 2+ personas lo ven roto, destrozado o sin libreta desde el último mantenimiento; old = nadie lo revisa desde hace 90 días
+const LOST_N=3,LOST_D=30,MANT_N=2,OLD_D=90;
+const addD=(d,n)=>{const t=new Date(d+'T12:00:00');t.setDate(t.getDate()+n);return dia(t.getTime())};
+function sitOf(p,vs){
+  const L=vs.flatMap(v=>(v.logs||[]).map(l=>({day:String(l.day||v.day||''),type:l.type,who:v.vid}))).filter(l=>l.type!=='maint'||l.who===p.owner)
+    .sort((a,b)=>a.day.localeCompare(b.day)||(a.type==='dnf'?0:1)-(b.type==='dnf'?0:1));
+  let dnf=new Map(),mDay='';
+  L.forEach(l=>{if(l.type==='found'||l.type==='maint'){dnf=new Map();if(l.type==='maint')mDay=l.day}else if(l.type==='dnf'&&!dnf.has(l.who))dnf.set(l.who,l.day)});
+  const lostDay=dnf.size>=LOST_N?[...dnf.values()].sort()[LOST_N-1]:null,until=lostDay?addD(lostDay,LOST_D):null;
+  const bad=vs.filter(v=>{const a=v.attrs||{};return v.vid!==p.owner&&String(v.day||'')>mDay&&(a.dan==='broken'||a.dan==='ruined'||(a.libreta||[]).some(x=>x==='ruinedbook'||x==='nobook'))}).length;
+  const last=[typeof p.created==='string'?p.created:''].concat(vs.map(v=>String(v.day||''))).sort().pop()||'';
+  const k=lostDay?(dia()>=until?'arch':'lost'):bad>=MANT_N?'mant':'';
+  return{k,n:dnf.size,until,bad,last,old:!last||Date.now()-new Date(last+'T12:00:00').getTime()>OLD_D*864e5};
+}
+const sitC=c=>c&&(c.pub||c.pid)?aggOf(c.pub||c.pid).sit||null:null;
+function sitHTML(pid,own){
+  const s=pid&&aggOf(pid).sit;if(!s)return'';const box=(col,ic,t,p)=>`<div class="pfix" style="border-color:${col}"><b><i class="ti ${ic}" style="color:${col}"></i> ${t}</b><p class="hint" style="margin:4px 0 0">${p}</p></div>`;
+  if(s.k==='lost')return box('#e5413b','ti-help','Posiblemente perdido',`${s.n} personas no lo han encontrado desde el último hallazgo. `+(own?`Revísalo y deja un log de <b>Mantenimiento</b> antes del ${fmtDia(s.until)}; si no, se archivará.`:`Si su dueño no lo revisa antes del ${fmtDia(s.until)}, se archivará. Si lo encuentras, deja un log de Encontrado.`));
+  if(s.k==='arch')return box('#6b6f75','ti-archive','Archivado','Lleva más de 30 días perdido sin revisión, así que no sale en el mapa (salvo con el filtro Archivados). '+(own?'Si lo has repuesto, deja un log de <b>Mantenimiento</b> y vuelve a estar activo.':'Si lo encuentras, deja un log de Encontrado y vuelve a estar activo.'));
+  if(s.k==='mant')return box('#e67e22','ti-tool','Necesita mantenimiento',`${s.bad} personas dicen que está roto, destrozado o sin libreta. `+(own?'Cuando lo arregles, deja un log de <b>Mantenimiento</b>.':'Su dueño ya lo ve avisado.'));
+  if(s.old)return box('#7f8fa6','ti-hourglass','Desactualizado',`Nadie lo revisa desde hace más de 3 meses${s.last?' (última vez: '+fmtDia(s.last)+')':''}. Revisarlo da más pasitos.`);
+  return'';
+}
+// Aviso al dueño (con la app abierta; una vez al día por cache)
+function ownerNotice(){
+  if(!user)return;const av=store.get('sitav',{}),d=dia();
+  const c=caches.find(c=>c.pubOwn&&c.pub&&['lost','arch','mant'].includes((aggOf(c.pub).sit||{}).k)&&av[c.pub]!==d);if(!c)return;
+  const s=aggOf(c.pub).sit,n=c.pname||c.name;av[c.pub]=d;store.set('sitav',av);
+  toast(s.k==='lost'?`Tu cache «${n}» parece perdido: revísalo antes del ${fmtDia(s.until)} o se archivará`:s.k==='arch'?`Tu cache «${n}» está archivado por estar perdido. Si lo repones, deja un log de Mantenimiento`:`Tu cache «${n}» necesita mantenimiento: ${s.bad} personas lo ven roto o sin libreta`,6000);
+}
 function buildPubs(){
   const mine=new Set(caches.filter(c=>c.pub).map(c=>c.pub)),by={};
   pubVisits.forEach(v=>(by[v.pid]=by[v.pid]||[]).push(v));pubAgg=new Map();
@@ -692,14 +756,14 @@ function buildPubs(){
     vs.forEach(v=>{const va=v.attrs||{};Object.entries(va).forEach(([k,x])=>{if(hasVal(x))a[k]=x});CATS.forEach(k=>valsOf(Object.assign({libreta:[],cont:[]},va),k).forEach(x=>cnt[k.k+'|'+x]=(cnt[k.k+'|'+x]||0)+1))});
     const fx=vs.filter(v=>v.fix&&v.fix.lat!=null);let fix=fx.length?{lat:fx.reduce((t,v)=>t+v.fix.lat,0)/fx.length,lng:fx.reduce((t,v)=>t+v.fix.lng,0)/fx.length}:null;
     if(fix&&dist(p.lat,p.lng,fix.lat,fix.lng)<=3)fix=null;
-    pubAgg.set(p.id,{attrs:a,cnt,fix,visits:vs,n:vs.length});
+    pubAgg.set(p.id,{attrs:a,cnt,fix,visits:vs,n:vs.length,sit:sitOf(p,vs)});
   });
   pubList=pubDocs.filter(p=>!p.del&&!mine.has(p.id)).map(p=>{const g=pubAgg.get(p.id);return{id:'p_'+p.id,pid:p.id,src:'pubx',name:p.name,lat:p.lat,lng:p.lng,hint:p.hint||'',notes:p.desc||'',attrs:g.attrs,fix:g.fix,logs:[],seen:false,owner:p.owner,alias:p.alias||'',type:p.type||'',d:p.d||'',t:p.t||''}});
 }
 async function loadPubs(){
   try{const F=await fbLoad(),S=F.s;const[a,b]=await Promise.all([S.getDocs(S.collection(F.db,'caches')),S.getDocs(S.collectionGroup(F.db,'visits'))]);
     const d=[],v=[];a.forEach(x=>d.push(Object.assign({},x.data(),{id:x.id})));b.forEach(x=>v.push(Object.assign({},x.data(),{pid:x.ref.parent.parent.id,vid:x.id})));
-    pubDocs=d;pubVisits=v;store.set('pubs',{d,v});pubAt=Date.now();buildPubs();drawCaches();return true}
+    pubDocs=d;pubVisits=v;store.set('pubs',{d,v});pubAt=Date.now();buildPubs();drawCaches();ownerNotice();return true}
   catch(e){console.warn('Públicos:',e);return false}
 }
 // Pasar un cache público a Mis caches (para valorarlo, recolocarlo o escribir logs)
@@ -727,18 +791,21 @@ function commHTML(pid){
   if(!others.length)return`<h3>Comunidad</h3><p class="hint">Nadie más lo ha valorado todavía.</p>`;
   const last=others[others.length-1],logs=others.flatMap(v=>(v.logs||[]).map(l=>Object.assign({},l,{who:v.alias||'alguien'}))).sort((a,b)=>String(b.day||'').localeCompare(String(a.day||''))).slice(0,10);
   return`<h3>Comunidad · ${others.length} ${others.length===1?'persona':'personas'}</h3><p class="hint">Última valoración: ${fmtDia(last.day)}${last.alias?' ('+esc(last.alias)+')':''}. ×N = cuántas personas lo dicen.</p><div class="badges">${chipsOf(g.attrs,g.cnt)||'<span class="hint">Sin valoraciones todavía.</span>'}</div>`
-    +logs.map(l=>`<div class="log" style="border-color:${l.type==='found'?'#3ccf7a':l.type==='dnf'?'#e5413b':'#3a3d42'}"><b>${esc(l.who||'')}</b> · ${LT[l.type]||''} · <small>${esc(fmtDia(l.day))}</small><div>${esc(l.text||'')}</div></div>`).join('');
+    +logs.map(l=>`<div class="log" style="border-color:${LC(l.type)}"><b>${esc(l.who||'')}</b> · ${LT[l.type]||''} · <small>${esc(fmtDia(l.day))}</small><div>${esc(l.text||'')}</div></div>`).join('');
 }
-const repHTML=()=>`<h3>¿Algún problema?</h3><button id="pRep" style="width:100%"><i class="ti ti-flag"></i>Denunciar o pedir retirada</button><div id="pRepF" style="display:none;margin-top:8px"><textarea id="pRepT" placeholder="Explica el motivo. Por ejemplo: soy el dueño y no quiero que esté aquí, o no existe."></textarea><button id="pRepGo" class="on" style="width:100%"><i class="ti ti-send"></i>Enviar</button></div>`;
+const REPW=[['lost','ti-help','No está'],['broken','ti-tool','Roto o dañado'],['danger','ti-alert-triangle','Sitio peligroso o privado'],['bad','ti-mood-angry','Contenido inapropiado'],['dup','ti-copy','Duplicado'],['owner','ti-user-x','Soy el dueño: retirarlo'],['other','ti-dots','Otro']];
+const REPH={lost:'Para que cuente como perdido, deja también un log de "No encontrado" en su ficha: con 3 personas distintas se marca como posible perdido y se avisa al dueño.',broken:'Valóralo también en Daños o Libreta (doble toque): si 2 personas lo ven roto o sin libreta, se avisa al dueño.'};
+const repHTML=()=>`<h3>¿Algún problema?</h3><button id="pRep" style="width:100%"><i class="ti ti-flag"></i>Denunciar o pedir retirada</button><div id="pRepF" style="display:none;margin-top:8px"><div class="fg" id="pRepW">${REPW.map(([k,ic,t])=>`<button data-w="${k}">${optIcon(ic)}${t}</button>`).join('')}</div><p class="hint" id="pRepH"></p><textarea id="pRepT" maxlength="900" placeholder="Cuéntanos algo más (opcional si eliges un motivo)"></textarea><button id="pRepGo" class="on" style="width:100%"><i class="ti ti-send"></i>Enviar</button></div>`;
 function repBind(pid){$('pRep').onclick=()=>{$('pRepF').style.display='block';$('pRep').style.display='none'};
-  $('pRepGo').onclick=async()=>{const t=$('pRepT').value.trim();if(!t){toast('Escribe el motivo');return}if(!user){login();return}
+  let w='';$('pRepW').onclick=e=>{const b=e.target.closest('[data-w]');if(!b)return;w=b.dataset.w;$('pRepW').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));$('pRepH').textContent=REPH[w]||''};
+  $('pRepGo').onclick=async()=>{const x=$('pRepT').value.trim();if(!w&&!x){toast('Elige un motivo o escríbelo');return}if(!user){login();return}const t=(w?'['+REPW.find(r=>r[0]===w)[2]+'] ':'')+x;
     try{await FB.s.addDoc(FB.s.collection(FB.db,'reports'),{pid,by:user.uid,text:t,ts:Date.now()});$('pRepF').innerHTML='<p class="hint">Enviado. Gracias, lo revisaremos.</p>'}catch(e){toast('No se pudo enviar ('+(e.code||'error')+')',3000)}}}
 function rateFrom(id){const c=byId(id);closeSheet();if(!map.getBounds().contains([c.lat,c.lng]))map.setView([c.lat,c.lng],Math.max(map.getZoom(),17));follow=false;$('bCenter').classList.remove('on');setTimeout(()=>openRadial(id),350)}
 // Ficha de un cache público de otra persona (aún no está en Mis caches)
 function showPub(c){
   openSheet(head('ti-world',esc(c.name))+`
     <div class="hint"><span id="cCo" style="cursor:pointer;color:var(--ink)"><i class="ti ti-copy"></i> ${esc(fmt(c.lat,c.lng))}</span>${cur?' · a '+fmtD(dist(cur.lat,cur.lng,T(c).lat,T(c).lng)):''} · publicado por ${esc(c.alias||'alguien')}${c.d?' · D'+esc(c.d)+'/T'+esc(c.t):''}</div>
-    ${c.notes?`<p>${esc(c.notes)}</p>`:''}
+    ${c.notes?`<p>${esc(c.notes)}</p>`:''}${sitHTML(c.pid,false)}
     <div class="row" style="margin-top:8px"><button data-go="${c.id}"><i class="ti ti-navigation"></i>Ir</button><button id="cRate"><i class="ti ${canRate(c)?'ti-mood-smile':'ti-lock'}"></i>Valorar</button><button id="pSave"><i class="ti ti-bookmark"></i>A mis caches</button></div>
     ${c.fix&&prem()?`<div class="pfix"><b><i class="ti ti-target-arrow" style="color:var(--acc)"></i> Pista de precisión</b> <span class="tag">PREMIUM</span><p class="hint">La comunidad lo ha recolocado a ${fmtD(dist(c.lat,c.lng,c.fix.lat,c.fix.lng))} de la coordenada publicada.</p></div>`:''}
     ${c.hint?`<h3>Pista</h3><button id="cHint" style="width:100%"><i class="ti ti-eye"></i>Ver pista</button><p id="cHintT" class="hint" style="display:none">${esc(c.hint)}</p>`:''}
@@ -786,7 +853,7 @@ async function doPublish(c,o){
   toast('Publicando…');
   try{await S.setDoc(ref,d)}catch(e){toast('No se pudo publicar ('+(e.code||e.message)+')',3500);return}
   c.pub=ref.id;c.pubOwn=true;c.pname=o.name;c.pdesc=o.desc;vh['o'+ref.id]=stab({name:o.name,desc:o.desc});store.set('vhash',vh);
-  pubDocs.push(Object.assign({},d,{id:ref.id}));store.set('pubs',{d:pubDocs,v:pubVisits});buildPubs();drawCaches();closeSheet();toast('¡Publicado! Ya lo puede ver todo el mundo. Puedes añadirle fotos desde su ficha',3000);setTimeout(()=>earn('p'+ref.id,EARN.pub,'Publicar un cache'),3100);
+  pubDocs.push(Object.assign({},d,{id:ref.id}));store.set('pubs',{d:pubDocs,v:pubVisits});buildPubs();drawCaches();closeSheet();toast('¡Publicado! Ya lo puede ver todo el mundo. Puedes añadirle fotos desde su ficha',3000);sfx('publish');setTimeout(()=>earn('p'+ref.id,EARN.pub,'Publicar un cache'),3100);
 }
 
 // ---------- Recolocar con el dedo ----------
@@ -823,7 +890,7 @@ let lastBuzz=null;
 function updNav(){
   let c=target!=null?byId(target):null,near=false;
   if(!c&&!navOff&&cur&&caches.length){near=true;let best=1/0;caches.filter(passF).forEach(x=>{const d=dist(cur.lat,cur.lng,T(x).lat,T(x).lng);if(d<best){best=d;c=x}})}
-  if(!c){$('nav').classList.remove('show');navLine.setLatLngs([]);return}
+  if(!c){$('nav').classList.remove('show');navLine.setLatLngs([]);document.querySelectorAll('.cm.pulse').forEach(x=>x.classList.remove('pulse'));return}
   $('nav').classList.add('show');
   if(!cur){$('dist').textContent='sin GPS';$('tname').textContent=c.name;return}
   const t=T(c),d=dist(cur.lat,cur.lng,t.lat,t.lng),b=bear(cur.lat,cur.lng,t.lat,t.lng),h=heading();
@@ -831,7 +898,8 @@ function updNav(){
   $('tname').textContent=(near?'Más cercano: ':'')+c.name+' · '+Math.round(b)+'°'+(d<cur.acc?' · ¡dentro del margen!':'');
   rot($('arrow'),h==null?b:b-h,'nav');
   navLine.setLatLngs([[cur.lat,cur.lng],[t.lat,t.lng]]);
-  if(!near&&navigator.vibrate){const z=d<5?5:d<20?20:d<50?50:null;if(z&&z!==lastBuzz){navigator.vibrate(z===5?[200,80,200,80,200]:z===20?[150,80,150]:150)}lastBuzz=z}
+  if(!near){const z=d<5?5:d<20?20:d<50?50:null;if(z&&z!==lastBuzz){if(navigator.vibrate)navigator.vibrate(z===5?[200,80,200,80,200]:z===20?[150,80,150]:150);sfx('bip',z===5?3:z===20?2:1)}lastBuzz=z}
+  const pe=!near&&d<20&&MK.get(c.id),ce=pe&&pe.getElement()&&pe.getElement().querySelector('.cm');document.querySelectorAll('.cm.pulse').forEach(x=>{if(x!==ce)x.classList.remove('pulse')});if(ce)ce.classList.add('pulse');
 }
 
 // ---------- GPX ----------
@@ -867,8 +935,10 @@ $('trkFan').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;const 
 $('trkCol').oninput=e=>{cfg.trkColor=e.target.value;trail.setStyle({color:cfg.trkColor});saveCfg();trkUI()};
 
 // ---------- Filtros (Premium) ----------
-const FEXTRA={seen:{n:'Visto',o:[['found','ti-eye','Vistos'],['notfound','ti-eye-off','No vistos'],['rev','ti-eye-check','Revisados'],['unrev','ti-help','Sin revisar']]}};
+const FEXTRA={seen:{n:'Visto',o:[['found','ti-eye','Vistos'],['notfound','ti-eye-off','No vistos'],['rev','ti-eye-check','Revisados'],['unrev','ti-help','Sin revisar']]},
+  sit:{n:'Situación (públicos)',o:[['ok','ti-circle-check','Activos'],['mant','ti-tool','Necesitan mantenimiento'],['lost','ti-help','Posibles perdidos'],['arch','ti-archive','Archivados'],['old','ti-hourglass','Desactualizados']]}};
 function cacheVals(c,k){const a=c.attrs;
+  if(k==='sit'){const s=sitC(c);if(!s)return[];return[s.k||'ok'].concat(s.old?['old']:[])}
   if(k==='seen'){const v=[],f=c.seen;v.push(f?'found':'notfound');const rev=c.logs.length||['estado','dif','pub','tes','dan','dog','size'].some(x=>a[x])||(a.libreta||[]).length||(a.cont||[]).length;v.push(rev?'rev':'unrev');return v}
   const base=Array.isArray(a[k])?a[k]:(a[k]?[a[k]]:[]);
   return base.concat(k==='pub'&&a.dog?['dog:'+a.dog]:[]).concat(k==='tes'&&a.size?['size:'+a.size]:[])}
@@ -878,7 +948,7 @@ function fltUI(){const on=fltOn();$('bFlt').classList.toggle('on',on);$('fltBar'
 $('fltOff').onclick=()=>{cfg.flt={};saveCfg();drawCaches()};
 $('bFlt').onclick=()=>prem()?VIEWS.filters():toast('Los filtros son Premium',2000);
 VIEWS.filters=()=>{
-  const groups=[['seen',FEXTRA.seen.n,FEXTRA.seen.o]].concat(CATS.map(k=>[k.k,SHORT[k.k],k.o]));
+  const groups=[['seen',FEXTRA.seen.n,FEXTRA.seen.o],['sit',FEXTRA.sit.n,FEXTRA.sit.o]].concat(CATS.map(k=>[k.k,SHORT[k.k],k.o]));
   const html=groups.map(([k,n,o])=>`<h3>${n}</h3><div class="fg">${o.map(([v,ic,t])=>`<button data-fk="${k}" data-fv="${v}" class="${(cfg.flt[k]||[]).includes(v)?'on':''}">${optIcon(ic)}${t}</button>`).join('')}</div>`).join('');
   openSheet(head('ti-filter','Filtros')+`<p class="hint"><span class="tag">PREMIUM</span> Todos los caches siguen siendo visibles para todos; esto solo elige cuáles ves tú. Dentro de un grupo vale cualquiera de las opciones marcadas; entre grupos, todas.</p><p id="fCount" class="hint"></p>${html}<div class="row" style="margin-top:12px"><button id="fClear"><i class="ti ti-filter-off"></i>Quitar filtros</button><button data-x class="on"><i class="ti ti-check"></i>Ver mapa</button></div>`);
   const cnt=()=>$('fCount').textContent='Se ven '+caches.filter(passF).length+' de '+caches.length+' caches';cnt();
@@ -942,7 +1012,7 @@ async function loadProfile(){
   if(!user)return;if(myAlias())return;const S=FB.s;
   try{const d=await S.getDoc(S.doc(FB.db,'profiles',user.uid));
     if(d.exists()&&d.data().alias){prof={uid:user.uid,alias:d.data().alias,since:d.data().since||''};store.set('prof',prof);userUI();return}
-    aliasSheet(()=>{closeSheet();toast('Apodo guardado',2000)});
+    aliasSheet(()=>{closeSheet();toast('Apodo guardado',2000);if(!store.get('tourDone',false))setTimeout(tour,600)});
   }catch(e){console.warn('Perfil:',e)}
 }
 async function saveAlias(a){
@@ -997,7 +1067,7 @@ userUI();
 // staff/{uid}: role ('admin' | 'tester'). Los testers los marca el admin; el primer admin se crea a mano en la consola.
 // ledger/{uid}: steps (pasitos), inf + real (modo infinito del admin y su saldo real), prem (Premium hasta, ms), fotos {pid:1} (desbloqueadas)
 // caches/{id}/fotos/{ubi|cache}: img (JPEG reducido en el móvil, ≤190 KB), day. En caches/{id}, ph = 'u', 'c' o 'uc' (qué fotos tiene)
-const INF=1000000,P_DAY=30,P_FOTO=3,EARN={rev:5,revOld:10,pub:6};
+const INF=1000000,P_DAY=30,P_FOTO=3,EARN={rev:5,revOld:10,pub:6,obj3:15},OBJ_N=3;
 const earnK=store.get('earnk',{}),fotoMem={},nf=n=>(n||0).toLocaleString('es');
 const steps=()=>LED&&user&&LED.uid===user.uid?LED.steps||0:0;
 function setLed(d){LED=Object.assign({fotos:{}},d||{steps:0},{uid:user.uid});store.set('led',LED);userUI();refreshCursor();drawCaches()}
@@ -1014,8 +1084,8 @@ async function ledTx(fn,uid){
   if(out&&uid===user.uid)setLed(out);return out;
 }
 async function earn(key,n,why){
-  if(!user||!FB||earnK[key])return;earnK[key]=1;store.set('earnk',earnK);
-  try{await ledTx(o=>{if(o.inf)o.real=(o.real||0)+n;else o.steps=(o.steps||0)+n;return o});toast(`+${n} pasitos al cofre · ${why}`,2600)}
+  if(!user||!FB||earnK[key])return;earnK[key]=1;store.set('earnk',earnK);if(shownSteps==null)shownSteps=steps();
+  try{await ledTx(o=>{if(o.inf)o.real=(o.real||0)+n;else o.steps=(o.steps||0)+n;return o});toast(`+${n} pasitos al cofre · ${why}`,2600);sfx('coins',n);party(`+${n} pasitos`)}
   catch(e){delete earnK[key];store.set('earnk',earnK);console.warn('Pasitos:',e)}
 }
 async function spend(n,fn){
@@ -1028,8 +1098,9 @@ async function spend(n,fn){
 function revEarn(c){
   if(c.pubOwn||!(c.near&&Date.now()-c.near<NEAR_MS))return;const p=pubDocs.find(x=>x.id===c.pub);
   const last=[typeof p?.created==='string'?p.created:''].concat((aggOf(c.pub).visits||[]).filter(v=>v.vid!==user.uid).map(v=>v.day||'')).sort().pop()||'';
-  const old=!last||Date.now()-new Date(last).getTime()>90*864e5;
+  const sk=(aggOf(c.pub).sit||{}).k,old=!last||Date.now()-new Date(last).getTime()>90*864e5||['mant','lost','arch'].includes(sk);
   earn('r'+c.pub+dia(),old?EARN.revOld:EARN.rev,old?'Revisar un cache olvidado':'Revisar un cache');
+  if(old){const o=store.get('obj3',[]);if(!o.includes(c.pub)){o.push(c.pub);if(o.length>=OBJ_N){store.set('obj3',[]);setTimeout(()=>earn('o3'+Date.now(),EARN.obj3,'Objetivo: revisar '+OBJ_N+' caches desactualizados'),2800)}else{store.set('obj3',o);setTimeout(()=>toast(`Objetivo: ${o.length} de ${OBJ_N} caches desactualizados revisados`,2400),2800)}}}
 }
 VIEWS.steps=()=>{
   if(!user){login();return}const pu=LED&&LED.prem>Date.now();
@@ -1040,6 +1111,7 @@ VIEWS.steps=()=>{
     <div><span style="flex:1">Revisar un cache público estando a menos de 50 m (una vez al día por cache)</span><b>+${EARN.rev}</b></div>
     <div><span style="flex:1">…si nadie lo revisaba desde hace 3 meses</span><b>+${EARN.revOld}</b></div>
     <div><span style="flex:1">Publicar un cache nuevo</span><b>+${EARN.pub}</b></div></div>
+    <h3>Objetivo</h3><div class="list"><div><span style="flex:1"><i class="ti ti-hourglass"></i> Revisa ${OBJ_N} caches desactualizados (3 meses sin revisar, perdidos o con mantenimiento pendiente) · llevas ${store.get('obj3',[]).length}</span><b>+${EARN.obj3}</b></div></div>
     <h3>En qué se gastan</h3><div class="list">
     <div><span style="flex:1">1 día de Premium: filtros, pista de precisión e icono propio</span><b>${P_DAY}</b></div>
     <div><span style="flex:1">Ver las fotos que subió el creador de un cache</span><b>${P_FOTO}</b></div></div>
@@ -1121,6 +1193,65 @@ VIEWS.admin=()=>{
   $('adC').oninput=cl;
   $('adCL').onclick=async e=>{const b=e.target.closest('[data-a]');if(!b)return;if(!b.dataset.k){b.dataset.k=1;b.innerHTML='¿Seguro?';return}try{await admRetire(b.closest('[data-p]').dataset.p);toast('Cache retirado');cl()}catch(e){err(e)}};
 };
+
+// ---------- Sonidos (hueco: el hilo de sonidos rellena window.SFX = {nombre: función}) ----------
+function sfx(n,...a){try{window.SFX&&window.SFX[n]&&window.SFX[n](...a)}catch(e){}}
+// Tonos generados en el móvil (Web Audio): sin archivos que descargar. Se apagan en Ajustes → Sonido.
+var AC=null;
+const snd=()=>cfg.sound!==false;
+function acx(){if(!snd())return null;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume()}catch(e){AC=null}return AC}
+addEventListener('pointerdown',()=>{if(snd()&&(!AC||AC.state==='suspended'))acx()},{passive:true}); // el móvil solo deja sonar tras un toque
+function tone(f,s,d,o){const a=acx();if(!a)return;o=o||{};const t=a.currentTime+.02+s,os=a.createOscillator(),g=a.createGain();os.type=o.w||'sine';os.frequency.setValueAtTime(f,t);if(o.to)os.frequency.exponentialRampToValueAtTime(o.to,t+d);
+  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime((o.v||.15)*.6,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+d);os.connect(g);g.connect(a.destination);os.start(t);os.stop(t+d+.05)}
+const chord=(fs,s,d,o)=>fs.forEach(f=>tone(f,s,d,o));
+window.SFX={
+  tic:()=>tone(1500,0,.04,{w:'triangle',v:.12}),
+  tourStart:()=>{tone(523,0,.15,{w:'triangle'});tone(784,.1,.25,{w:'triangle'})},
+  tourStep:()=>tone(440,0,.13,{to:700,v:.2}),
+  tourEnd:()=>{chord([523,659,784],0,.7,{w:'triangle',v:.1});tone(1047,.12,.6,{v:.1})},
+  bip:n=>{for(let i=0;i<(n||1);i++)tone(988,i*.16,.09,{w:'square',v:.05})},
+  found:()=>{[523,659,784].forEach((f,i)=>tone(f,i*.11,.14,{w:'triangle',v:.18}));chord([523,659,784,1047],.33,.7,{w:'triangle',v:.09})},
+  coins:n=>{for(let i=0;i<Math.min(n||1,8);i++){tone(1568,i*.08,.1,{w:'triangle',v:.1});tone(2093,i*.08+.04,.16,{v:.08})}},
+  publish:()=>{tone(1319,0,.7,{v:.14});tone(1976,.02,.55,{v:.05});tone(1760,.18,.7,{v:.1})},
+  error:()=>tone(220,0,.25,{w:'sawtooth',v:.07,to:140})
+};
+// Celebración: el cofre se abre y sube el texto
+function party(txt){
+  document.querySelectorAll('.party').forEach(x=>x.remove());
+  const d=document.createElement('div');d.className='party';d.innerHTML=`<div class="pc1">${chestSVG('closed',96)}</div><b>${esc(txt)}</b>`;document.body.appendChild(d);
+  setTimeout(()=>{const p=d.querySelector('.pc1');if(p)p.innerHTML=chestSVG('full',96)},380);setTimeout(()=>d.remove(),2000);
+}
+// Contador de pasitos del ☰: al abrirlo, sube poco a poco desde lo último que viste
+var shownSteps=null;
+function rollSteps(){const el=$('mStepsN'),to=steps();if(!user||!el)return;const from=shownSteps==null?to:shownSteps;shownSteps=to;if(to<=from)return;const t0=performance.now();
+  const f=t=>{const k=Math.min(1,(t-t0)/900);el.textContent=nf(Math.round(from+(to-from)*(1-Math.pow(1-k,3))));if(k<1)requestAnimationFrame(f);else{el.classList.remove('bump');void el.offsetWidth;el.classList.add('bump')}};requestAnimationFrame(f)}
+// ---------- Tour de bienvenida (sale tras elegir apodo en una cuenta nueva; Ajustes → Ver la guía) ----------
+const TOUR=[
+  {ic:'ti-confetti',t:'Te damos la bienvenida a VeoCofre',p:'Geocaching más preciso y una comunidad que mantiene los caches vivos. Te lo enseño en un momento.'},
+  {el:'bAvg',ic:'ti-target',t:'Más precisión',p:'Quédate quieto unos segundos y toca Precisión: la app afina tu posición mucho más que el GPS normal.'},
+  {ic:'ti-target-arrow',t:'Recoloca caches',p:'¿El cache no está donde dice? Recolócalo. Con lo que marca la gente sale una diana con el sitio real.'},
+  {ic:'ti-hand-click',t:'Qué hay dentro',p:'Toca dos veces un cache para ver y valorar su estado, si tiene tesoro, qué hay dentro y cómo está la libreta. Es orientativo: lo cuentan los que pasaron.'},
+  {el:'bFlt',ic:'ti-filter',t:'Filtros',p:'Busca solo lo que te interesa: con tesoro, para niños, con perro… Es una función extra.'},
+  {el:'bMenu',ic:'ti-shoe',t:'Pasitos al cofre',p:'Revisa caches y publica: ganas pasitos que abren días de funciones extra gratis. Los verás en el menú ☰.'},
+  {el:'bNew',ic:'ti-map-pin-plus',t:'¡A jugar!',p:'Toca Nuevo para guardar tu primer cache, o mira los públicos en ☰ → Caches públicos. Puedes volver a ver esta guía en Ajustes.'}];
+let tourI=0;
+function tourShow(){
+  const s=TOUR[tourI],R=$('tourR'),C=$('tourC'),e=s.el&&$(s.el),last=tourI===TOUR.length-1;
+  $('tourB').innerHTML=`<i class="ti ${s.ic} big"></i><h2>${s.t}</h2><p>${s.p}</p>`;
+  $('tourD').innerHTML=TOUR.map((_,i)=>`<i class="${i===tourI?'on':''}"></i>`).join('');
+  $('tourN').innerHTML=last?'<i class="ti ti-check"></i>Empezar':'Siguiente<i class="ti ti-arrow-right"></i>';
+  $('tourX').style.display=last?'none':'';
+  const b=e&&e.getBoundingClientRect();
+  if(b&&b.width){const m=6;Object.assign(R.style,{left:b.left-m+'px',top:b.top-m+'px',width:b.width+2*m+'px',height:b.height+2*m+'px',borderRadius:getComputedStyle(e).borderRadius==='50%'?'50%':'16px'});R.classList.add('ring');
+    const low=b.top>innerHeight/2;C.style.top=low?'calc(env(safe-area-inset-top) + 90px)':'auto';C.style.bottom=low?'auto':'calc(env(safe-area-inset-bottom) + 96px)'}
+  else{Object.assign(R.style,{left:'50%',top:'50%',width:'0px',height:'0px'});R.classList.remove('ring');C.style.top='auto';C.style.bottom='calc(env(safe-area-inset-bottom) + 96px)'}
+  C.classList.remove('in');void C.offsetWidth;C.classList.add('in');
+}
+function tour(){tourI=0;$('drawer').classList.remove('show');$('tour').classList.add('show');tourShow();sfx('tourStart')}
+function tourEnd(){$('tour').classList.remove('show');store.set('tourDone',true);sfx('tourEnd')}
+$('tourN').onclick=()=>{if(tourI>=TOUR.length-1)return tourEnd();tourI++;tourShow();sfx('tourStep');if(navigator.vibrate)navigator.vibrate(10)};
+$('tourX').onclick=tourEnd;
+addEventListener('resize',()=>{if($('tour').classList.contains('show'))tourShow()});
 
 // ---------- Km, pantalla encendida, copiar ----------
 function setKmLabel(){$('rawL').textContent=cfg.km?'recorrido':'GPS bruto';$('raw').textContent=cfg.km?fmtD(km):'—'}
