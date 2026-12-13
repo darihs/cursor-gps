@@ -170,7 +170,7 @@ label{display:block;color:var(--mut);font-size:13px;margin:8px 0 4px}
   <button class="mi" data-open="settings"><i class="ti ti-adjustments"></i>Ajustes</button>
   <button class="mi pro" data-open="icon"><i class="ti ti-user-circle"></i>Icono personalizado<span class="tag">PREMIUM</span></button>
   <button class="mi" data-open="publish"><i class="ti ti-world-upload"></i>Publicar caches</button>
-  <p class="hint" style="margin:auto 10px 0;padding-top:12px">VeoCofre · alfa 0.5 (11-12-2026)</p>
+  <p class="hint" style="margin:auto 10px 0;padding-top:12px">VeoCofre · alfa 0.6 (13-12-2026)</p>
 </nav></div>
 
 <div class="sheet" id="sheet"><div class="card" id="sheetC"></div></div>
@@ -285,6 +285,8 @@ function parseCoord(s){
   return null;
 }
 const fmtD=m=>m<1000?m.toFixed(m<10?1:0)+' m':(m/1000).toFixed(2)+' km';
+const dia=ts=>{const d=new Date(ts||Date.now());return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const fmtDia=s=>typeof s==='string'&&s.length===10?s.slice(8)+'/'+s.slice(5,7)+'/'+s.slice(0,4):'—';
 const today=()=>{const d=new Date();return d.toLocaleDateString('es-ES')+' '+d.toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'})};
 
 // ---------- Estado ----------
@@ -645,7 +647,7 @@ function showCache(id){
     <div class="row"><button id="eSave"><i class="ti ti-device-floppy"></i>Guardar</button><button id="eDel"><i class="ti ti-trash"></i>Borrar</button></div>
     <h3>Log</h3>
     <div class="row" id="lType"><button data-t="found" class="on"><i class="ti ti-check"></i>Encontrado</button><button data-t="dnf"><i class="ti ti-x"></i>No encontrado</button><button data-t="note"><i class="ti ti-note"></i>Nota</button></div>
-    <textarea id="lText" placeholder="Cómo fue, qué dejaste o cogiste…" style="margin-top:8px"></textarea>
+    <textarea id="lText" maxlength="500" placeholder="Cómo fue, qué dejaste o cogiste…" style="margin-top:8px"></textarea>
     <button id="lAdd" class="on" style="width:100%"><i class="ti ti-send"></i>Guardar log</button>
     ${c.pub&&!c.pubOwn?repHTML():''}
     <div id="lList">${c.logs.slice().reverse().map(l=>`<div class="log" style="border-color:${l.type==='found'?'#3ccf7a':l.type==='dnf'?'#e5413b':'#3a3d42'}"><b>${LT[l.type]}</b> · <small>${esc(l.date)}</small><div>${esc(l.text)}</div></div>`).join('')}</div>`);
@@ -666,8 +668,9 @@ function showCache(id){
 }
 
 // ---------- Caches públicos (base de datos compartida) ----------
-// caches/{id}: owner, ownerName, name, desc, lat, lng, size, decl ('near' = publicado estando a ≤100 m | 'owner' = declara ser el dueño), created, upd, del
-// caches/{id}/visits/{uid}: uid, name, attrs, fix, logs, seen, ts (la valoración de cada persona; también la del dueño)
+// caches/{id}: owner, alias, name, desc, lat, lng, size, decl ('near' = publicado estando a ≤100 m | 'owner' = declara ser el dueño), created, upd (días AAAA-MM-DD), del
+// caches/{id}/visits/{uid}: uid, alias, attrs, fix, logs [{day,type,text}], seen, day (la valoración de cada persona; también la del dueño). Nunca nombre real ni hora.
+// profiles/{uid}: alias, since (público)
 // reports/{id}: pid, by, text, ts (denuncias y peticiones de retirada; solo se pueden crear)
 const valsOf=(a,k)=>(k.m?(a[k.k]||[]):(a[k.k]?[a[k.k]]:[])).concat(k.k==='pub'&&a.dog?['dog:'+a.dog]:[]).concat(k.k==='tes'&&a.size?['size:'+a.size]:[]);
 function chipsOf(a,cnt){return CATS.flatMap(k=>valsOf(a,k).map(v=>{const o=k.o.find(x=>x[0]===v),n=cnt&&cnt[k.k+'|'+v];return o?`<span class="chip">${optIcon(o[1])}${o[2]}${n>1?` <b style="color:var(--acc)">×${n}</b>`:''}</span>`:''})).join('')}
@@ -678,13 +681,13 @@ function buildPubs(){
   const mine=new Set(caches.filter(c=>c.pub).map(c=>c.pub)),by={};
   pubVisits.forEach(v=>(by[v.pid]=by[v.pid]||[]).push(v));pubAgg=new Map();
   pubDocs.forEach(p=>{
-    const vs=(by[p.id]||[]).filter(v=>!v.del).sort((a,b)=>(a.ts||0)-(b.ts||0)),a={libreta:[],cont:[]},cnt={};
+    const vs=(by[p.id]||[]).filter(v=>!v.del).sort((a,b)=>String(a.day||'').localeCompare(String(b.day||''))),a={libreta:[],cont:[]},cnt={};
     vs.forEach(v=>{const va=v.attrs||{};Object.entries(va).forEach(([k,x])=>{if(hasVal(x))a[k]=x});CATS.forEach(k=>valsOf(Object.assign({libreta:[],cont:[]},va),k).forEach(x=>cnt[k.k+'|'+x]=(cnt[k.k+'|'+x]||0)+1))});
     const fx=vs.filter(v=>v.fix&&v.fix.lat!=null);let fix=fx.length?{lat:fx.reduce((t,v)=>t+v.fix.lat,0)/fx.length,lng:fx.reduce((t,v)=>t+v.fix.lng,0)/fx.length}:null;
     if(fix&&dist(p.lat,p.lng,fix.lat,fix.lng)<=3)fix=null;
     pubAgg.set(p.id,{attrs:a,cnt,fix,visits:vs,n:vs.length});
   });
-  pubList=pubDocs.filter(p=>!p.del&&!mine.has(p.id)).map(p=>{const g=pubAgg.get(p.id);return{id:'p_'+p.id,pid:p.id,src:'pubx',name:p.name,lat:p.lat,lng:p.lng,hint:p.hint||'',notes:p.desc||'',attrs:g.attrs,fix:g.fix,logs:[],seen:false,owner:p.owner,ownerName:p.ownerName||'',type:p.type||'',d:p.d||'',t:p.t||''}});
+  pubList=pubDocs.filter(p=>!p.del&&!mine.has(p.id)).map(p=>{const g=pubAgg.get(p.id);return{id:'p_'+p.id,pid:p.id,src:'pubx',name:p.name,lat:p.lat,lng:p.lng,hint:p.hint||'',notes:p.desc||'',attrs:g.attrs,fix:g.fix,logs:[],seen:false,owner:p.owner,alias:p.alias||'',type:p.type||'',d:p.d||'',t:p.t||''}});
 }
 async function loadPubs(){
   try{const F=await fbLoad(),S=F.s;const[a,b]=await Promise.all([S.getDocs(S.collection(F.db,'caches')),S.getDocs(S.collectionGroup(F.db,'visits'))]);
@@ -702,22 +705,22 @@ const vh=store.get('vhash',{});
 function updLocalVisit(pid,v){pubVisits=pubVisits.filter(x=>!(x.pid===pid&&x.vid===user.uid)).concat(Object.assign({},v,{pid,vid:user.uid}));store.set('pubs',{d:pubDocs,v:pubVisits});buildPubs()}
 // Sube tu valoración de cada cache público y, si es tuyo, su nombre y descripción
 async function pushPub(){
-  if(!user||!FB)return;const S=FB.s,db=FB.db;let ch=false;
+  if(!user||!FB||!myAlias())return;const S=FB.s,db=FB.db;let ch=false;
   for(const c of caches){if(!c.pub)continue;
-    const v={uid:user.uid,name:user.displayName||'',attrs:c.attrs,fix:c.fix||null,logs:(c.logs||[]).slice(-20),seen:!!c.seen},h=stab(v);
+    const v={uid:user.uid,alias:myAlias(),attrs:c.attrs,fix:c.fix||null,logs:(c.logs||[]).slice(-20).map(l=>({day:dia(l.ts),type:l.type||'',text:String(l.text||'').slice(0,500)})),seen:!!c.seen},h=stab(v);
     const empty=!Object.values(c.attrs).some(hasVal)&&!c.fix&&!(c.logs||[]).length;
-    if(vh['v'+c.pub]!==h&&!(empty&&!vh['v'+c.pub])){try{v.ts=Date.now();await S.setDoc(S.doc(db,'caches',c.pub,'visits',user.uid),JSON.parse(JSON.stringify(v)));vh['v'+c.pub]=h;updLocalVisit(c.pub,v);ch=true}catch(e){syncErr=e.code||'error'}}
-    if(c.pubOwn){const o={name:c.pname||c.name,desc:c.pdesc||''},oh=stab(o);if(vh['o'+c.pub]!==oh){try{await S.updateDoc(S.doc(db,'caches',c.pub),Object.assign({upd:Date.now()},o));vh['o'+c.pub]=oh;const d=pubDocs.find(x=>x.id===c.pub);if(d)Object.assign(d,o);ch=true}catch(e){syncErr=e.code||'error'}}}
+    if(vh['v'+c.pub]!==h&&!(empty&&!vh['v'+c.pub])){try{v.day=dia();await S.setDoc(S.doc(db,'caches',c.pub,'visits',user.uid),JSON.parse(JSON.stringify(v)));vh['v'+c.pub]=h;updLocalVisit(c.pub,v);ch=true}catch(e){syncErr=e.code||'error'}}
+    if(c.pubOwn){const o={name:c.pname||c.name,desc:c.pdesc||'',alias:myAlias()},oh=stab(o);if(vh['o'+c.pub]!==oh){try{const pd=pubDocs.find(x=>x.id===c.pub),mig={ownerName:S.deleteField()};if(pd&&typeof pd.created==='number')mig.created=dia(pd.created);await S.updateDoc(S.doc(db,'caches',c.pub),Object.assign({upd:dia()},o,mig));if(pd){delete pd.ownerName;if(mig.created)pd.created=mig.created}vh['o'+c.pub]=oh;const d=pubDocs.find(x=>x.id===c.pub);if(d)Object.assign(d,o);ch=true}catch(e){syncErr=e.code||'error'}}}
   }
   store.set('vhash',vh);if(ch)drawCaches();
 }
-function retirePub(pid){if(user&&FB)FB.s.updateDoc(FB.s.doc(FB.db,'caches',pid),{del:true,upd:Date.now()}).catch(()=>{});const d=pubDocs.find(x=>x.id===pid);if(d)d.del=true;store.set('pubs',{d:pubDocs,v:pubVisits});buildPubs()}
+function retirePub(pid){if(user&&FB)FB.s.updateDoc(FB.s.doc(FB.db,'caches',pid),{del:true,upd:dia()}).catch(()=>{});const d=pubDocs.find(x=>x.id===pid);if(d)d.del=true;store.set('pubs',{d:pubDocs,v:pubVisits});buildPubs()}
 function commHTML(pid){
   const g=pubAgg.get(pid);if(!g)return'';const others=g.visits.filter(v=>!user||v.vid!==user.uid);
   if(!others.length)return`<h3>Comunidad</h3><p class="hint">Nadie más lo ha valorado todavía.</p>`;
-  const last=others[others.length-1],logs=others.flatMap(v=>(v.logs||[]).map(l=>Object.assign({},l,{who:v.name}))).sort((a,b)=>(b.ts||0)-(a.ts||0)).slice(0,10);
-  return`<h3>Comunidad · ${others.length} ${others.length===1?'persona':'personas'}</h3><p class="hint">Última valoración: ${last.ts?new Date(last.ts).toLocaleDateString('es-ES'):'—'}${last.name?' ('+esc(last.name)+')':''}. ×N = cuántas personas lo dicen.</p><div class="badges">${chipsOf(g.attrs,g.cnt)||'<span class="hint">Sin valoraciones todavía.</span>'}</div>`
-    +logs.map(l=>`<div class="log" style="border-color:${l.type==='found'?'#3ccf7a':l.type==='dnf'?'#e5413b':'#3a3d42'}"><b>${esc(l.who||'')}</b> · ${LT[l.type]||''} · <small>${esc(l.date||'')}</small><div>${esc(l.text||'')}</div></div>`).join('');
+  const last=others[others.length-1],logs=others.flatMap(v=>(v.logs||[]).map(l=>Object.assign({},l,{who:v.alias||'alguien'}))).sort((a,b)=>String(b.day||'').localeCompare(String(a.day||''))).slice(0,10);
+  return`<h3>Comunidad · ${others.length} ${others.length===1?'persona':'personas'}</h3><p class="hint">Última valoración: ${fmtDia(last.day)}${last.alias?' ('+esc(last.alias)+')':''}. ×N = cuántas personas lo dicen.</p><div class="badges">${chipsOf(g.attrs,g.cnt)||'<span class="hint">Sin valoraciones todavía.</span>'}</div>`
+    +logs.map(l=>`<div class="log" style="border-color:${l.type==='found'?'#3ccf7a':l.type==='dnf'?'#e5413b':'#3a3d42'}"><b>${esc(l.who||'')}</b> · ${LT[l.type]||''} · <small>${esc(fmtDia(l.day))}</small><div>${esc(l.text||'')}</div></div>`).join('');
 }
 const repHTML=()=>`<h3>¿Algún problema?</h3><button id="pRep" style="width:100%"><i class="ti ti-flag"></i>Denunciar o pedir retirada</button><div id="pRepF" style="display:none;margin-top:8px"><textarea id="pRepT" placeholder="Explica el motivo. Por ejemplo: soy el dueño y no quiero que esté aquí, o no existe."></textarea><button id="pRepGo" class="on" style="width:100%"><i class="ti ti-send"></i>Enviar</button></div>`;
 function repBind(pid){$('pRep').onclick=()=>{$('pRepF').style.display='block';$('pRep').style.display='none'};
@@ -727,7 +730,7 @@ function rateFrom(id){const c=byId(id);closeSheet();if(!map.getBounds().contains
 // Ficha de un cache público de otra persona (aún no está en Mis caches)
 function showPub(c){
   openSheet(head('ti-world',esc(c.name))+`
-    <div class="hint"><span id="cCo" style="cursor:pointer;color:var(--ink)"><i class="ti ti-copy"></i> ${esc(fmt(c.lat,c.lng))}</span>${cur?' · a '+fmtD(dist(cur.lat,cur.lng,T(c).lat,T(c).lng)):''} · publicado por ${esc(c.ownerName||'alguien')}${c.d?' · D'+esc(c.d)+'/T'+esc(c.t):''}</div>
+    <div class="hint"><span id="cCo" style="cursor:pointer;color:var(--ink)"><i class="ti ti-copy"></i> ${esc(fmt(c.lat,c.lng))}</span>${cur?' · a '+fmtD(dist(cur.lat,cur.lng,T(c).lat,T(c).lng)):''} · publicado por ${esc(c.alias||'alguien')}${c.d?' · D'+esc(c.d)+'/T'+esc(c.t):''}</div>
     ${c.notes?`<p>${esc(c.notes)}</p>`:''}
     <div class="row" style="margin-top:8px"><button data-go="${c.id}"><i class="ti ti-navigation"></i>Ir</button><button id="cRate"><i class="ti ${canRate(c)?'ti-mood-smile':'ti-lock'}"></i>Valorar</button><button id="pSave"><i class="ti ti-bookmark"></i>A mis caches</button></div>
     ${c.fix&&prem()?`<div class="pfix"><b><i class="ti ti-target-arrow" style="color:var(--acc)"></i> Pista de precisión</b> <span class="tag">PREMIUM</span><p class="hint">La comunidad lo ha recolocado a ${fmtD(dist(c.lat,c.lng,c.fix.lat,c.fix.lng))} de la coordenada publicada.</p></div>`:''}
@@ -744,14 +747,15 @@ VIEWS.pub=id=>{
   const c=byId(id);if(!c||c.src==='pubx')return;
   if(c.pub){toast(c.pubOwn?'Ya lo publicaste':'Ya es un cache público');return}
   if(!user){openSheet(head('ti-world-upload','Publicar')+`<p>Para publicar tienes que iniciar sesión con Google.</p><button id="ppLog" class="on" style="width:100%"><i class="ti ti-brand-google"></i>Iniciar sesión</button>`);$('ppLog').onclick=()=>{closeSheet();login()};return}
+  if(!myAlias()){aliasSheet(()=>VIEWS.pub(id));return}
   const o=c.fix||c,here=cur?dist(cur.lat,cur.lng,o.lat,o.lng):null,near=cfg.master||(here!=null&&here<=PUB_M),gpx=c.src==='gpx';
   openSheet(head('ti-world-upload','Publicar en VeoCofre')+`
     ${near?`<p class="hint"><i class="ti ti-map-pin-check" style="color:var(--ok)"></i> ${here!=null?'Estás a '+fmtD(here)+'. ':''}${cfg.master&&!(here!=null&&here<=PUB_M)?'(Modo Máster: se permite desde lejos.) ':''}Se publica con ${gpx?'tu posición GPS (o tu recolocación)':'su posición'}.</p>`
       :`<p><i class="ti ti-alert-triangle" style="color:var(--acc)"></i> Estás lejos (${here!=null?fmtD(here):'sin GPS'}). Solo puedes publicarlo si eres su dueño. Si no, acércate a menos de ${PUB_M} m.</p>`}
     <div class="sw"><span>Soy el dueño de este cache y tengo derecho a publicarlo${gpx?' (se publican también su pista, tipo y dificultad)':''}</span><input type="checkbox" id="ppOwn"></div>
-    <label>Nombre público</label><input type="text" id="ppName" value="${gpx?'':esc(c.name)}" placeholder="${gpx?'Escribe un nombre tuyo':''}">
-    <label>Descripción (opcional)</label><textarea id="ppDesc" placeholder="Cómo es el sitio, qué tener en cuenta…"></textarea>
-    <p class="hint">No copies textos de otras webs: escribe los tuyos. Se mostrará tu nombre de Google como autor, y tu valoración y tus logs de este cache serán públicos.</p>
+    <label>Nombre público</label><input type="text" id="ppName" maxlength="60" value="${gpx?'':esc(c.name)}" placeholder="${gpx?'Escribe un nombre tuyo':''}">
+    <label>Descripción (opcional)</label><textarea id="ppDesc" maxlength="1000" placeholder="Cómo es el sitio, qué tener en cuenta…"></textarea>
+    <p class="hint">No copies textos de otras webs: escribe los tuyos. Se mostrará tu apodo (${esc(myAlias())}) como autor, y tu valoración y tus logs de este cache serán públicos.</p>
     <button id="ppGo" class="on" style="width:100%"><i class="ti ti-world-upload"></i>Publicar</button>`);
   $('ppOwn').onchange=e=>{if(gpx&&e.target.checked&&!$('ppName').value.trim())$('ppName').value=c.name};
   $('ppGo').onclick=()=>{
@@ -762,15 +766,15 @@ VIEWS.pub=id=>{
     const dups=pubDocs.filter(p=>!p.del&&dist(p.lat,p.lng,pos.lat,pos.lng)<=DUP_M);
     const run=()=>doPublish(c,{name,desc,pos,own});
     if(!dups.length){run();return}
-    openSheet(head('ti-copy','¿Es alguno de estos?')+`<p class="hint">Ya hay ${dups.length===1?'un cache publicado':'caches publicados'} a menos de ${DUP_M} m. Si es el mismo, tu valoración se suma a ese en vez de crear otro.</p><div class="list">${dups.map(p=>`<div><span>${esc(p.name)}<br><small class="hint">a ${fmtD(dist(p.lat,p.lng,pos.lat,pos.lng))} · de ${esc(p.ownerName||'alguien')}</small></span><button data-dup="${p.id}" class="on"><i class="ti ti-link"></i>Es este</button></div>`).join('')}</div><button id="dupNo" style="width:100%;margin-top:10px"><i class="ti ti-plus"></i>No, es otro distinto: publicarlo</button>`);
+    openSheet(head('ti-copy','¿Es alguno de estos?')+`<p class="hint">Ya hay ${dups.length===1?'un cache publicado':'caches publicados'} a menos de ${DUP_M} m. Si es el mismo, tu valoración se suma a ese en vez de crear otro.</p><div class="list">${dups.map(p=>`<div><span>${esc(p.name)}<br><small class="hint">a ${fmtD(dist(p.lat,p.lng,pos.lat,pos.lng))} · de ${esc(p.alias||'alguien')}</small></span><button data-dup="${p.id}" class="on"><i class="ti ti-link"></i>Es este</button></div>`).join('')}</div><button id="dupNo" style="width:100%;margin-top:10px"><i class="ti ti-plus"></i>No, es otro distinto: publicarlo</button>`);
     SC.querySelectorAll('[data-dup]').forEach(b=>b.onclick=()=>{c.pub=b.dataset.dup;c.pubOwn=false;buildPubs();drawCaches();closeSheet();toast('Unido: tu valoración cuenta para ese cache',2600)});
     $('dupNo').onclick=run;
   };
 };
 async function doPublish(c,o){
   const S=FB.s,db=FB.db,ref=S.doc(S.collection(db,'caches')),now=Date.now();
-  const d={owner:user.uid,ownerName:user.displayName||'',name:o.name,desc:o.desc,lat:o.pos.lat,lng:o.pos.lng,size:c.attrs.size||null,decl:o.own?'owner':'near',created:now,upd:now};
-  if(o.own&&c.src==='gpx')Object.assign(d,{hint:c.hint||'',type:c.type||'',d:c.d||'',t:c.t||''});
+  const d={owner:user.uid,alias:myAlias(),name:o.name.slice(0,60),desc:o.desc.slice(0,1000),lat:o.pos.lat,lng:o.pos.lng,size:c.attrs.size||null,decl:o.own?'owner':'near',created:dia(now),upd:dia(now)};
+  if(o.own&&c.src==='gpx')Object.assign(d,{hint:String(c.hint||'').slice(0,500),type:String(c.type||'').slice(0,40),d:String(c.d||'').slice(0,4),t:String(c.t||'').slice(0,4)});
   toast('Publicando…');
   try{await S.setDoc(ref,d)}catch(e){toast('No se pudo publicar ('+(e.code||e.message)+')',3500);return}
   c.pub=ref.id;c.pubOwn=true;c.pname=o.name;c.pdesc=o.desc;vh['o'+ref.id]=stab({name:o.name,desc:o.desc});store.set('vhash',vh);
@@ -906,7 +910,7 @@ async function pull(){
     caches=[...loc.values()];synced=sy;syncErr='';
     if(target!=null&&!byId(target))endNav();
   }catch(e){syncErr=e.code||e.message||'error'}
-  syncing=false;buildPubs();drawCaches();userUI();
+  syncing=false;buildPubs();drawCaches();userUI();loadProfile();
 }
 function queueSync(){clearTimeout(syncT);syncT=setTimeout(push,1500)}
 async function push(){
@@ -920,6 +924,33 @@ async function push(){
   catch(e){syncErr=e.code||e.message||'error'}
   syncing=false;await pushPub();userUI();
 }
+// Apodo público (profiles/{uid}). Lo único que se muestra de ti en lo público; nunca el nombre de Google.
+const ANI=['Zorro','Lince','Búho','Tejón','Ciervo','Nutria','Águila','Erizo','Lobo','Ardilla','Halcón','Gato'],COL=['Azul','Rojo','Verde','Dorado','Gris','Negro','Blanco','Ocre'];
+const randAlias=()=>ANI[Math.random()*ANI.length|0]+' '+COL[Math.random()*COL.length|0]+' '+(10+Math.random()*90|0);
+const ALIAS_RE=/^[\p{L}0-9 _.-]{3,20}$/u;
+let prof=store.get('prof',null);
+const myAlias=()=>user&&prof&&prof.uid===user.uid?prof.alias:'';
+async function loadProfile(){
+  if(!user)return;if(myAlias())return;const S=FB.s;
+  try{const d=await S.getDoc(S.doc(FB.db,'profiles',user.uid));
+    if(d.exists()&&d.data().alias){prof={uid:user.uid,alias:d.data().alias,since:d.data().since||''};store.set('prof',prof);userUI();return}
+    aliasSheet(()=>{closeSheet();toast('Apodo guardado',2000)});
+  }catch(e){console.warn('Perfil:',e)}
+}
+async function saveAlias(a){
+  a=a.trim().replace(/\s+/g,' ');if(!ALIAS_RE.test(a)){toast('De 3 a 20 letras, números, espacios o _ . -',3000);return false}
+  const since=prof&&prof.uid===user.uid&&prof.since||dia().slice(0,7);
+  try{await FB.s.setDoc(FB.s.doc(FB.db,'profiles',user.uid),{alias:a,since})}catch(e){toast('No se pudo guardar ('+(e.code||'error')+')',3000);return false}
+  prof={uid:user.uid,alias:a,since};store.set('prof',prof);userUI();queueSync();return true;
+}
+function aliasSheet(then){
+  openSheet(head('ti-mask','Elige tu apodo público')+`<p>En VeoCofre los demás no ven tu nombre de Google: ven tu apodo en los caches que publiques, en tus valoraciones y en tus logs.</p>
+    <label>Apodo (3–20 caracteres)</label><div class="row"><input type="text" id="alI" maxlength="20" value="${esc(myAlias()||randAlias())}" style="flex:1"><button id="alR" aria-label="Otro al azar" style="flex:0 0 auto"><i class="ti ti-dice"></i></button></div>
+    <p class="hint">No pongas tu nombre real. Puedes cambiarlo cuando quieras en Mi cuenta.</p>
+    <button id="alG" class="on" style="width:100%"><i class="ti ti-check"></i>Guardar apodo</button>`);
+  $('alR').onclick=()=>$('alI').value=randAlias();
+  $('alG').onclick=async()=>{if(await saveAlias($('alI').value))then&&then()};
+}
 const avatar=s=>user&&user.photoURL?`<img src="${esc(user.photoURL)}" referrerpolicy="no-referrer" alt="" style="width:${s}px;height:${s}px;border-radius:50%;flex:none;object-fit:cover">`:`<span style="width:${s}px;height:${s}px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font-weight:700;flex:none;font-size:${s/2}px">${esc(((user&&(user.displayName||user.email))||'?')[0].toUpperCase())}</span>`;
 const syncTxt=()=>syncErr?'Sin sincronizar':syncing?'Sincronizando…':synced?'Sincronizado':'Conectando…';
 function userUI(){
@@ -932,14 +963,17 @@ VIEWS.account=()=>{
   if(!user){login();return}
   openSheet(head('ti-user-circle','Mi cuenta')+`
     <div style="display:flex;align-items:center;gap:12px;margin:4px 0 10px">${avatar(56)}<div style="min-width:0"><b>${esc(user.displayName||'')}</b><br><small class="hint">${esc(user.email||'')}</small></div></div>
+    <h3>Apodo público</h3>
+    <div class="row"><b style="flex:1;align-self:center">${esc(myAlias()||'Sin elegir')}</b><button id="acAl" style="flex:0 0 auto"><i class="ti ti-pencil"></i>Cambiar</button></div>
     <h3>Sincronización</h3>
     <p class="hint" id="acSync">${syncTxt()}</p>
     <button id="acNow" style="width:100%"><i class="ti ti-refresh"></i>Sincronizar ahora</button>
     <h3>Privacidad</h3>
-    <p class="hint">Tus caches, valoraciones y logs se guardan en tu cuenta y solo los ves tú. Lo que es público: los caches que publiques (con tu nombre de Google como autor) y tu valoración y tus logs de los caches públicos. De Google solo se usan tu nombre, tu correo y tu foto para identificarte.</p>
+    <p class="hint">Tus caches, valoraciones y logs se guardan en tu cuenta y solo los ves tú. Lo que es público: los caches que publiques, y tu valoración y tus logs de los caches públicos, siempre con tu apodo y solo con el día (nunca la hora). Tu nombre, tu correo y tu foto de Google solo los ves tú.</p>
     <h3>Sesión</h3>
     <button id="acOut" style="width:100%"><i class="ti ti-logout"></i>Cerrar sesión</button>
     <div id="acOutQ" style="display:none"><p class="hint">¿Qué hacemos con los caches guardados en este móvil? En tu cuenta se quedan siempre.</p><button id="acKeep" style="width:100%;margin-bottom:8px"><i class="ti ti-device-mobile"></i>Dejarlos en este móvil</button><button id="acWipe" style="width:100%"><i class="ti ti-trash"></i>Borrarlos de este móvil (móvil prestado o compartido)</button></div>`);
+  $('acAl').onclick=()=>aliasSheet(()=>VIEWS.account());
   $('acNow').onclick=async()=>{await push();await pull();toast(syncErr?'No se pudo sincronizar':'Sincronizado')};
   $('acOut').onclick=()=>{$('acOut').style.display='none';$('acOutQ').style.display='block'};
   $('acKeep').onclick=()=>logout(false);$('acWipe').onclick=()=>logout(true);
