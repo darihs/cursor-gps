@@ -152,6 +152,11 @@ button:not(.rb):not(:disabled):active{transform:scale(.95)}
 #bPas{left:10px;top:calc(env(safe-area-inset-top) + 156px);width:auto;min-width:52px;height:44px;min-height:44px;padding:0 12px 4px 9px;border-radius:22px;gap:5px;color:var(--ink)}#bPas .ti{font-size:21px;color:var(--prl)}#pasN{font:700 15px system-ui;font-variant-numeric:tabular-nums}
 #bPas u{position:absolute;left:14px;right:14px;bottom:6px;height:3px;border-radius:2px;background:#3a3d42;overflow:hidden}#pasB{display:block;height:100%;width:0;background:#5b82ff;transition:width .8s}
 #pasD{position:absolute;right:-5px;top:-6px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:#e5413b;border:2px solid #fff;color:#fff;font:800 11px/1 system-ui;display:none;place-items:center}#bPas.bump{animation:vcBump .4s ease}
+.list>.mis>span,.wr span{white-space:normal!important}.rel{display:flex;align-items:center;gap:8px}.rel small{margin-left:auto;font-weight:500;color:var(--mut)}.reloj{flex:none}
+#misPop{position:fixed;inset:0;z-index:2400;background:#000a;display:none;align-items:center;justify-content:center;padding:20px}#misPop.show{display:flex;animation:vcFade .2s ease-out}
+#misPop .pc{background:var(--card);border:1px solid var(--acc);border-radius:18px;padding:18px;max-width:360px;width:100%;max-height:88vh;overflow:auto;text-align:center;animation:vcBounce .5s cubic-bezier(.3,1.5,.5,1)}#misPop h2{margin:4px 0 6px;font-size:21px}#misPop p{margin:0 0 10px}
+.mpi{display:flex;justify-content:center;animation:mpW 2.4s ease-in-out infinite}@keyframes mpW{0%,70%,100%{transform:rotate(0)}76%{transform:rotate(-7deg)}84%{transform:rotate(7deg)}92%{transform:rotate(-3deg)}}
+.mpr{display:flex;align-items:center;gap:10px;text-align:left;padding:9px 0;border-top:1px solid #2a2c30}.mpr span{flex:1}.mpr small{color:var(--mut)}.mpr b{color:var(--acc)}
 .list>.mis>span{white-space:normal}.mis>.ti{font-size:22px;color:var(--acc);flex:none}.mis.paid{opacity:.55}.look{animation:tourP 1s ease-in-out infinite;outline:3px solid var(--acc);outline-offset:3px}.mis em{display:block;height:4px;border-radius:2px;background:#3a3d42;margin-top:4px;overflow:hidden}.mis em u{display:block;height:100%;background:var(--acc)}
 /* Relieve: filo dorado fino, luz arriba y sombra abajo. --f = color del botón, --rim = filo. Premium (.pr) = azul zafiro */
 :root{--rim:linear-gradient(160deg,#f3d999,#b98a45 32%,#6d4d22 66%,#cfa65c);--sheen:linear-gradient(180deg,#ffffff2e,#ffffff0a 42%,#0000 55%,#00000047);--pr:#2347c5;--prl:#8fabff;--bev:inset 0 1px 0 #ffffff42,inset 0 -2px 3px #00000059}
@@ -165,6 +170,36 @@ button{box-shadow:inset 0 1px 0 #ffffff1c,inset 0 -2px 2px #0000003d,0 1px 2px #
 .tag.prem{display:inline-flex;align-items:center;gap:3px;color:#fff;border:1px solid transparent;background:linear-gradient(180deg,#3f69ee,#1c3aa6) padding-box,var(--rim) border-box}.tag.prem .ti{font-size:12px;width:auto}
 .prc{color:var(--prl)}.pfix.pr{border-color:#4a6be0;background:linear-gradient(180deg,#1b2a5c,#1b1c1f 75%)}
 .fg button.on,#icRow button.on{background:var(--pr);border-color:var(--prl);color:#fff}
+/* Menú del GPS: sale hacia arriba desde la barra. Sin transform al entrar, para que el tour mida bien los botones */
+#gpsM{position:absolute;z-index:5;left:10px;bottom:calc(env(safe-area-inset-bottom) + 74px);width:min(300px,calc(100vw - 20px));display:none;flex-direction:column;gap:8px;padding:10px;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 6px 24px #000c}#gpsM.show{display:flex;animation:gpsUp .22s ease-out}
+@keyframes gpsUp{from{clip-path:inset(100% 0 0 0);opacity:.3}to{clip-path:inset(-24px);opacity:1}}
+#gpsM button{width:100%;min-height:56px;flex:none;justify-content:flex-start;gap:12px;padding:6px 12px;text-align:left}#gpsM button>.ti{font-size:24px;flex:none}#gpsM button.on{--f:#2f1c12!important}#gpsM button.on>.ti{color:var(--acc)}#gpsM button:disabled{opacity:.4;cursor:default}
+#gpsM button span{flex:1;font-size:15px}#gpsM small{display:block;color:var(--mut);font:500 12.5px/1.25 system-ui}#gpsM p{margin:2px 4px;font-size:14px}
+#gpsM u{flex:none;width:40px;height:24px;border-radius:12px;background:#4a4e55;position:relative;transition:background .2s}#gpsM u::after{content:'';position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:left .2s}#gpsM .on u{background:var(--acc)}#gpsM .on u::after{left:19px}
+#gpsM.off #bStart{background:var(--sheen) padding-box,linear-gradient(var(--acc),var(--acc)) padding-box,var(--rim) border-box;border:1.5px solid transparent;color:#fff}#gpsM.off #bStart>.ti,#gpsM.off #bStart small{color:#fff}#gpsM.off u{display:none}#gpsM:not(.off)>p{display:none}
+#bGps:not(.on) #gpsIc{color:var(--acc)}#bGps:not(.on)::after{content:'';position:absolute;inset:-2px;border-radius:11px;border:2px solid var(--acc);background:#ff4f0038;pointer-events:none}#bGps[aria-expanded=false]:not(.on)::after{animation:gpsCall 1.5s ease-in-out infinite}
+@keyframes gpsCall{0%,100%{opacity:.15;box-shadow:0 0 0 0 #ff4f00aa}50%{opacity:1;box-shadow:0 0 0 7px #ff4f0022,0 0 16px 3px #ff4f0099}}
+#bGps{position:relative}#bGps .up{position:absolute;right:6px;top:4px;font-size:14px;opacity:.8;transition:transform .2s}#bGps[aria-expanded=true] .up{transform:rotate(180deg)}
+:root{--tes:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M4 17 7 10h18l3 7z' fill='%2316286e' stroke='%23d9b066' stroke-width='1.8' stroke-linejoin='round'/%3E%3Cpath d='m16 1 4 0 2.500 3.200L18 10l-4.500-5.800z' fill='%23a9c4ff' stroke='%23fff' stroke-width='.8'/%3E%3Cpath d='m8 6h4l2 2.700L10 14 6 8.700z' fill='%236f98ff' stroke='%23fff' stroke-width='.8'/%3E%3Cpath d='m21 7h4l2 2.700L23 15l-4-5.300z' fill='%236f98ff' stroke='%23fff' stroke-width='.8'/%3E%3Cpath d='M3.500 16.500h25V27a2.500 2.500 0 0 1-2.500 2.500H6A2.500 2.500 0 0 1 3.500 27z' fill='%233d69f2' stroke='%23e6c27a' stroke-width='2' stroke-linejoin='round'/%3E%3Crect x='13' y='15.500' width='6' height='7.500' rx='1.500' fill='%23f3d999'/%3E%3Cpath d='M16 18.200v2' stroke='%2316286e' stroke-width='1.600' stroke-linecap='round'/%3E%3C/svg%3E")}
+/* Apartados: título naranja fuerte con barra encima */
+.card h3{color:#ff6a24;font-size:16.5px;font-weight:800;margin:22px 0 8px;padding-top:15px;border-top:2px solid #45494f;display:flex;align-items:center;gap:8px;flex-wrap:wrap}.card h3>.ti{font-size:21px}
+.card h2+h3{border-top:0;padding-top:0;margin-top:14px}.card h3:has(+.fg){border-top:0;padding-top:0;margin-top:16px}
+/* Icono de tesoritos: cofre azul abierto con diamantitos */
+.tes{display:inline-block;width:1.15em;height:1.15em;flex:none;background:var(--tes) center/contain no-repeat}.mi .tes{width:28px;height:27px}.card h2 .tes{font-size:28px}#bPas .tes{font-size:25px}
+/* Cobro */
+.tesbox{position:fixed;left:50%;top:36%;transform:translate(-50%,-50%);z-index:3003;pointer-events:none;text-align:center;transition:opacity .35s;filter:drop-shadow(0 6px 16px #000c)}.tesbox.bye{opacity:0}
+.tesbox>svg{width:136px;display:block;margin:auto;animation:vcBounce .45s cubic-bezier(.3,1.6,.5,1)}.tesbox b{display:block;margin-top:8px;font:800 24px system-ui;color:#fff;text-shadow:0 2px 6px #000,0 0 3px #000;white-space:nowrap}.tesbox small{display:block;font:600 14px system-ui;color:#fff;text-shadow:0 1px 4px #000,0 0 3px #000}
+.tchest{overflow:visible}.tchest .tl{transform-origin:60px 50px;transition:transform .32s cubic-bezier(.3,1.5,.5,1)}.tchest .tglow{transition:opacity .4s}.tchest .tin{transition:opacity .1s}.open .tchest .tin,.tchest.open .tin{opacity:1}.open .tchest .tl{transform:translateY(-14px) scaleY(.5)}.open .tchest .tglow{opacity:.38}
+.tesgem{position:fixed;left:0;top:0;width:22px;height:20px;z-index:3004;pointer-events:none;filter:drop-shadow(0 1px 3px #000a)}.tesgem svg{width:100%;height:100%;display:block}#bPas.tesup{z-index:3002}
+/* Guía de Premium */
+.pg{text-align:center;touch-action:pan-y}.pgd{height:168px;border-radius:16px;margin-bottom:14px;display:grid;place-items:center;overflow:hidden;border:1.5px solid transparent;background:radial-gradient(circle at 50% 35%,#3a5fdc,#16225a 75%) padding-box,var(--rim) border-box}
+.pg .pgt{display:block;font-size:20px}.pg p{margin:6px auto 12px;max-width:340px;min-height:63px}.pgd>.pgc{font-size:92px;color:#f3d999;filter:drop-shadow(0 4px 10px #0009)}.pgd>.tchest{width:128px}.pgd.open{background:radial-gradient(circle at 50% 45%,#24378c,#0d1538 75%) padding-box,var(--rim) border-box}
+.pgn{display:flex;justify-content:center;margin-bottom:12px}.pgn button{flex:0 0 auto;width:26px;min-height:28px;padding:0;border:0;background:none;box-shadow:none}.pgn button::before{content:'';width:8px;height:8px;border-radius:4px;background:#50545b}.pgn .cur::before{width:20px;background:var(--prl)}
+.pgch{display:flex;flex-direction:column;gap:10px;width:82%}.pgch span{align-self:flex-start;background:#2b2f3a;border-radius:14px 14px 14px 4px;padding:9px 13px;font-size:14px}.pgch .me{align-self:flex-end;background:#c23f05;border-radius:14px 14px 4px 14px}
+.pgmap{position:relative;width:86%;height:124px;border-radius:12px;background:linear-gradient(115deg,#0000 47%,#d9cfae 47% 53%,#0000 53%),linear-gradient(20deg,#0000 62%,#8fc0dc 62% 70%,#0000 70%),#a9bf8c}.pgmap>*{position:absolute;transform:translate(-50%,-50%)}.pgmap>svg{inset:0;width:100%;height:100%;transform:none}.pgmap em{left:50%;top:86%;font:700 12px system-ui;background:#000c;border-radius:9px;padding:3px 9px}
+.pgp{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#1e8e3e;border:2.5px solid #fff;font:800 15px system-ui;color:#fff;box-shadow:0 2px 6px #0008}.pgp.me{background:var(--acc)}.pgk{width:36px;height:36px;border-radius:10px;background:var(--acc);border:2px solid #fff;display:grid;place-items:center;font-size:21px;color:#fff}
+.pggr{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;width:230px}.pgfl{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;width:270px}.pgfl span{display:flex;align-items:center;gap:6px;background:#1f2124;border:1px solid #50545b;border-radius:10px;padding:9px 13px;font:600 14px system-ui}.pgfl .on{background:#3056dd;border-color:#8fabff}.pgfl.big i{font-size:34px;background:#fff;border-radius:50%;width:54px;height:54px;display:grid;place-items:center}
+.tesop .tchest{width:96px;display:block;margin:0 auto}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 #mDot{position:absolute;right:-4px;top:-5px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:#e5413b;border:2px solid #fff;color:#fff;font:800 11px/1 system-ui;display:none;place-items:center}
 #shBar{position:fixed;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top) + 100px);width:max-content;max-width:calc(100vw - 144px);z-index:1001;background:#1e8e3e;color:#fff;border-radius:20px;padding:4px 4px 4px 12px;display:none;align-items:center;gap:6px;font:700 13px/1.2 system-ui;box-shadow:0 2px 10px #0008}#shBar.show{display:flex}#shBar .ti{flex:none;font-size:18px}#shBar button{flex:0 0 auto;min-height:32px;padding:0 12px;border-radius:16px;font-size:13px}
@@ -184,7 +219,7 @@ button{box-shadow:inset 0 1px 0 #ffffff1c,inset 0 -2px 2px #0000003d,0 1px 2px #
 </div>
 
 <button id="bMenu" class="fab" aria-label="Menú"><i class="ti ti-menu-2"></i></button>
-<button id="bPas" class="fab" aria-label="Tesoritos"><i class="ti ti-diamond"></i><span id="pasN">0</span><u><span id="pasB"></span></u><b id="pasD"></b></button>
+<button id="bPas" class="fab" aria-label="Tesoritos"><i class="ti tes"></i><span id="pasN">0</span><u><span id="pasB"></span></u><b id="pasD"></b></button>
 <button id="bCenter" class="fab on" aria-label="Centrar en mi posición"><i class="ti ti-current-location"></i></button>
 <button id="bTrk" class="fab" aria-label="Recorrido"><i class="ti ti-route"></i></button>
 <div id="trkFan">
@@ -198,15 +233,19 @@ button{box-shadow:inset 0 1px 0 #ffffff1c,inset 0 -2px 2px #0000003d,0 1px 2px #
 <div id="fltBar"><span id="fltTxt"></span><button id="fltOff" aria-label="Quitar filtro"><i class="ti ti-x"></i></button></div>
 
 <div class="bot">
+  <div id="gpsM" role="group" aria-label="GPS">
+    <p>El GPS está apagado. Enciéndelo para usar Precisión y Brújula.</p>
+    <button id="bCompass"><i class="ti ti-compass"></i><span>Brújula<small>Muestra hacia dónde miras</small></span><u></u></button>
+    <button id="bAvg"><i class="ti ti-target" id="avgIc"></i><span>Precisión<small id="avgS"></small></span></button>
+    <button id="bStart" class="on"><i class="ti ti-satellite"></i><span id="stT">GPS</span><u></u></button>
+  </div>
   <div class="nav" id="nav">
     <svg viewBox="0 0 64 64" id="arrow"><circle cx="32" cy="32" r="30" fill="#1f2124" stroke="#3a3d42"/><path d="M32 6 L44 40 L32 33 L20 40 Z" fill="#ff4f00"/></svg>
     <div style="flex:1;min-width:0"><div class="d" id="dist">—</div><div class="n" id="tname"></div></div>
     <button style="flex:0 0 auto" id="stopNav" aria-label="Ocultar"><i class="ti ti-x"></i></button>
   </div>
   <div class="row">
-    <button id="bStart" class="on"><i class="ti ti-satellite"></i>GPS</button>
-    <button id="bCompass"><i class="ti ti-compass"></i>Brújula</button>
-    <button id="bAvg"><i class="ti ti-target" id="avgIc"></i>Precisión</button>
+    <button id="bGps" class="on" aria-expanded="false" aria-controls="gpsM"><i class="ti ti-satellite" id="gpsIc"></i><span id="gpsT">GPS</span><i class="ti ti-chevron-up up"></i></button>
     <button id="bNew"><i class="ti ti-square-plus"></i>Nuevo</button>
     <button id="bMine"><i class="ti ti-box"></i>Mis caches</button>
   </div>
@@ -215,17 +254,18 @@ button{box-shadow:inset 0 1px 0 #ffffff1c,inset 0 -2px 2px #0000003d,0 1px 2px #
 <!-- Menú ☰ -->
 <div class="drawer" id="drawer"><div class="shade" data-close></div><nav>
   <button class="mi" id="uBtn" data-open="account" style="min-height:60px;gap:10px;margin-bottom:6px;border-bottom:1px solid var(--line);border-radius:10px 10px 0 0"><i class="ti ti-brand-google"></i>Iniciar sesión</button>
-  <button class="mi" data-open="steps" id="mSteps" style="display:none"><i class="ti ti-diamond"></i>Tesoritos y misiones<b id="mStepsN" style="margin-left:auto;color:var(--prl)"></b></button>
+  <button class="mi" data-open="steps" id="mSteps" style="display:none"><i class="ti tes"></i>Tesoritos y misiones<b id="mStepsN" style="margin-left:auto;color:var(--prl)"></b></button>
   <button class="mi" data-open="admin" id="mAdm" style="display:none"><i class="ti ti-shield-check"></i>Administración</button>
   <button class="mi" data-open="mine"><i class="ti ti-box"></i>Mis caches</button>
   <button class="mi" data-open="public"><i class="ti ti-world"></i>Caches públicos</button>
   <button class="mi" data-open="circles"><i class="ti ti-users-group"></i>Amigos, chat y grupos<b id="mChN" style="margin-left:auto;color:var(--acc)"></b></button>
   <button class="mi" data-open="zone"><i class="ti ti-map-search"></i>Buscar por zona</button>
   <button class="mi" data-open="diary"><i class="ti ti-notebook"></i>Diario de logs</button>
+  <button class="mi" data-open="premium"><i class="ti ti-crown prc"></i>Qué ofrece Premium</button>
   <button class="mi" data-open="settings"><i class="ti ti-adjustments"></i>Ajustes</button>
   <button class="mi pro" data-open="icon"><i class="ti ti-user-circle prc"></i>Icono personalizado<span class="tag prem"><i class="ti ti-crown"></i>PREMIUM</span></button>
   <button class="mi" data-open="publish"><i class="ti ti-world-upload"></i>Publicar caches</button>
-  <p class="hint" style="margin:auto 10px 0;padding-top:12px">VeoCofre · alfa 0.13 (22-12-2026)</p>
+  <p class="hint" style="margin:auto 10px 0;padding-top:12px">VeoCofre · alfa 0.14 (22-12-2026)</p>
 </nav></div>
 
 <div class="sheet" id="sheet"><div class="card" id="sheetC"></div></div>
@@ -236,6 +276,7 @@ button{box-shadow:inset 0 1px 0 #ffffff1c,inset 0 -2px 2px #0000003d,0 1px 2px #
 <div id="mvX"><svg width="64" height="64" viewBox="0 0 64 64"><circle cx="32" cy="32" r="14" fill="none" stroke="#fff" stroke-width="4"/><circle cx="32" cy="32" r="14" fill="none" stroke="#ff4f00" stroke-width="2"/><path d="M32 2v18M32 44v18M2 32h18M44 32h18" stroke="#fff" stroke-width="4"/><path d="M32 2v18M32 44v18M2 32h18M44 32h18" stroke="#ff4f00" stroke-width="2"/><circle cx="32" cy="32" r="2.5" fill="#ff4f00"/></svg></div>
 <div id="mvBar"><p><b id="mvN"></b><br>Arrastra el mapa hasta el sitio real del cache. <span id="mvD"></span></p><div class="row"><button id="mvOk" class="on"><i class="ti ti-check"></i>Guardar aquí</button><button id="mvNo"><i class="ti ti-x"></i>Cancelar</button></div></div>
 <div id="tour"><div id="tourR"></div><div id="tourH"></div><div id="tourC"><div id="tourB"></div><div id="tourD"></div><div class="row"><button id="tourX">Saltar</button><button id="tourN" class="on"></button></div></div></div>
+<div id="misPop"></div>
 <div class="toast" id="toast"></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
@@ -379,8 +420,8 @@ function render(){
 }
 function startGPS(){
   if(!navigator.geolocation){toast('Este navegador no tiene GPS');return}
-  watch=navigator.geolocation.watchPosition(p=>{gotFix=true;$('perm').classList.remove('show');onPos(p)},e=>{if(e.code===1)showPerm('denied');else toast('Error GPS: '+e.message)},{enableHighAccuracy:true,maximumAge:0,timeout:20000});
-  $('bStart').classList.add('on');
+  watch=navigator.geolocation.watchPosition(p=>{gotFix=true;$('perm').classList.remove('show');onPos(p)},e=>{if(e.code===1){gpsOff();showPerm('denied')}else toast('Error GPS: '+e.message)},{enableHighAccuracy:true,maximumAge:0,timeout:20000});
+  $('bStart').classList.add('on');if(cmpBack){cmpBack=false;compassOn(true)}gpsUI();
 }
 let gotFix=false;
 async function permState(){try{return (await navigator.permissions.query({name:'geolocation'})).state}catch(e){return 'unknown'}}
@@ -391,8 +432,23 @@ const PERM_TXT={prompt:'La app necesita tu ubicación para mostrarte en el mapa.
 async function showPerm(st){st=st||await permState();$('permT').innerHTML=PERM_TXT[st]||PERM_TXT.unknown;$('permB').style.display=st==='denied'?'none':'';$('perm').classList.add('show')}
 $('permB').onclick=()=>{$('permT').textContent='Pidiendo ubicación…';navigator.geolocation.getCurrentPosition(p=>{gotFix=true;$('perm').classList.remove('show');onPos(p);if(watch==null)startGPS();else{stopGPS();startGPS()}},e=>showPerm(e.code===1?'denied':'granted'),{enableHighAccuracy:true,timeout:20000,maximumAge:0})};
 $('permX').onclick=()=>$('perm').classList.remove('show');
-function stopGPS(){if(watch!=null)navigator.geolocation.clearWatch(watch);watch=null;$('bStart').classList.remove('on')}
-$('bStart').onclick=()=>watch==null?startGPS():stopGPS();
+function stopGPS(){if(watch!=null)navigator.geolocation.clearWatch(watch);watch=null;$('bStart').classList.remove('on');gpsUI()}
+// Menú del GPS. Sin GPS no hay brújula ni precisión: al apagarlo se cierran las dos, y la brújula vuelve al encenderlo
+let cmpBack=false;
+function gpsUI(){
+  const on=watch!=null;$('gpsM').classList.toggle('off',!on);$('bAvg').disabled=$('bCompass').disabled=!on;
+  $('bGps').classList.toggle('on',on);$('gpsIc').className='ti '+(avg?'ti-hourglass hg':on?'ti-satellite':'ti-satellite-off');$('gpsT').textContent=avg?'Midiendo…':on?'GPS':'GPS apagado';
+  $('stT').textContent=on?'GPS':'Encender GPS';$('avgS').textContent=avg?'Midiendo: toca para terminar y copiar':'Quédate quieto y afina tu posición';
+}
+function gpsMenu(v){$('gpsM').classList.toggle('show',v);$('bGps').setAttribute('aria-expanded',v)}
+$('bGps').onclick=()=>gpsMenu(!$('gpsM').classList.contains('show'));
+document.addEventListener('pointerdown',e=>{if(!e.target.closest('#gpsM,#bGps,#tour'))gpsMenu(false)},true);
+$('bStart').onclick=()=>watch==null?startGPS():gpsOff();
+function gpsOff(){
+  if(avg)$('bAvg').onclick();
+  if($('bCompass').classList.contains('on')){$('bCompass').onclick();cmpBack=true}
+  stopGPS();
+}
 
 // ---------- Brújula ----------
 const rots={};
@@ -422,7 +478,7 @@ $('bCompass').onclick=()=>{
   if($('bCompass').classList.contains('on')){removeEventListener('deviceorientationabsolute',onOri);removeEventListener('deviceorientation',onOri);compass=null;$('bCompass').classList.remove('on');updHead();return}
   compassOn(false);
 };
-if(typeof DeviceOrientationEvent!=='undefined'&&DeviceOrientationEvent.requestPermission)addEventListener('touchend',()=>{if(!$('bCompass').classList.contains('on'))compassOn(true)},{once:true});
+if(typeof DeviceOrientationEvent!=='undefined'&&DeviceOrientationEvent.requestPermission)addEventListener('touchend',()=>{if(watch==null)cmpBack=true;else if(!$('bCompass').classList.contains('on'))compassOn(true)},{once:true});
 else compassOn(true);
 
 // ---------- Seguir / centrar / modo preciso ----------
@@ -430,8 +486,8 @@ $('bCenter').onclick=()=>{if(!cur){toast('Esperando GPS…');return}follow=true;
 map.on('dragstart',()=>{follow=false;$('bCenter').classList.remove('on')});
 $('bAvg').onclick=()=>{
   if(avg){const n=avg.n;if(n){const la=avg.la/avg.w,lo=avg.lo/avg.w;copy(fmt(la,lo));L.circleMarker([la,lo],{radius:6,color:'#3ccf7a',fillOpacity:1}).addTo(map).bindPopup('Promedio de '+n+' lecturas<br>'+esc(fmt(la,lo)))}
-    avg=null;$('bAvg').classList.remove('on');$('avgIc').className='ti ti-target';render();return}
-  avg={n:0,w:0,la:0,lo:0};$('bAvg').classList.add('on');$('avgIc').className='ti ti-hourglass hg';toast('Modo preciso: quédate quieto 1–2 min y vuelve a tocar');render();
+    avg=null;$('bAvg').classList.remove('on');$('avgIc').className='ti ti-target';gpsUI();render();return}
+  avg={n:0,w:0,la:0,lo:0};$('bAvg').classList.add('on');$('avgIc').className='ti ti-hourglass hg';toast('Quédate quieto 1–2 min. Para terminar, toca GPS y otra vez Precisión',4000);gpsUI();gpsMenu(false);render();
 };
 
 // ---------- Caches ----------
@@ -442,23 +498,26 @@ const SHORT={estado:'Estado',dif:'Dificultad',pub:'Público',tes:'Tesoro',cont:'
 const CATS=[
  {k:'estado',n:'Estado',c:'#f39c12',i:'ti-mood-smile',o:[['sad','ti-mood-sad','Mal','Descuidado o poco recomendable'],['meh','ti-mood-empty','Normal','Correcto, sin más'],['happy','ti-mood-smile','Genial','Merece mucho la pena']]},
  {k:'dif',n:'Dificultad para encontrarlo',c:'#27ae60',i:'ti-search',o:[['g','bin:#2ecc40','Fácil','Se ve enseguida'],['a','bin:#f5a623','Media','Hay que buscar un poco'],['r','bin:#e74c3c','Difícil','Muy escondido']]},
- {k:'pub',n:'Para quién',c:'#e84393',i:'ti-users',o:[['kid','ti-mood-kid','Niños','Fácil y seguro para críos'],['fam','ti-users','Familia','Para ir todos juntos'],['adult','ti-user','Adultos','Acceso o búsqueda complicada'],['dog:yes','ti-dog','Con perro','Se puede ir con perro'],['dog:no','ti-paw-off','Sin perro','Mejor sin perro']]},
+ {k:'pub',n:'Para quién',c:'#e84393',i:'ti-users',o:[['kid','ti-mood-kid','Niños','Fácil y seguro para críos'],['fam','ti-users','Familia','Para ir todos juntos'],['adult','ti-user','Adultos','Acceso o búsqueda complicada'],['dog:yes','ti-dog','Con perro','Se puede ir con perro'],['dog:no','ti-paw-off','Sin perro','Mejor sin perro'],['acc:foot','ti-walk','A pie','Hay que andar un rato'],['acc:bike','ti-bike','Bici','Se llega pedaleando'],['acc:wheel','ti-wheelchair','Silla de ruedas','Sin escalones ni baches'],['acc:car','ti-car','Coche','Se aparca al lado']]},
  {k:'tes',n:'Tesoro',c:TCOL,i:'chest:closed',o:[['closed','chest:closed','Sin revisar','Aún no has mirado dentro'],['full','chest:full','Con tesoro','Hay cosas para cambiar'],['empty','chest:empty','Vacío','No queda nada'],['size:micro','szl:XS','Micro','Tubito o carrete'],['size:small','szl:S','Pequeño','Táper pequeño'],['size:regular','szl:M','Estándar','Táper o caja mediana'],['size:large','szl:L','Grande','Caja grande o cubo'],['size:xl','szl:XL','Muy grande','Más que una caja']]},
  {k:'cont',n:'Qué hay dentro',c:'#d4ac0d',m:1,i:'ti-shopping-bag',o:CONT.map(x=>[x[0],x[1],x[3],x[4]])},
  {k:'libreta',n:'Libreta',c:'#2e86de',m:1,i:'ti-notebook',o:[['room','ti-notebook','Hay sitio','Se puede firmar'],['fullbook','ti-notebook-off','Llena','Sin hueco para firmar'],['pen','ti-pencil','Con lápiz','Tiene con qué escribir'],['ruinedbook','ti-book-off','Destrozada','Rota o ilegible'],['nobook','ti-ban','No hay','Falta la libreta']]},
  {k:'dan',n:'Daños',c:'#c0392b',i:'ti-tool',o:[['ok','ti-circle-check','Bien','Sin daños'],['wet','ti-droplet','Mojado','Le entra agua'],['broken','ti-tool','Roto','Recipiente dañado'],['ruined','ti-trash','Destrozado','Hay que reponerlo']]}
 ];
 const OPTC={'ti-mood-sad':ESTC.sad,'ti-mood-empty':ESTC.meh,'ti-mood-smile':ESTC.happy,'ti-mood-kid':'#e84393','ti-users':'#9b59b6','ti-user':'#7f8fa6','ti-box':'#a0a4a8','ti-gift':'#f1c40f','ti-notebook':'#2e86de','ti-notebook-off':'#e67e22','ti-pencil':'#16a085','ti-book-off':'#c0392b','ti-dog':'#8d5a2b','ti-paw-off':'#7f8c8d','ti-ban':'#e74c3c','ti-circle-check':'#2ecc40','ti-droplet':'#3498db','ti-tool':'#e74c3c','ti-trash':'#c0392b'};
-CONT.forEach(x=>OPTC[x[1]]=OPTC[x[1]]||x[2]);
+CONT.forEach(x=>OPTC[x[1]]=OPTC[x[1]]||x[2]);Object.assign(OPTC,{'ti-walk':'#27ae60','ti-bike':'#f39c12','ti-wheelchair':'#3498db','ti-car':'#7f8fa6'});
 const optIcon=v=>v.startsWith('szl:')?`<span style="display:grid;place-items:center;min-width:28px;height:22px;padding:0 5px;border-radius:11px;background:#0b5a66;border:1.5px solid #fff;color:#fff;font:800 11px system-ui">${v.slice(4)}</span>`:v.startsWith('sz:')?`<span style="display:grid;place-items:center;width:22px;height:22px"><span style="width:${v.slice(3)}px;height:${v.slice(3)}px;background:#c98a3d;border:2px solid #f1c40f;border-radius:3px"></span></span>`:v.startsWith('bin:')?`<i class="ti ti-search" style="color:${v.slice(4)};font-size:22px"></i>`:v.startsWith('chest:')?chestSVG(v.slice(6),26):v.startsWith('dot:')?`<span class="dot" style="background:${v.slice(4)}"></span>`:`<i class="ti ${v}" style="color:${OPTC[v]||'inherit'};font-size:22px"></i>`;
 // Valoración completa: los 7 aspectos. Tamaño y perro son extras; "Sin revisar" no cuenta; con el cofre vacío, "Qué hay dentro" ya está contestado
 const isVal=(a,k)=>k.k==='tes'?!!a.tes&&a.tes!=='closed':k.k==='cont'?a.tes==='empty'||(a.cont||[]).some(x=>CONT.some(y=>y[0]===x)):k.m?!!(a[k.k]||[]).length:!!a[k.k];
 const missing=a=>CATS.filter(k=>!isVal(a,k)),fullVal=a=>!missing(a).length;
 const halfVal=a=>{const n=missing(a).length;return n>0&&(n<CATS.length||a.tes==='closed')}; // empezada y sin terminar
 const missTxt=a=>missing(a).map(k=>SHORT[k.k]).join(', ');
-const normC=(c,i)=>{c=Object.assign({id:c.id||Date.now()+(i||0),notes:'',hint:'',attrs:{},logs:[]},c);c.attrs=Object.assign({libreta:[],cont:[]},c.attrs||{});c.logs=c.logs||[];if(c.seen==null)c.seen=c.logs.some(l=>l.type==='found');return c};
+// Los importados se muestran sin el código de la web de origen (GC…, OC…)
+const XCODE=/^(GC[0-9A-Z]{2,6}|O[CPKUBNRS][0-9A-F]{4,5})(?=\s|$)\s*/;
+const noCode=c=>{if(c.src==='gpx'&&XCODE.test(c.name||''))c.name=c.name.replace(XCODE,'').trim()||'Cache importado';return c};
+const normC=(c,i)=>{c=Object.assign({id:c.id||Date.now()+(i||0),notes:'',hint:'',attrs:{},logs:[]},c);c.attrs=Object.assign({libreta:[],cont:[]},c.attrs||{});c.logs=c.logs||[];if(c.seen==null)c.seen=c.logs.some(l=>l.type==='found');return noCode(c)};
 let caches=store.get('caches',[]).map((c,i)=>Object.assign({id:c.id||Date.now()+i,notes:'',hint:'',attrs:{},logs:[]},c));
-caches.forEach(c=>{c.attrs=Object.assign({libreta:[],cont:[]},c.attrs||{});c.logs=c.logs||[];if(!c.src)c.src=(c.type||c.d||c.hint)?'gpx':'app';if(c.seen==null)c.seen=c.logs.some(l=>l.type==='found');if(c.orig){c.fix={lat:c.lat,lng:c.lng};c.lat=c.orig.lat;c.lng=c.orig.lng;delete c.orig}});
+caches.forEach(c=>{c.attrs=Object.assign({libreta:[],cont:[]},c.attrs||{});c.logs=c.logs||[];if(!c.src)c.src=(c.type||c.d||c.hint)?'gpx':'app';if(c.seen==null)c.seen=c.logs.some(l=>l.type==='found');if(c.orig){c.fix={lat:c.lat,lng:c.lng};c.lat=c.orig.lat;c.lng=c.orig.lng;delete c.orig}noCode(c)});
 // Valorar: solo los creados en la app (propios) o si has estado a menos de 50 m en los últimos 3 días
 const NEAR_M=50,NEAR_MS=3*864e5,NORATE='Para valorarlo tienes que haber estado a menos de 50 m en los últimos 3 días';
 const pnear=store.get('pnear',{}),PUB_M=100,DUP_M=15;
@@ -551,8 +610,8 @@ function pickCat(j){
   rCat=j;$('radial').querySelectorAll('.rb').forEach((b,i)=>b.classList.toggle('sel',i===j));
   if(j==null){$('ropt').classList.remove('show');return}
   const k=CATS[j],a=byId(rId).attrs;
-  $('roptT').textContent=k.n+(k.m?' · puedes marcar varias':'');
-  $('roptB').innerHTML=k.o.map(([v,ic,t,ds])=>{const on=v.startsWith('size:')?a.size===v.slice(5):v.startsWith('dog:')?a.dog===v.slice(4):k.m?(a[k.k]||[]).includes(v):a[k.k]===v;return `<button class="${on?'on':''}" data-v="${v}">${optIcon(ic)}${t}${ds?`<small>${ds}</small>`:''}</button>`}).join('')+'';
+  $('roptT').textContent=k.k==='pub'?'Para quién y cómo se llega':k.n+(k.m?' · puedes marcar varias':'');
+  $('roptB').innerHTML=k.o.map(([v,ic,t,ds])=>{const on=v.startsWith('size:')?a.size===v.slice(5):v.startsWith('dog:')?a.dog===v.slice(4):v.startsWith('acc:')?(a.acc||[]).includes(v.slice(4)):k.m?(a[k.k]||[]).includes(v):a[k.k]===v;return `${v==='acc:foot'?'<p style="grid-column:1/-1;margin:6px 0 0">Cómo se llega (opcional, puedes marcar varias)</p>':''}<button class="${on?'on':''}" data-v="${v}">${optIcon(ic)}${t}${ds?`<small>${ds}</small>`:''}</button>`}).join('')+'';
   $('ropt').classList.add('show');
 }
 $('radial').onclick=e=>{const b=e.target.closest('.rb');if(b)pickCat(+b.dataset.j)};
@@ -564,6 +623,7 @@ $('roptB').onclick=e=>{
   const k=CATS[rCat],c=byId(rId),v=b.dataset.v,was=fullVal(c.attrs);
   if(v.startsWith('size:')){const d=v.slice(5);c.attrs.size=c.attrs.size===d?null:d}
   else if(v.startsWith('dog:')){const d=v.slice(4);c.attrs.dog=c.attrs.dog===d?null:d}
+  else if(v.startsWith('acc:')){const d=v.slice(4),A=c.attrs.acc||[];c.attrs.acc=A.includes(d)?A.filter(x=>x!==d):A.concat(d)}
   else if(k.m){const arr=c.attrs[k.k]=c.attrs[k.k]||[];const i=arr.indexOf(v);i<0?arr.push(v):arr.splice(i,1)}else c.attrs[k.k]=c.attrs[k.k]===v?null:v;
   sfx('tic');rDone.add(rCat);rTouch=true;
   const keep=rId;drawCaches();rId=keep;radialState();pickCat(rCat);
@@ -586,7 +646,10 @@ const head=(ic,t)=>`<h2><i class="ti ${ic}"></i>${t}<button data-x style="margin
 const VIEWS={
   mine(sel){
     const row=c=>miniIco(c)+`<span>${esc(c.name)}<br><small class="hint">${esc(fmt(c.lat,c.lng))}${cur?' · '+fmtD(dist(cur.lat,cur.lng,c.lat,c.lng)):''}${c.seen?' · visto':''}${c.pub?isPriv(c.pub)?' · <i class="ti ti-lock"></i> privado':' · <i class="ti ti-world"></i> público':''}</small></span>`;
-    const list=caches.length?caches.map(c=>sel?`<label><input type="checkbox" data-ck="${c.id}">${row(c)}</label>`:`<div>${row(c)}<button data-go="${c.id}"><i class="ti ti-navigation"></i></button><button data-show="${c.id}"><i class="ti ti-pencil"></i></button></div>`).join(''):'<p class="hint">Aún no tienes caches. Añade uno con Nuevo.</p>';
+    const one=c=>sel?`<label><input type="checkbox" data-ck="${c.id}">${row(c)}</label>`:`<div>${row(c)}<button data-go="${c.id}"><i class="ti ti-navigation"></i></button><button data-show="${c.id}"><i class="ti ti-pencil"></i></button></div>`;
+    const G=[['Sin publicar',caches.filter(c=>!c.pub)],['Publicados por ti',caches.filter(c=>c.pub&&c.pubOwn)],['De otras personas',caches.filter(c=>c.pub&&!c.pubOwn)]],p1=user&&LED&&typeof pubFirst==='function'?!pubFirst():caches.some(c=>c.pubOwn&&c.pub&&!isPriv(c.pub));
+    const promo=`<div class="pfix" style="display:block;padding:10px"><p style="margin:0 0 8px">Publica tus caches y consigue tesoritos: ${p1?`<b>+${EARN.pub}</b> por cada uno`:`<b>+${EARN.pub1||EARN.pub}</b> por el primero`+(EARN.pub1?` y <b>+${EARN.pub}</b> por cada uno de los siguientes`:'')}.</p><button data-view="publish" class="on" style="width:100%"><i class="ti ti-world-upload"></i>Publicar</button></div>`;
+    const list=caches.length?G.map(([t,l],i)=>l.length?`<h3>${t} (${l.length})</h3>${!i&&!sel?promo:''}${l.map(one).join('')}`:'').join(''):'<p class="hint">Aún no tienes caches. Añade uno con Nuevo.</p>';
     const top=sel?`<div class="row" style="margin-bottom:8px"><button id="sAll"><i class="ti ti-checks"></i>Todos</button>${fltOn()?'<button id="sFlt"><i class="ti ti-filter"></i>Los del filtro</button>':''}<button data-view="mine"><i class="ti ti-x"></i>Terminar</button></div><p class="hint">Marca los caches y elige qué hacer con ellos.</p>`
       :`${caches.length?'<div class="row" style="margin-bottom:8px"><button data-view="sel"><i class="ti ti-list-check"></i>Seleccionar</button></div>':''}<p class="hint">Toca uno para ver su ficha. En el mapa: un toque abre la ficha y dos toques la valoración rápida (si lo creaste tú o has estado a menos de 50 m en los últimos 3 días).</p>`;
     openSheet(head('ti-box','Mis caches')+top+`<div class="list">${list}</div>`+(sel?`<div class="selBar row"><button id="sDel"></button><button id="sPub"><i class="ti ti-world-upload"></i>Publicar</button></div>`:''));
@@ -603,11 +666,18 @@ const VIEWS={
   },
   sel(){VIEWS.mine(true)},
   new(pre){
-    openSheet(head('ti-square-plus','Nuevo cache')+`<label>Nombre o código GC</label><input type="text" id="nName"><label>Coordenadas</label><input type="text" id="nCoord" placeholder="N 40° 54,398' W 3° 58,553'"><p class="hint">Puedes pegar el texto de la ficha: se leen las coordenadas y el código GC.</p>
-    <div class="row"><button id="nAdd" class="on"><i class="ti ti-plus"></i>Añadir</button><button id="nHere"><i class="ti ti-current-location"></i>Mi posición</button></div>
-    <h3>¿Tienes muchos?</h3><button data-view="import" style="width:100%"><i class="ti ti-file-import"></i>Importar GPX</button>`);
-    $('nAdd').onclick=()=>{const t=$('nCoord').value,p=parseCoord(t);if(!p){toast('Coordenada no válida');return}const gc=(t.match(/GC[0-9A-Z]{3,7}/i)||[])[0];addCache($('nName').value.trim()||(gc?gc.toUpperCase():'Cache '+(caches.length+1)),p[0],p[1])};
-    $('nHere').onclick=()=>{if(!cur){toast('Sin posición todavía');return}addCache($('nName').value.trim()||'Cache '+(caches.length+1),cur.lat,cur.lng)};
+    const def='Cache '+(caches.length+1);let at='';
+    openSheet(head('ti-square-plus','Nuevo cache')+`<label for="nName">Nombre</label><div style="display:flex;gap:8px"><input type="text" id="nName" maxlength="60" placeholder="${def}" style="flex:1;text-overflow:ellipsis"><button id="nUse" style="flex:0 0 auto;margin-bottom:8px"><i class="ti ti-pencil"></i>Cambiar</button></div><p class="hint" id="nSug" style="margin-top:0">Si no escribes nada, se llamará así.</p><label for="nCoord">Coordenadas</label><input type="text" id="nCoord" placeholder="N 40° 54,398' W 3° 58,553'"><p class="hint">Puedes pegar un texto que las lleve dentro.</p>
+    <div class="row"><button id="nAdd" class="on"><i class="ti ti-plus"></i>Añadir</button><button id="nHere" class="on"><i class="ti ti-current-location"></i>Mi posición</button></div>
+    <h3>¿Tienes muchos?</h3><button data-view="import" class="on" style="width:100%"><i class="ti ti-file-import"></i>Importar GPX</button>`);
+    const sug=async()=>{const p=parseCoord($('nCoord').value)||(cur?[cur.lat,cur.lng]:null);if(!p)return;const k=at=nmKey(p[0],p[1]),n=await nearName(p[0],p[1]);
+      if(at!==k||!$('nName'))return;$('nName').placeholder=n?freeName(n):def;$('nSug').textContent='Si no escribes nada, se llamará así.'+(n?' Sugerencia de © OpenStreetMap, según lo que hay por la zona.':'')};
+    sug();$('nCoord').onchange=sug;
+    $('nUse').onclick=()=>{const e=$('nName');if(!e.value)e.value=e.placeholder;e.focus();e.select()};
+    const add=(la,lo)=>{const v=$('nName').value.trim(),n=nmC.get(nmKey(la,lo)),c=addCache(v||(typeof n==='string'&&n?freeName(n):def),la,lo);
+      if(!v&&typeof n!=='string')nearName(la,lo).then(x=>{const q=byId(c.id);if(x&&q&&q.name===def){q.name=freeName(x);drawCaches()}})}; // la sugerencia llega después
+    $('nAdd').onclick=()=>{const p=parseCoord($('nCoord').value);if(!p){toast('Coordenada no válida');return}add(p[0],p[1])};
+    $('nHere').onclick=()=>{if(!cur){toast('Sin posición todavía');return}add(cur.lat,cur.lng)};
   },
   import(){const f=$('gpxFile');f.value='';f.click()},
   public(){
@@ -645,25 +715,27 @@ const VIEWS={
     <div class="row"><button id="sMaster" class="${cfg.master?'on':''}"><i class="ti ti-bolt"></i>Máster</button><button id="sPrem" class="${cfg.premium?'pr on':''}"><i class="ti ti-crown"></i>Premium</button></div>
     <p class="hint">Máster: valorar cualquier cache sin límite de tiempo ni de distancia. Premium: chat y ubicación con amigos, filtros, pista de precisión e icono propio.</p>`:''}
     <button id="sTour" style="width:100%"><i class="ti ti-map-2"></i>Ver la guía de bienvenida</button>
-    <h3>Sonido</h3>
+    <h3><i class="ti ti-volume"></i>Sonido</h3>
     <div class="sw"><span>Sonidos de la app (botones, guía, acercarte a un cache, tesoritos)</span><input type="checkbox" id="sSnd" ${cfg.sound!==false?'checked':''}></div>
-    <h3>Mapa</h3>
+    <h3><i class="ti ti-bell"></i>Avisos</h3>
+    <div class="sw"><span>Avisarme cuando alguien visite mis caches (al abrir la app)</span><input type="checkbox" id="sVis" ${cfg.vis?'checked':''}></div>
+    <h3><i class="ti ti-map-2"></i>Mapa</h3>
     <label>Opacidad del mapa base: <b id="vBo">${Math.round(cfg.baseOp*100)}%</b></label><input type="range" id="sBo" min="20" max="100" value="${cfg.baseOp*100}">
     <label>Opacidad de capas encima (rutas, topo…): <b id="vOo">${Math.round(cfg.overOp*100)}%</b></label><input type="range" id="sOo" min="10" max="100" value="${cfg.overOp*100}">
-    <h3>Recorrido</h3>
+    <h3><i class="ti ti-route"></i>Recorrido</h3>
     <div class="sw"><span>Color del recorrido</span><label class="pal" style="margin:0"><button tabindex="-1" style="pointer-events:none"><i class="ti ti-palette"></i><span class="sw3" id="swTc" style="background:${cfg.trkColor}"></span></button><input type="color" id="sTc" value="${cfg.trkColor}" aria-label="Color del recorrido"></label></div>
     <label>Grosor: <b id="vTw">${cfg.trkW} px</b></label><input type="range" id="sTw" min="1" max="10" value="${cfg.trkW}">
     <div class="sw"><span>Contar km recorridos (sustituye a "GPS bruto")</span><input type="checkbox" id="sKm" ${cfg.km?'checked':''}></div>
     <div class="row"><button id="kmReset"><i class="ti ti-refresh"></i>Poner km a cero</button><button id="trkClear"><i class="ti ti-eraser"></i>Borrar recorrido</button></div>
-    <h3>GPS</h3>
+    <h3><i class="ti ti-satellite"></i>GPS</h3>
     <label>Descartar lecturas peores de <b id="vThr">${cfg.thr}</b> m</label><input type="range" id="sThr" min="5" max="100" value="${cfg.thr}">
     <div class="sw"><span>Mantener la pantalla encendida</span><input type="checkbox" id="sWake" ${cfg.wake?'checked':''}></div>
     <p class="hint">Con el teléfono bloqueado el navegador detiene el GPS de cualquier web. Esta opción evita que la pantalla se apague mientras la app está abierta.</p>
-    <h3>Copia de seguridad</h3>
+    <h3><i class="ti ti-copy"></i>Copia de seguridad</h3>
     <p class="hint">Tus caches, logs y ajustes viven en este navegador y en esta dirección web. Si cambias de web o de móvil, cópialos aquí y pégalos en la nueva.</p>
     <div class="row"><button id="bkOut"><i class="ti ti-copy"></i>Copiar mis datos</button><button id="bkInB"><i class="ti ti-clipboard"></i>Pegar datos</button></div>
     <textarea id="bkIn" placeholder="Pega aquí la copia y toca Restaurar" style="display:none;margin-top:8px"></textarea><button id="bkGo" style="display:none;width:100%">Restaurar</button>
-    <h3>Tracestrack</h3>
+    <h3><i class="ti ti-key"></i>Tracestrack</h3>
     <input type="text" id="tsKey" placeholder="Pega aquí tu clave" autocomplete="off" value="${esc(tsKey)}"><button id="saveKey" style="width:100%"><i class="ti ti-key"></i>Guardar clave y recargar</button>`);
     if($('sMaster'))$('sMaster').onclick=e=>{cfg.master=!cfg.master;saveCfg();e.currentTarget.classList.toggle('on',cfg.master);toast(cfg.master?'Máster activado':'Máster desactivado')};
     if($('sPrem'))$('sPrem').onclick=e=>{cfg.premium=!cfg.premium;saveCfg();['pr','on'].forEach(k=>e.currentTarget.classList.toggle(k,cfg.premium));refreshCursor();drawCaches();toast(cfg.premium?'Premium activado':'Premium desactivado')};
@@ -674,6 +746,7 @@ const VIEWS={
     bind('sTw',t=>{cfg.trkW=+t.value;$('vTw').textContent=t.value+' px';trail.setStyle({weight:+t.value})});
     bind('sThr',t=>{cfg.thr=+t.value;$('vThr').textContent=t.value});
     $('sSnd').onchange=e=>{cfg.sound=e.target.checked;saveCfg();if(cfg.sound)sfx('tic')};
+    $('sVis').onchange=e=>setVis(e.target.checked);
     $('sKm').onchange=e=>{cfg.km=e.target.checked;saveCfg();setKmLabel()};
     $('sWake').onchange=e=>{cfg.wake=e.target.checked;saveCfg();wake()};
     $('sTour').onclick=()=>{closeSheet();tour()};
@@ -685,7 +758,7 @@ const VIEWS={
     $('saveKey').onclick=()=>{const k=$('tsKey').value.trim();store.set('tskey',k);if(k)store.set('base','Topográfico Tracestrack');location.reload()};
   },
   icon(){
-    if(!prem()){openSheet(head('ti-user-circle','Icono personalizado')+'<p class="hint"><span class="tag prem"><i class="ti ti-crown"></i>PREMIUM</span> Elegir icono y color del cursor es Premium.</p>');return}
+    if(!prem()){VIEWS.premium('icono');return}
     const ib=(k,v,n)=>`<button data-ic="${k}" class="${cfg.icon===k?'on':''}" style="flex-direction:column;gap:3px;min-height:66px;font-size:12px;padding:6px 2px">${v==='chest'?chestSVG('full',26):`<i class="ti ${v||'ti-navigation-filled'}" style="font-size:24px"></i>`}${n}</button>`;
     openSheet(head('ti-user-circle','Icono personalizado')+`<p class="hint"><span class="tag prem"><i class="ti ti-crown"></i>PREMIUM</span> Elige icono y color del cursor. El icono se queda derecho; el haz marca hacia dónde miras.</p>
     <div id="icPrev" style="display:grid;place-items:center;height:76px"></div>
@@ -709,7 +782,36 @@ SC.addEventListener('click',e=>{
   const s=e.target.closest('[data-show]');if(s)showCache(idv(s.dataset.show));
   const pb=e.target.closest('[data-pub]');if(pb)VIEWS.pub(idv(pb.dataset.pub));
 });
-function addCache(name,lat,lng,extra){const c=Object.assign({id:Date.now()+Math.floor(Math.random()*1000),name,lat,lng,notes:'',hint:'',attrs:{libreta:[],cont:[]},logs:[],src:'app',seen:false},extra||{});caches.push(c);drawCaches();if(!extra){misEv('new',c.id);closeSheet();toast('Cache añadido');go(c.id)}return c}
+// Nombre sugerido (Nominatim, OpenStreetMap). Solo se manda la posición redondeada (unos 100 m), una vez por zona y máx. 1 petición/s
+const nmC=new Map(),nmKey=(a,b)=>(+a).toFixed(3)+','+(+b).toFixed(3);let nmT=0; // nmC: zona → nombre, o promesa mientras se busca
+const freeName=n=>{const has=x=>caches.some(c=>c.name===x);let x=n,i=2;while(has(x))x=n+' '+i++;return x};
+function nearName(la,lo){
+  const k=nmKey(la,lo);if(nmC.has(k))return Promise.resolve(nmC.get(k));
+  const p=(async()=>{const w=nmT+1100-Date.now();nmT=Math.max(Date.now(),nmT+1100);if(w>0)await new Promise(r=>setTimeout(r,w));
+    try{const [a,b]=k.split(','),q=await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=18&layer=address,poi,natural,manmade&accept-language=es&lat=${a}&lon=${b}`);if(!q.ok)throw 0;
+      const d=await q.json(),t=d.address||{},g=d.category,y=d.type;
+      const ok=d.name&&(['historic','leisure','natural','waterway','man_made'].includes(g)||g==='tourism'&&!/hotel|hostel|motel|guest_house|apartment|chalet/.test(y)||g==='amenity'&&/place_of_worship|fountain|townhall|library|theatre|marketplace/.test(y));
+      const n=ok?d.name:t.road||t.pedestrian||t.square||t.hamlet||t.neighbourhood||t.suburb||t.village||t.town||t.city||'',v=n?'Cerca de '+String(n).slice(0,45):'';nmC.set(k,v);return v}
+    catch(e){nmC.delete(k);return ''}})();
+  nmC.set(k,p);return p;
+}
+// Avisos de visitas a tus caches: solo con la app abierta (sin servidor). cfg.vis: true/false; sin definir = aún no se ha preguntado
+function askVis(){
+  if(cfg.vis!==undefined||sheet.classList.contains('show'))return;
+  openSheet(head('ti-bell','¿Te avisamos de las visitas?')+`<p>Cuando publiques tus caches, podemos contarte quién los ha visitado y si los ha encontrado.</p><p class="hint">Lo verás al abrir la app: con la app cerrada no llegan avisos. Se cambia en Ajustes.</p><div class="row"><button id="vNo">Ahora no</button><button id="vYes" class="on"><i class="ti ti-bell"></i>Sí, avísame</button></div>`);
+  $('vNo').onclick=()=>{setVis(false);closeSheet()};$('vYes').onclick=()=>{setVis(true);closeSheet();toast('Hecho: te avisaremos al abrir la app',2400)};
+}
+function setVis(on){cfg.vis=on;saveCfg();store.set('visav',null);if(on)visitNotice()}
+// visav = {_d: día en que se activó, pid: {uid: día de su última visita ya contada}}
+function visitNotice(){
+  if(!user||!cfg.vis||!pubAt)return;const av=store.get('visav',null)||{_d:dia(),_n:1},first=av._n,N=[];delete av._n;
+  caches.filter(c=>c.pubOwn&&c.pub).forEach(c=>{const o=av[c.pub]||{},w=av[c.pub]={};
+    (aggOf(c.pub).visits||[]).forEach(v=>{if(v.vid===user.uid)return;const d=w[v.vid]=String(v.day||'');if(!first&&d>=av._d&&o[v.vid]!==d)N.push({c,v})})});
+  store.set('visav',av);if(!N.length)return;
+  const {c,v}=N[0],l=(v.logs||[]).filter(x=>x.day===v.day).pop(),t=l&&l.type==='found'?'ha encontrado':l&&l.type==='dnf'?'no ha encontrado':'ha visitado',m=N.length-1;
+  const say=()=>$('toast').style.display==='block'||$('misPop')?.classList.contains('show')?setTimeout(say,500):toast(`${v.alias||'Alguien'} ${t} tu cache «${c.pname||c.name}»`+(m?` y hay ${m} ${m===1?'visita':'visitas'} más`:''),6000);setTimeout(say,4000); // espera su turno detrás de otros avisos
+}
+function addCache(name,lat,lng,extra){const c=Object.assign({id:Date.now()+Math.floor(Math.random()*1000),name,lat,lng,notes:'',hint:'',attrs:{libreta:[],cont:[]},logs:[],src:'app',seen:false},extra||{});caches.push(c);drawCaches();if(!extra){misEv('new',c.id);closeSheet();toast('Cache añadido');go(c.id);setTimeout(askVis,700)}return c}
 
 // ---------- Ficha del cache + log ----------
 const LT={found:'Encontrado',dnf:'No encontrado',note:'Nota',maint:'Mantenimiento',mok:'Mantenimiento confirmado'};
@@ -774,7 +876,7 @@ const vref=pid=>{const g=gidOf(pid);return g?FB.s.doc(FB.db,'groups',g,'pv',pid.
 // caches/{id}/visits/{uid}: uid, alias, attrs, fix, logs [{day,type,text}], seen, day (la valoración de cada persona; también la del dueño). Nunca nombre real ni hora.
 // profiles/{uid}: alias, since (público)
 // reports/{id}: pid, by, text, ts (denuncias y peticiones de retirada; solo se pueden crear)
-const valsOf=(a,k)=>(k.m?(a[k.k]||[]):(a[k.k]?[a[k.k]]:[])).concat(k.k==='pub'&&a.dog?['dog:'+a.dog]:[]).concat(k.k==='tes'&&a.size?['size:'+a.size]:[]);
+const valsOf=(a,k)=>(k.m?(a[k.k]||[]):(a[k.k]?[a[k.k]]:[])).concat(k.k==='pub'&&a.dog?['dog:'+a.dog]:[]).concat(k.k==='pub'?(a.acc||[]).map(x=>'acc:'+x):[]).concat(k.k==='tes'&&a.size?['size:'+a.size]:[]);
 function chipsOf(a,cnt){return CATS.flatMap(k=>valsOf(a,k).map(v=>{const o=k.o.find(x=>x[0]===v),n=cnt&&cnt[k.k+'|'+v];return o?`<span class="chip">${optIcon(o[1])}${o[2]}${n>1?` <b style="color:var(--acc)">×${n}</b>`:''}</span>`:''})).join('')}
 const hasVal=x=>Array.isArray(x)?x.length:x;
 // En el mapa, los públicos que tienes en Mis caches muestran tu valoración y, donde no hayas puesto nada, la de la comunidad
@@ -827,7 +929,7 @@ async function loadPubs(){
   try{const F=await fbLoad(),S=F.s;const[a,b]=await Promise.all([S.getDocs(S.collection(F.db,'caches')),S.getDocs(S.collectionGroup(F.db,'visits'))]);
     const d=[],v=[];a.forEach(x=>d.push(Object.assign({},x.data(),{id:x.id})));b.forEach(x=>v.push(Object.assign({},x.data(),{pid:x.ref.parent.parent.id,vid:x.id})));
     const pv=user&&await loadPriv()||{d:pubDocs.filter(p=>isPriv(p.id)),v:pubVisits.filter(x=>isPriv(x.pid))};d.push(...pv.d);v.push(...pv.v);
-    pubDocs=d;pubVisits=v;store.set('pubs',{d,v});pubAt=Date.now();buildPubs();drawCaches();ownerNotice();openShared();if(user&&LED&&LED.uid===user.uid)misSync();if(user){loadChats();ownTemps();pendJoin()}return true}
+    pubDocs=d;pubVisits=v;store.set('pubs',{d,v});pubAt=Date.now();buildPubs();drawCaches();ownerNotice();visitNotice();openShared();if(user&&LED&&LED.uid===user.uid)misSync();if(user){loadChats();ownTemps();pendJoin()}return true}
   catch(e){console.warn('Públicos:',e);return false}
 }
 // Pasar un cache público a Mis caches (para valorarlo, recolocarlo o escribir logs)
@@ -923,7 +1025,7 @@ async function doPublish(c,o){
   try{const g=o.who==='all'?'':o.who==='amigos'?await myFriends():o.who==='cache'?await newCircle('cache',o.name):o.who;if(g)pid=g+'~'+pid;
     const b=S.writeBatch(db);b.set(cref(pid),d);if(key){b.set(cref(pid,'secret','k'),{k:key});OSEC[pid]=key}await b.commit()}catch(e){toast('No se pudo publicar ('+(e.code||e.message)+')',3500);return}
   c.pub=pid;c.pubOwn=true;c.pname=o.name;c.pdesc=o.desc;vh['o'+pid]=stab({name:o.name,desc:o.desc});store.set('vhash',vh);
-  pubDocs.push(Object.assign({},d,{id:pid}));store.set('pubs',{d:pubDocs,v:pubVisits});buildPubs();drawCaches();closeSheet();if(o.who!=='all'||key)showCache(c.id);toast(key?'¡Publicado! Escribe la clave en un papel dentro del cache':o.who==='all'?'¡Publicado! Ya lo puede ver todo el mundo. Puedes añadirle fotos desde su ficha':'¡Publicado! Lo ve '+visTxt(pid),3000);sfx('publish');if(o.who==='all')setTimeout(()=>earn('p'+pid,EARN.pub,'Publicar un cache'),3100);
+  pubDocs.push(Object.assign({},d,{id:pid}));store.set('pubs',{d:pubDocs,v:pubVisits});buildPubs();drawCaches();closeSheet();if(o.who!=='all'||key)showCache(c.id);toast(key?'¡Publicado! Escribe la clave en un papel dentro del cache':o.who==='all'?'¡Publicado! Ya lo puede ver todo el mundo. Puedes añadirle fotos desde su ficha':'¡Publicado! Lo ve '+visTxt(pid),3000);sfx('publish');if(o.who==='all')setTimeout(()=>pubEarn(pid),3100);
   misEv('pub',pid);const rp=o.who==='all'&&pubDocs.find(p=>p.id!==pid&&!p.del&&!isPriv(p.id)&&(aggOf(p.id).sit||{}).k==='arch'&&dist(p.lat,p.lng,d.lat,d.lng)<=PUB_M);if(rp)misEv('fix',rp.id+dia().slice(0,7)); // reemplaza a uno archivado
 }
 
@@ -947,12 +1049,16 @@ const gdoc=(...r)=>FB.s.doc(FB.db,'groups',...r),cdoc=c=>FB.s.doc(FB.db,'codes',
 // Crea un círculo con su código. Para amigos, gid = mi uid
 async function newCircle(kind,name){
   const S=FB.s,gid=kind==='amigos'?user.uid:S.doc(S.collection(FB.db,'groups')).id,code=rnd(8),b=S.writeBatch(FB.db);name=name.slice(0,60);
-  b.set(gdoc(gid),{owner:user.uid,name,kind,created:dia()});b.set(gdoc(gid,'members',user.uid),{alias:myAlias()});
+  b.set(gdoc(gid),Object.assign({owner:user.uid,name,kind,created:dia()},kind==='grupo'?{n:1,last:user.uid}:{}));b.set(gdoc(gid,'members',user.uid),{alias:myAlias()});
   b.set(cdoc(code),{gid,name,kind,alias:myAlias()});b.set(mydoc(gid),{name,kind,code});await b.commit();
   CIR[gid]={name,kind,code,mine:true};saveCir();return gid;
 }
 const myFriends=async()=>{if(!(CIR[user.uid]&&CIR[user.uid].code)){const d=await FB.s.getDoc(mydoc(user.uid));if(d.exists()){CIR[user.uid]=Object.assign({},d.data(),{mine:true});saveCir()}else await newCircle('amigos','Amigos')}return user.uid};
 async function newCode(gid){const S=FB.s,g=CIR[gid],code=rnd(8),b=S.writeBatch(FB.db);if(g.code)b.delete(cdoc(g.code));b.set(cdoc(code),{gid,name:g.name,kind:g.kind,alias:myAlias()});b.set(mydoc(gid),{name:g.name,kind:g.kind,code});await b.commit();g.code=code;saveCir()}
+// Grupos: hasta GMAX personas; más, solo si quien lo creó tiene Premium. n se mueve en el mismo lote que el miembro
+const GMAX=5;
+async function outMember(gid,uid,extra){const S=FB.s,d=await S.getDoc(gdoc(gid)),n=d.exists()&&d.data().n||0,b=S.writeBatch(FB.db);
+  b.delete(gdoc(gid,'members',uid));if(n>0)b.update(gdoc(gid),{n:n-1,last:uid});if(extra)extra(b);await b.commit()}
 const membersOf=async gid=>{const L=[];(await FB.s.getDocs(FB.s.collection(FB.db,'groups',gid,'members'))).forEach(d=>L.push({uid:d.id,alias:d.data().alias}));return L};
 // Lee mis círculos y los caches y valoraciones de cada uno. Si algo falla devuelve null y se conserva lo que hubiera
 async function loadPriv(){
@@ -992,11 +1098,14 @@ async function joinCode(k){
   const T=c.kind==='amigos'?`<b>${esc(c.alias)}</b> quiere ser tu amigo. Cada uno verá los caches que el otro publique solo para amigos.`:c.kind==='cache'?`<b>${esc(c.alias)}</b> te invita a buscar el cache <b>${esc(c.name)}</b>.`:`<b>${esc(c.alias)}</b> te invita al grupo <b>${esc(c.name)}</b>. Sus miembros verán tu apodo.`;
   openSheet(head('ti-lock-open','Te han invitado')+`<p>${T}</p><button id="jGo" class="on" style="width:100%"><i class="ti ti-check"></i>Aceptar</button>`);
   $('jGo').onclick=async()=>{try{
+    if(CIR[c.gid]&&c.kind!=='amigos'){toast('Ya estás dentro',2000);VIEWS.circles();return}
     if(c.kind==='amigos')await myFriends();const b=S.writeBatch(FB.db);b.set(gdoc(c.gid,'members',user.uid),{alias:myAlias(),code:k});
     if(c.kind==='amigos')b.set(gdoc(user.uid,'members',c.gid),{alias:c.alias});else b.set(mydoc(c.gid),{name:c.name,kind:c.kind,code:k});
+    if(c.kind==='grupo')b.update(gdoc(c.gid),{n:S.increment(1),last:user.uid});
     await b.commit();await loadPubs();sfx('publish');toast(c.kind==='amigos'?'Ya sois amigos':'¡Dentro!',2200);
     const p=c.kind==='cache'&&pubDocs.find(x=>gidOf(x.id)===c.gid&&!x.del);
-    if(p){closeSheet();follow=false;$('bCenter').classList.remove('on');map.setView([p.lat,p.lng],18);const l=caches.find(x=>x.pub===p.id);showCache(l?l.id:'p_'+p.id)}else VIEWS.circles()}catch(e){errT(e)}};
+    if(p){closeSheet();follow=false;$('bCenter').classList.remove('on');map.setView([p.lat,p.lng],18);const l=caches.find(x=>x.pub===p.id);showCache(l?l.id:'p_'+p.id)}else VIEWS.circles()}catch(e){
+      if(c.kind==='grupo'&&e.code==='permission-denied')openSheet(head('ti-users-group','No has podido entrar')+`<p>Lo más probable es que el grupo <b>${esc(c.name)}</b> esté lleno. Sin Premium caben ${GMAX} personas.</p><p class="hint">Avisa a ${esc(c.alias)}: si activa Premium, podrá entrar más gente.</p>`);else errT(e)}};
 }
 VIEWS.circles=async()=>{
   if(!needMe(()=>VIEWS.circles()))return;
@@ -1009,6 +1118,7 @@ VIEWS.circles=async()=>{
     <div class="list" style="margin-top:8px">${fr.map(m=>`<div><i class="ti ti-user"></i><span style="flex:1">${esc(m.alias)}</span>${chBtn(m)}<button data-un="${esc(m.uid)}" aria-label="Quitar amigo"><i class="ti ti-user-minus"></i></button></div>`).join('')||'<p class="hint">Todavía no tienes amigos aquí.</p>'}</div>
     <h3>Grupos</h3><div class="list">${G.map(x=>row(x,'ti-users-group')).join('')||'<p class="hint">Crea un grupo para tu familia, tu clase o una gincana.</p>'}</div>
     <div class="row" style="margin-top:8px"><input type="text" id="ciN" maxlength="40" placeholder="Nombre del grupo nuevo" style="flex:1"><button id="ciNew" style="flex:0 0 auto"><i class="ti ti-plus"></i>Crear</button></div>
+    <p class="hint">${prem()?'Con tu Premium, en tus grupos cabe toda la gente que quieras.':`<i class="ti ti-crown prc"></i> Hasta ${GMAX} personas por grupo, contigo. Para más, hace falta que tenga Premium quien lo crea.`}</p>
     ${K.length?`<h3>Caches con código</h3><div class="list">${K.map(x=>row(x,'ti-lock')).join('')}</div>`:''}`);
   $('ciGo').onclick=()=>joinCode($('ciK').value);
   $('ciNew').onclick=async()=>{const n=$('ciN').value.trim();if(!n){toast('Ponle un nombre al grupo');return}$('ciNew').disabled=true;try{VIEWS.circle(await newCircle('grupo',n))}catch(e){$('ciNew').disabled=false;errT(e)}};
@@ -1022,17 +1132,17 @@ VIEWS.circle=async gid=>{
   openSheet(head(g.kind==='cache'?'ti-lock':'ti-users-group',esc(g.name))+`<button data-view="circles"><i class="ti ti-arrow-left"></i>Amigos y grupos</button>
     <h3>Invitar</h3>${codeBox(gid)}${g.mine?'<button id="cgN" style="width:100%;margin-top:8px"><i class="ti ti-refresh"></i>Cambiar el código (el viejo deja de valer)</button>':''}
     <h3>Caches (${P.length})</h3><div class="list">${P.map(p=>{const l=caches.find(c=>c.pub===p.id);return`<div><span style="flex:1">${esc(p.name)}<br><small class="hint">de ${esc(p.alias)}${over(p)?' · terminado':''}</small></span>${l||!over(p)?`<button data-show="${esc(l?l.id:'p_'+p.id)}" aria-label="Ficha"><i class="ti ti-info-circle"></i></button>`:''}</div>`}).join('')||'<p class="hint">Aún no hay. Al publicar un cache, elige este grupo en «Quién lo ve».</p>'}</div>
-    <h3>Personas (${M.length})</h3><div class="list">${M.map(m=>`<div><i class="ti ti-user"></i><span style="flex:1">${esc(m.alias)}${m.uid===user.uid?' (tú)':''}</span>${g.mine&&m.uid!==user.uid?`<button data-out="${esc(m.uid)}" aria-label="Quitar"><i class="ti ti-user-minus"></i></button>`:''}</div>`).join('')}</div>
+    <h3>Personas (${M.length}${g.kind==='grupo'&&g.mine&&!prem()?' de '+GMAX:''})</h3>${g.kind==='grupo'&&g.mine&&!prem()&&M.length>=GMAX?premBox('El grupo está lleno. Con Premium puede entrar más gente; a los demás no les hace falta tenerlo.'):''}<div class="list">${M.map(m=>`<div><i class="ti ti-user"></i><span style="flex:1">${esc(m.alias)}${m.uid===user.uid?' (tú)':''}</span>${g.mine&&m.uid!==user.uid?`<button data-out="${esc(m.uid)}" aria-label="Quitar"><i class="ti ti-user-minus"></i></button>`:''}</div>`).join('')}</div>
     <button id="cgX" style="width:100%;margin-top:14px"><i class="ti ti-${g.mine?'trash':'logout'}"></i>${g.mine?'Borrar para todos':'Salir'}</button>`);
   if($('cgN'))$('cgN').onclick=async()=>{try{await newCode(gid);toast('Código nuevo listo');VIEWS.circle(gid)}catch(e){errT(e)}};
-  SC.querySelectorAll('[data-out]').forEach(b=>b.onclick=async()=>{if(!b.dataset.k){b.dataset.k=1;b.textContent='¿Quitar?';return}try{await S.deleteDoc(gdoc(gid,'members',b.dataset.out));await newCode(gid);toast('Fuera. El código ha cambiado',2400);VIEWS.circle(gid)}catch(e){errT(e)}});
+  SC.querySelectorAll('[data-out]').forEach(b=>b.onclick=async()=>{if(!b.dataset.k){b.dataset.k=1;b.textContent='¿Quitar?';return}try{await outMember(gid,b.dataset.out);await newCode(gid);toast('Fuera. El código ha cambiado',2400);VIEWS.circle(gid)}catch(e){errT(e)}});
   $('cgX').onclick=async e=>{const b=e.currentTarget;if(!b.dataset.k){b.dataset.k=1;b.innerHTML='<i class="ti ti-alert-triangle"></i>¿Seguro? Toca otra vez';return}
     try{if(g.mine){
         for(const p of pubDocs.filter(p=>gidOf(p.id)===gid)){for(const k of['ubi','cache'])if((p.ph||'').includes(k[0]))await S.deleteDoc(cref(p.id,'fotos',k)).catch(()=>{});await S.deleteDoc(cref(p.id))}
         for(const v of pubVisits.filter(v=>gidOf(v.pid)===gid))await S.deleteDoc(gdoc(gid,'pv',v.cid+'_'+v.uid));
         for(const m of M)if(m.uid!==user.uid)await S.deleteDoc(gdoc(gid,'members',m.uid));if(g.code)await S.deleteDoc(cdoc(g.code)).catch(()=>{});
         const w=S.writeBatch(FB.db);w.delete(gdoc(gid,'members',user.uid));w.delete(mydoc(gid));w.delete(gdoc(gid));await w.commit()}
-      else{await S.deleteDoc(gdoc(gid,'members',user.uid));await S.deleteDoc(mydoc(gid))}
+      else await outMember(gid,user.uid,b=>b.delete(mydoc(gid)))
       delete CIR[gid];saveCir();await loadPubs();VIEWS.circles();toast(g.mine?'Borrado':'Has salido')}catch(err){errT(err)}};
 };
 // Opciones al publicar
@@ -1123,7 +1233,7 @@ function chOk(then){if(store.get('chok',false))return true;
     <p class="hint">• No des tu dirección, tu teléfono ni otros datos por el chat.<br>• Tu ubicación la ve solo la persona que elijas y durante el tiempo que elijas. Puedes parar cuando quieras.<br>• Si alguien te molesta, toca su mensaje para denunciarlo, o quítalo de amigo: dejará de poder escribirte.<br>• Los mensajes se borran a los 30 días.<br>• Tienes que tener 14 años o más.</p>
     <button id="chY" class="on" style="width:100%"><i class="ti ti-check"></i>Tengo 14 años o más y lo entiendo</button>`);
   $('chY').onclick=()=>{store.set('chok',true);then()};return false}
-const premBox=t=>`<div class="pfix pr"><b><i class="ti ti-crown prc"></i> Premium</b><p class="hint" style="margin:4px 0 8px">${t}</p><button data-view="steps" class="pr" style="width:100%"><i class="ti ti-diamond"></i>Conseguir Premium</button></div>`;
+const premBox=t=>`<div class="pfix pr"><b><i class="ti ti-crown prc"></i> Premium</b><p class="hint" style="margin:4px 0 8px">${t}</p><button data-view="steps" class="pr" style="width:100%"><i class="ti tes"></i>Conseguir Premium</button><button data-prem="chat" style="width:100%;margin-top:8px"><i class="ti ti-crown prc"></i>Ver qué ofrece Premium</button></div>`;
 const needPrem=t=>openSheet(head('ti-message-circle','Chat y ubicación')+premBox(t));
 // ¿Le queda la primera vez gratis?
 async function trialLeft(){if(TRI===user.uid)return false;const d=await FB.s.getDoc(FB.s.doc(FB.db,'trial',user.uid));if(d.exists()){TRI=user.uid;store.set('tri',TRI);return false}return true}
@@ -1298,7 +1408,7 @@ async function importGPX(e){
     const la=parseFloat(w.getAttribute('lat')),lo=parseFloat(w.getAttribute('lon'));if(isNaN(la)||isNaN(lo))continue;
     const code=tx(w,'name'),nm=tx(w,'groundspeak:name')||tx(w,'urlname')||tx(w,'desc');
     const ctn=(tx(w,'groundspeak:container')||'').toLowerCase(),sz={micro:'micro',small:'small',regular:'regular',large:'large'}[ctn];
-    addCache((code+' '+nm).trim()||'WPT',la,lo,{src:'gpx',attrs:{libreta:[],cont:[],size:sz||null},hint:tx(w,'groundspeak:encoded_hints'),type:tx(w,'groundspeak:type'),d:tx(w,'groundspeak:difficulty'),t:tx(w,'groundspeak:terrain')});n++;
+    addCache((XCODE.test(code)?nm.replace(XCODE,''):code+' '+nm).trim()||'Cache importado '+(n+1),la,lo,{src:'gpx',attrs:{libreta:[],cont:[],size:sz||null},hint:tx(w,'groundspeak:encoded_hints'),type:tx(w,'groundspeak:type'),d:tx(w,'groundspeak:difficulty'),t:tx(w,'groundspeak:terrain')});n++;
   }
   drawCaches();closeSheet();toast(n?n+' caches importados':'No encuentro caches en ese archivo. ¿Es un GPX?',3000);
   if(n)map.fitBounds(L.latLngBounds(caches.map(c=>[c.lat,c.lng])),{padding:[60,60],maxZoom:18});
@@ -1327,12 +1437,12 @@ function cacheVals(c,k){const a=c.attrs;
   if(k==='sit'){const s=sitC(c);if(!s)return[];return[s.k||'ok'].concat(s.old?['old']:[])}
   if(k==='seen'){const v=[],f=c.seen;v.push(f?'found':'notfound');const rev=c.logs.length||['estado','dif','pub','tes','dan','dog','size'].some(x=>a[x])||(a.libreta||[]).length||(a.cont||[]).length;v.push(rev?'rev':'unrev');return v}
   const base=Array.isArray(a[k])?a[k]:(a[k]?[a[k]]:[]);
-  return base.concat(k==='pub'&&a.dog?['dog:'+a.dog]:[]).concat(k==='tes'&&a.size?['size:'+a.size]:[])}
+  return base.concat(k==='pub'&&a.dog?['dog:'+a.dog]:[]).concat(k==='pub'?(a.acc||[]).map(x=>'acc:'+x):[]).concat(k==='tes'&&a.size?['size:'+a.size]:[])}
 function passF(c){if(!prem())return true;const F=cfg.flt||{};return Object.keys(F).every(k=>!F[k].length||cacheVals(c,k).some(v=>F[k].includes(v)))}
 function fltOn(){return prem()&&Object.values(cfg.flt||{}).some(x=>x.length)}
 function fltUI(){const on=fltOn();$('bFlt').classList.toggle('on',on);$('fltBar').classList.toggle('show',on);if(on)$('fltTxt').textContent='Filtro: '+caches.filter(passF).length+' de '+caches.length}
 $('fltOff').onclick=()=>{cfg.flt={};saveCfg();drawCaches()};
-$('bFlt').onclick=()=>prem()?VIEWS.filters():toast('Los filtros son Premium',2000);
+$('bFlt').onclick=()=>prem()?VIEWS.filters():VIEWS.premium('filtros');
 VIEWS.filters=()=>{
   const groups=[['seen',FEXTRA.seen.n,FEXTRA.seen.o],['sit',FEXTRA.sit.n,FEXTRA.sit.o]].concat(CATS.map(k=>[k.k,SHORT[k.k],k.o]));
   const html=groups.map(([k,n,o])=>`<h3>${n}</h3><div class="fg">${o.map(([v,ic,t])=>`<button data-fk="${k}" data-fv="${v}" class="${(cfg.flt[k]||[]).includes(v)?'on':''}">${optIcon(ic)}${t}</button>`).join('')}</div>`).join('');
@@ -1453,7 +1563,7 @@ userUI();
 // staff/{uid}: role ('admin' | 'tester'). Los testers los marca el admin; el primer admin se crea a mano en la consola.
 // ledger/{uid}: steps (tesoritos), inf + real (modo infinito del admin y su saldo real), prem (Premium hasta, ms), fotos {pid:1} (desbloqueadas)
 // caches/{id}/fotos/{ubi|cache}: img (JPEG reducido en el móvil, ≤190 KB), day. En caches/{id}, ph = 'u', 'c' o 'uc' (qué fotos tiene)
-const INF=1000000,P_DAY=30,P_FOTO=3,EARN={rev:5,revOld:10,pub:6,obj3:15},OBJ_N=3;
+const INF=1000000,P_DAY=30,P_FOTO=3,EARN={rev:5,revOld:10,pub1:25,pub:20,pubMax:3};
 const earnK=store.get('earnk',{}),fotoMem={},nf=n=>(n||0).toLocaleString('es');
 const steps=()=>LED&&user&&LED.uid===user.uid?LED.steps||0:0;
 function setLed(d){LED=Object.assign({fotos:{}},d||{steps:0},{uid:user.uid});store.set('led',LED);userUI();refreshCursor();drawCaches()}
@@ -1467,19 +1577,25 @@ async function loadStaff(){
 let ledQ=Promise.resolve();
 async function ledTx(fn,uid){
   uid=uid||user.uid;const S=FB.s,ref=S.doc(FB.db,'ledger',uid);
-  const out=await(ledQ=ledQ.catch(()=>{}).then(()=>S.runTransaction(FB.db,async t=>{const s=await t.get(ref),o=s.exists()?s.data():{steps:0},n=fn(JSON.parse(JSON.stringify(o)));if(!n)return null;t.set(ref,n);return n})));
+  const out=await(ledQ=ledQ.catch(()=>{}).then(()=>S.runTransaction(FB.db,async t=>{const s=await t.get(ref),o=s.exists()?s.data():{steps:0},n=fn(JSON.parse(JSON.stringify(o)),!s.exists());if(!n)return null;t.set(ref,n);return n})));
   if(out&&uid===user.uid)setLed(out);return out;
 }
 async function earn(key,n,why){
   if(!user||!FB||earnK[key])return;earnK[key]=1;store.set('earnk',earnK);if(shownSteps==null)shownSteps=steps();
-  try{await ledTx(o=>{if(o.inf)o.real=(o.real||0)+n;else o.steps=(o.steps||0)+n;return o});toast(`+${n} tesoritos · ${why}`,2600);sfx('coins',n);party(`+${n} tesoritos`)}
-  catch(e){delete earnK[key];store.set('earnk',earnK);console.warn('Tesoritos:',e)}
+  tesHold();try{await ledTx(o=>{if(o.inf)o.real=(o.real||0)+n;else o.steps=(o.steps||0)+n;return o});tesFly(n,why)}
+  catch(e){tesFree();delete earnK[key];store.set('earnk',earnK);console.warn('Tesoritos:',e)}
 }
 async function spend(n,fn){
   if(!user){login();return false}
   try{let poor=false;const r=await ledTx(o=>{if((o.steps||0)<n){poor=true;return null}poor=false;o.steps-=n;fn&&fn(o);return o});
     if(poor){toast(`Te faltan tesoritos: necesitas ${n} y tienes ${steps()}`,2800);return false}return !!r}
   catch(e){toast('No se pudo ('+(e.code||'error')+')',3000);return false}
+}
+// Publicar: 25 el primero y 20 los demás, hasta 3 premios al día
+const pubFirst=pid=>!pubDocs.some(p=>p.owner===user.uid&&p.id!==pid&&!String(p.id).includes('~'))&&!((misOf(LED).wp.pub||0)>(pid?1:0));
+async function pubEarn(pid){
+  await misSync();const m=misOf(LED);if(m.day===dia()&&(m.dp.pub||0)>EARN.pubMax){toast(`Hoy ya has cobrado ${EARN.pubMax} caches: mañana más`,3000);return}
+  const f=pubFirst(pid);earn('p'+pid,f?EARN.pub1:EARN.pub,f?'Tu primer cache publicado':'Publicar un cache');
 }
 // Revisar un cache público estando cerca: una vez al día por cache; más si nadie lo revisaba desde hace 3 meses
 function revEarn(c){
@@ -1489,21 +1605,15 @@ function revEarn(c){
   misEv('rev',c.pub+dia());if(fullVal(c.attrs))misEv('val',c.pub+dia());
   if(p&&typeof p.created==='string'&&p.created>=addD(dia(),-30)&&!(aggOf(c.pub).visits||[]).some(v=>v.vid!==user.uid&&v.vid!==p.owner))misEv('conf',c.pub+lunes(dia()));if(old)misEv('old',c.pub+dia());if(['mant','lost','arch'].includes(sk))misEv('bad',c.pub+dia());
   earn('r'+c.pub+dia(),old?EARN.revOld:EARN.rev,old?'Revisar un cache olvidado':'Revisar un cache');
-  if(old){const o=store.get('obj3',[]);if(!o.includes(c.pub)){o.push(c.pub);if(o.length>=OBJ_N){store.set('obj3',[]);setTimeout(()=>earn('o3'+Date.now(),EARN.obj3,'Objetivo: revisar '+OBJ_N+' caches desactualizados'),2800)}else{store.set('obj3',o);setTimeout(()=>toast(`Objetivo: ${o.length} de ${OBJ_N} caches desactualizados revisados`,2400),2800)}}}
 }
 VIEWS.steps=()=>{
-  if(!user){openSheet(head('ti-diamond','Tesoritos')+`<p>Revisa caches, publica y cumple misiones: ganas tesoritos que abren días de Premium gratis. Solo por entrar cada día ya te llevas uno.</p><button id="stLog" class="on" style="width:100%"><i class="ti ti-brand-google"></i>Iniciar sesión para empezar</button>`);$('stLog').onclick=()=>{closeSheet();login()};return}
+  if(!user){openSheet(head('tes','Tesoritos')+`<p>Revisa caches, publica y cumple misiones: ganas tesoritos que abren días de Premium gratis. Solo por entrar cada día ya te llevas uno.</p><button id="stLog" class="on" style="width:100%"><i class="ti ti-brand-google"></i>Iniciar sesión para empezar</button>`);$('stLog').onclick=()=>{closeSheet();login()};return}
   const pu=LED&&LED.prem>Date.now();
-  openSheet(head('ti-diamond','Tesoritos')+`<p style="font-size:22px;margin:4px 0"><b>${nf(steps())}</b> tesoritos${LED&&LED.inf?' <span class="tag">INFINITO</span>':''}</p>
+  openSheet(head('tes','Tesoritos')+`<p style="font-size:22px;margin:4px 0"><b>${nf(steps())}</b> tesoritos${LED&&LED.inf?' <span class="tag">INFINITO</span>':''}</p>
     ${pu?`<p class="hint"><i class="ti ti-crown prc"></i> Premium activo hasta el ${new Date(LED.prem).toLocaleString('es',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}.</p>`:''}
-    <button id="stDay" class="pr on" style="width:100%"><i class="ti ti-crown"></i>${pu?'Añadir':'Canjear'} 1 día de Premium · ${P_DAY} tesoritos</button>
+    <button id="stDay" class="pr on" style="width:100%"><i class="ti ti-crown"></i>${pu?'Añadir':'Canjear'} 1 día de Premium · ${P_DAY} tesoritos</button><button data-prem="" style="width:100%;margin-top:8px"><i class="ti ti-crown prc"></i>Ver qué ofrece Premium</button>
     ${misHTML()}
-    <h3>Siempre dan tesoritos</h3><div class="list">
-    <div><span style="flex:1">Revisar un cache público estando a menos de 50 m (una vez al día por cache)</span><b>+${EARN.rev}</b></div>
-    <div><span style="flex:1">…si nadie lo revisaba desde hace 3 meses</span><b>+${EARN.revOld}</b></div>
-    <div><span style="flex:1">Publicar un cache nuevo</span><b>+${EARN.pub}</b></div></div>
-    <h3>Objetivo que se repite</h3><div class="list"><div><span style="flex:1"><i class="ti ti-hourglass"></i> Revisa ${OBJ_N} caches desactualizados (3 meses sin revisar, perdidos o con mantenimiento pendiente) · llevas ${store.get('obj3',[]).length}</span><b>+${EARN.obj3}</b></div></div>
-    <h3>En qué se gastan</h3><div class="list">
+    <h3>En qué se gastan</h3><div class="list wr">
     <div><span style="flex:1"><i class="ti ti-crown prc"></i> 1 día de Premium: chat y ubicación con amigos, filtros, pista de precisión e icono propio</span><b>${P_DAY}</b></div>
     <div><span style="flex:1">Ver las fotos que subió el creador de un cache</span><b>${P_FOTO}</b></div></div>
     <p class="hint">Durante la alfa los tesoritos son de prueba y pueden reiniciarse.</p>`);
@@ -1588,48 +1698,48 @@ VIEWS.admin=()=>{
 // ---------- Misiones, premio diario e invitaciones ----------
 // ledger/{uid}.mis: day (último día con premio), str (días seguidos), mo (mes), dp/mp/wp (avance del día, del mes y de siempre),
 // dc/mc/wc (misiones ya cobradas), pend (premios sin cobrar de días o meses pasados, y los de amigos), iv (amigos ya contados)
-// invites/{uid del invitado}: by (quién invitó), day. Cada escritura suma 20 tesoritos como máximo (límite de las reglas).
+// invites/{uid del invitado}: by (quién invitó), day. Cada escritura suma 25 tesoritos como máximo (límite de las reglas).
 const BON={day:1,week:5,friend:10,friendMax:5,guest:5,okPub:8,okMaint:10};
 const MIS_D=[ // la pequeña de cada día: va rotando
   {id:'log',k:'log',n:1,r:2,ic:'ti-notebook',t:'Escribe un log en un cache que hayas visitado'},
   {id:'share',k:'share',n:1,r:2,ic:'ti-share',t:'Comparte un cache con un amigo'},
-  {id:'old',k:'old',n:1,r:4,ic:'ti-hourglass',t:'Revisa un cache olvidado (3 meses sin revisar o con avisos)'},
   {id:'seen',k:'seen',n:1,r:3,ic:'ti-eye',t:'Encuentra un cache que no tenías visto'}];
-const MIS_I=[ // más intensas: las mismas todos los días
-  {id:'val',k:'val',n:1,r:6,ic:'ti-mood-smile',t:'Encuentra un cache y valóralo entero'},
-  {id:'pub',k:'pub',n:1,r:8,ic:'ti-map-pin-plus',t:'Coloca un cache y publícalo'}];
 const MIS_M=[
   {id:'rev10',k:'rev',n:10,r:20,ic:'ti-mood-smile',t:'Revisa 10 caches'},
   {id:'bad3',k:'bad',n:3,r:15,ic:'ti-alert-triangle',t:'Comprueba 3 caches con avisos de mal estado o perdidos'},
-  {id:'pub2',k:'pub',n:2,r:15,ic:'ti-map-pin-plus',t:'Pon 2 caches nuevos'},
   {id:'fix1',k:'fix',n:1,r:15,ic:'ti-tool',t:'Arregla, retira o reemplaza un cache en mal estado'},
   {id:'days20',k:'days',n:20,r:15,ic:'ti-calendar',t:'Entra 20 días este mes'}];
-const MIS_S=[ // de la semana (empieza el lunes)
-  {id:'maint1',k:'maint',n:1,r:12,ic:'ti-tool',t:'Haz el mantenimiento de un cache: secarlo, reponer la libreta, cambiar el bote…'},
-  {id:'conf1',k:'conf',n:1,r:8,ic:'ti-checks',t:'Comprueba un cache recién puesto o un mantenimiento de otra persona'},
-  {id:'val3',k:'val',n:3,r:12,ic:'ti-mood-smile',t:'Valora 3 caches enteros'}];
+// De la semana (empieza el lunes). up = se repiten y crecen: 1, 1, 2, 2, 3, 3… (wc['lv~id'] = veces completadas; sc[id] = avances ya gastados esta semana)
+const MIS_S=[
+  {id:'gval',k:'val',up:1,r:8,ic:'ti-mood-smile',t:n=>n>1?`Valora ${n} caches enteros`:'Encuentra un cache y valóralo entero'},
+  {id:'gmaint',k:'maint',up:1,r:12,ic:'ti-tool',t:n=>n>1?`Haz el mantenimiento de ${n} caches`:'Haz el mantenimiento de un cache: secarlo, reponer la libreta o cambiar el bote'},
+  {id:'gconf',k:'conf',up:1,r:8,ic:'ti-checks',t:n=>n>1?`Comprueba ${n} caches recién puestos o arreglados por otros`:'Comprueba un cache recién puesto o arreglado por otra persona'},
+  {id:'gold',k:'old',up:1,r:8,ic:'ti-hourglass',t:n=>n>1?`Revisa ${n} caches olvidados`:'Revisa un cache olvidado (3 meses sin visitas o con avisos)'}];
+const upN=(m,x)=>Math.floor((m.wc['lv~'+x.id]||0)/2)+1;
 const lunes=d=>{const t=new Date(d+'T12:00:00Z');t.setUTCDate(t.getUTCDate()-(t.getUTCDay()+6)%7);return t.toISOString().slice(0,10)};
 const MIS_W=[ // aprendizaje: guía de primeros pasos, con botón que lleva a cada cosa
   {id:'l1',k:'opt',n:1,r:2,ic:'ti-target',t:'Activa Precisión para afinar tu posición'},
   {id:'l2',k:'val',n:1,r:5,ic:'ti-mood-smile',t:'Ve a un cache y valóralo entero'},
-  {id:'l3',k:'new',n:1,r:3,ic:'ti-square-plus',t:'Crea un cache nuevo'},
+  {id:'l3',k:'pub',n:1,r:25,auto:1,ic:'ti-square-plus',t:'Crea tu primer cache y publícalo'},
   {id:'l4',k:'share',n:1,r:3,ic:'ti-share',t:'Comparte un cache con alguien'},
   {id:'l5',k:'inv',n:1,r:10,ic:'ti-user-plus',t:'Invita a un amigo y que se apunte'},
   {id:'l6',k:'loc',n:1,r:3,ic:'ti-map-pin-share',t:'Comparte tu ubicación con otra persona'}];
 const misDo={
-  opt(){closeSheet();const b=$('bAvg');b.classList.add('look');setTimeout(()=>b.classList.remove('look'),4500);toast('Toca Precisión, aquí abajo',3500)},
-  val(){VIEWS.public();toast('Elige uno, ve hasta él y valora los 7 aspectos',3500)},new(){VIEWS.new()},
+  opt(){closeSheet();gpsMenu(true);const on=watch!=null,b=$(on?'bAvg':'bStart');b.classList.add('look');setTimeout(()=>b.classList.remove('look'),4500);toast(on?'Toca Precisión, aquí abajo':'Enciende el GPS y luego toca Precisión',3500)},
+  val(){VIEWS.public();toast('Elige uno, ve hasta él y valora los 7 aspectos',3500)},pub(){VIEWS.new();toast('Créalo y después toca Publicar en su ficha',3500)},
   share(){VIEWS.public();toast('Abre un cache y toca Compartir con un amigo',3500)},inv(){invite()},loc(){VIEWS.loc?VIEWS.loc():toast('Todavía no está disponible')}};
-const misToday=d=>[MIS_D[Math.floor(new Date(d+'T12:00:00Z').getTime()/864e5)%MIS_D.length],...MIS_I];
+const misToday=d=>[MIS_D[Math.floor(new Date(d+'T12:00:00Z').getTime()/864e5)%MIS_D.length]];
 const MISG={d:['dp','dc',m=>misToday(m.day)],s:['sp','sc',()=>MIS_S],m:['mp','mc',()=>MIS_M],w:['wp','wc',()=>MIS_W]};
 const misOf=o=>Object.assign({day:'',str:0,mo:'',dp:{},mp:{},wp:{},dc:{},mc:{},wc:{},pend:0,iv:0,wk:'',sp:{},sc:{}},o&&o.mis||{});
-const misSt=(m,g,x)=>{const[p,c]=MISG[g],v=Math.min(m[p][x.k]||0,x.n);return{v,ok:v>=x.n,paid:!!m[c][x.id]}};
+const misSt=(m,g,x)=>{const[p,c]=MISG[g],n=x.up?upN(m,x):x.n,v=Math.max(0,Math.min((m[p][x.k]||0)-(x.up?m[c][x.id]||0:0),n)),ok=v>=n;
+  return{v,n,ok,paid:x.up?false:x.auto?ok:!!m[c][x.id],t:x.up?x.t(n):x.t}};
+const misPay=(m,g,x)=>{const c=m[MISG[g][1]];if(x.up){c[x.id]=(c[x.id]||0)+upN(m,x);m.wc['lv~'+x.id]=(m.wc['lv~'+x.id]||0)+1}else c[x.id]=1};
 const misReady=()=>{if(!user||!LED||LED.uid!==user.uid||!LED.mis)return 0;const m=misOf(LED);if(m.day!==dia())return 0;let n=m.pend>0?1:0;Object.keys(MISG).forEach(g=>MISG[g][2](m).forEach(x=>{const s=misSt(m,g,x);if(s.ok&&!s.paid)n++}));return n};
 const payTo=(o,n)=>{if(o.inf)o.real=(o.real||0)+n;else o.steps=(o.steps||0)+n};
 // Primer uso del día: cierra el día (y el mes) anterior sin perder lo que quedó por cobrar, y da el premio diario
 function misTick(o){
   const m=misOf(o),d=dia();o.mis=m;if(!m.wk)m.wk=lunes(d);if(d<=m.day)return 0;
-  const left=g=>{if(m.day)MISG[g][2](m).forEach(x=>{const s=misSt(m,g,x);if(s.ok&&!s.paid)m.pend+=x.r})};
+  const left=g=>{if(m.day)MISG[g][2](m).forEach(x=>{for(let i=0;i<50;i++){const s=misSt(m,g,x);if(!s.ok||s.paid)break;m.pend+=x.r;misPay(m,g,x)}})};
   left('d');m.dp={};m.dc={};
   if(m.wk!==lunes(d)){left('s');m.sp={};m.sc={};m.wk=lunes(d)}
   if(m.mo!==d.slice(0,7)){left('m');m.mp={};m.mc={};m.mo=d.slice(0,7)}
@@ -1655,45 +1765,73 @@ function misOks(){
 async function misFlush(nInv){
   if(!user||!FB)return;const uid=user.uid,q=store.get('misq',[]).filter(e=>e.u===uid),done=new Set(q.map(e=>e.id)),oks=misOks(),paid=(LED&&LED.uid===uid&&LED.mis||{}).wc||{};let okN=[];
   if(!q.length&&nInv==null&&![...oks.keys()].some(k=>!paid[k])&&LED&&LED.uid===uid&&LED.mis&&LED.mis.day>=dia())return;
-  const was=misReady();let got=0,fr=0,str=0;
-  await ledTx(o=>{
-    got=misTick(o);const m=o.mis,d=dia(),add=(p,k,n)=>{m[p][k]=(m[p][k]||0)+n};str=m.str;
+  const was=misReady();let got=0,fr=0,str=0,gift=false;
+  await ledTx((o,nuevo)=>{
+    gift=nuevo;if(nuevo)o.prem=Date.now()+864e5;got=misTick(o);const m=o.mis,d=dia(),add=(p,k,n)=>{m[p][k]=(m[p][k]||0)+n};str=m.str;
     q.forEach(e=>{if(e.d===d)add('dp',e.k,1);if(lunes(e.d)===m.wk)add('sp',e.k,1);if(e.d.slice(0,7)===m.mo)add('mp',e.k,1);add('wp',e.k,1);if(e.k==='guest')m.pend+=BON.guest});
     fr=Math.max(0,(nInv||0)-m.iv);if(fr){m.pend+=BON.friend*Math.max(0,Math.min(fr,BON.friendMax-(m.mp.inv||0)));m.iv=nInv;add('mp','inv',fr);add('wp','inv',fr)}
     okN=[];oks.forEach((x,k)=>{if(!m.wc[k]){m.wc[k]=1;m.pend+=x[0];okN.push(x)}});
     return got||q.length||fr||okN.length?o:null});
   store.set('misq',store.get('misq',[]).filter(e=>!done.has(e.id)));
-  if(got){toast(`+${got} tesorito${got>1?'s':''} por entrar hoy · ${str} día${str>1?'s seguidos':''}`,2800);sfx('coins',got)}
+  if(got)misPop(got,str,gift);
   if(okN.length)setTimeout(()=>{const x=okN[0];toast(okN.length>1?`¡${okN.length} caches o mantenimientos tuyos confirmados! Tienes +${okN.reduce((t,y)=>t+y[0],0)} por cobrar`:x[2]?`¡Han confirmado tu mantenimiento de «${x[1]}»! +${x[0]} por cobrar`:`¡Han comprobado tu cache «${x[1]}»! +${x[0]} por cobrar`,4000);sfx('tourEnd')},got?3000:0);
   else if(fr)setTimeout(()=>toast(fr>1?`¡${fr} amigos se han apuntado gracias a ti!`:'¡Un amigo se ha apuntado gracias a ti!',3500),got?3000:0);
-  else if(misReady()>was)setTimeout(()=>{toast('¡Misión cumplida! Toca el diamante para cobrar el premio',3000);sfx('tourEnd')},got?3000:2700);
+  else if(misReady()>was)setTimeout(()=>{toast('¡Misión cumplida! Toca el cofre para cobrar el premio',3000);sfx('tourEnd')},got?3000:2700);
 }
 async function misInvites(){ // amigos que se apuntaron con tu enlace
   try{const S=FB.s,s=await S.getDocs(S.query(S.collection(FB.db,'invites'),S.where('by','==',user.uid)));await misSync(s.size)}
   catch(e){console.warn('Invitaciones:',e);await misSync()}
 }
 async function misClaim(g,id){
-  if(!user)return;await misSync();let n=0;
+  if(!user)return;await misSync();let n=0;tesHold();
   try{await ledTx(o=>{n=0;const m=misOf(o);if(m.day!==dia())return null;o.mis=m;
       if(g==='p'){n=Math.min(20,m.pend);m.pend-=n}
-      else{const x=MISG[g][2](m).find(x=>x.id===id),s=x&&misSt(m,g,x);if(!s||!s.ok||s.paid)return null;m[MISG[g][1]][id]=1;n=x.r}
+      else{const x=MISG[g][2](m).find(x=>x.id===id),s=x&&misSt(m,g,x);if(!s||!s.ok||s.paid)return null;misPay(m,g,x);n=x.r}
       if(!n)return null;payTo(o,n);return o});
-    if(n){sfx('coins',n);party(`+${n} tesoritos`)}}
-  catch(e){toast('No se pudo cobrar ('+(e.code||'error')+')',3000)}
-  if(sheet.classList.contains('show')&&$('misBox'))VIEWS.steps();
+    if(n)tesFly(n);else tesFree()}
+  catch(e){n=0;tesFree();toast('No se pudo cobrar ('+(e.code||'error')+')',3000)}
+  if($('misBox')){const vis=sheet.classList.contains('show');VIEWS.steps();if(n||!vis)closeSheet()}
 }
+// Relojito: se vacía según se acaba el día, la semana o el mes
+function misLeft(g){
+  const n=new Date(),y=n.getFullYear(),mo=n.getMonth(),d=n.getDate(),w=(n.getDay()+6)%7;
+  const[a,b]=g==='d'?[new Date(y,mo,d),new Date(y,mo,d+1)]:g==='s'?[new Date(y,mo,d-w),new Date(y,mo,d-w+7)]:[new Date(y,mo,1),new Date(y,mo+1,1)];
+  const ms=b-n,h=Math.floor(ms/36e5),D=Math.ceil(ms/864e5);
+  return{f:ms/(b-a),t:h<1?`queda${Math.ceil(ms/6e4)>1?'n':''} ${Math.ceil(ms/6e4)} min`:h<24?`queda${h>1?'n':''} ${h} h`:`quedan ${D} días`};
+}
+function reloj(g,z){const{f}=misLeft(g),c=f<.2?'#e5413b':'var(--acc)',a=2*Math.PI*f,x=12-7*Math.sin(a),y=12-7*Math.cos(a);z=z||24;
+  return`<svg class="reloj" width="${z}" height="${z}" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="#111" stroke="${c}" stroke-width="2"/>${f>.995?`<circle cx="12" cy="12" r="7" fill="${c}"/>`:`<path d="M12 12V5A7 7 0 ${f>.5?1:0} 0 ${x.toFixed(2)} ${y.toFixed(2)}Z" fill="${c}"/>`}</svg>`}
+const relH=(g,t)=>`<h3 class="rel">${reloj(g)}<span>${t}</span><small>${misLeft(g).t}</small></h3>`;
+// Pop-up de la primera entrada del día: espera a que no haya nada más en pantalla
+const POPT=['Hoy huele a tesoro','Los caches no se buscan solos','El mapa te echaba de menos','¿Zapatillas puestas?','Hay un cofre pensando en ti','Aventura a la vista','Plan de hoy: encontrar cosas'];
+function misPop(got,str,gift){
+  const d=dia(),t0=Date.now();(function wait(){
+    if(!user||dia()!==d)return;
+    if(!myAlias()||document.body.classList.contains('moving')||['tour','perm','sheet','drawer'].some(i=>$(i)&&$(i).classList.contains('show'))){if(gift||Date.now()-t0<12e4)setTimeout(wait,1200);return}
+    const m=misOf(LED),best=(g,L)=>L.map(x=>({x,s:misSt(m,g,x)})).filter(y=>!y.s.paid).sort((a,b)=>b.s.v/b.s.n-a.s.v/a.s.n)[0];
+    const row=(g,q)=>q?`<div class="mpr">${reloj(g,26)}<span>${q.s.t}${q.s.n>1?` <small>(${q.s.v} de ${q.s.n})</small>`:''}</span><b>+${q.x.r}</b></div>`:'';
+    const i=Math.floor(new Date(d+'T12:00:00Z').getTime()/864e5)%POPT.length;
+    $('misPop').innerHTML=`<div class="pc" role="dialog" aria-modal="true" aria-label="Misiones de hoy"><div class="mpi"><div class="open tesop">${TESBIG}</div></div><h2>${gift?'¡Regalo de bienvenida!':d.endsWith('-01')?'¡Mes nuevo, misiones nuevas!':POPT[i]}</h2>
+      <p>${gift?'<b class="prc"><i class="ti ti-crown"></i> Tienes 1 día de Premium gratis.</b><br><button data-prem="chat" class="pr" style="width:100%;margin:8px 0 12px">Ver todo lo que puedes hacer</button>':''}<b>+${got} tesorito${got>1?'s':''}</b> por entrar${str>1?` · ${str} días seguidos`:''}</p>
+      ${row('d',best('d',misToday(m.day)))}${row('s',best('s',MIS_S))}${row('m',best('m',MIS_M))}
+      <button class="on" data-pop="0" style="width:100%;margin-top:12px">¡Vamos!</button><button data-pop="1" style="width:100%;margin-top:8px">Ver todas las misiones</button></div>`;
+    $('misPop').classList.add('show');sfx('coins',got);
+  })();
+}
+$('misPop').onclick=e=>{const b=e.target.closest('[data-pop]');if(!b&&e.target!==$('misPop'))return;$('misPop').classList.remove('show');if(b&&b.dataset.pop==='1')VIEWS.steps()};
 function misHTML(){
   const m=misOf(LED);if(m.day!==dia())return'<div id="misBox"><p class="hint">Cargando misiones… (hace falta conexión)</p></div>';
-  const li=(g,x)=>{const s=misSt(m,g,x);return`<div class="mis${s.paid?' paid':''}"><i class="ti ${s.paid?'ti-circle-check':x.ic}"></i><span>${x.t}${x.n>1?`<br><small class="hint">${s.v} de ${x.n}</small><em><u style="width:${s.v/x.n*100}%"></u></em>`:''}</span>${s.paid?'<small class="hint">Cobrado</small>':s.ok?`<button class="on" data-mis="${g}|${x.id}">Cobrar +${x.r}</button>`:g==='w'?`<button data-mdo="${x.k}">Ir · +${x.r}</button>`:`<b>+${x.r}</b>`}</div>`};
-  const w=MIS_W.some(x=>!m.wc[x.id]),wn=MIS_W.filter(x=>misSt(m,'w',x).ok).length;
+  const li=(g,x)=>{const s=misSt(m,g,x);return`<div class="mis${s.paid?' paid':''}"><i class="ti ${s.paid?'ti-circle-check':x.ic}"></i><span>${s.t}${s.n>1?`<br><small class="hint">${s.v} de ${s.n}</small><em><u style="width:${s.v/s.n*100}%"></u></em>`:''}</span>${s.paid?'<small class="hint">Cobrado</small>':s.ok?`<button class="on" data-mis="${g}|${x.id}">Cobrar +${x.r}</button>`:g==='w'?`<button data-mdo="${x.k}">Ir · +${x.r}</button>`:`<b>+${x.r}</b>`}</div>`};
+  const w=MIS_W.some(x=>!misSt(m,'w',x).paid),pf=pubFirst(''),wn=MIS_W.filter(x=>misSt(m,'w',x).ok).length;
   return`<div id="misBox">${m.pend>0?`<button class="on" data-mis="p|" style="width:100%;margin-top:8px"><i class="ti ti-gift"></i>Cobrar premios pendientes · +${Math.min(20,m.pend)}</button>`:''}
     <p class="hint"><i class="ti ti-flame" style="color:var(--acc)"></i> ${m.str} día${m.str===1?'':'s'} seguido${m.str===1?'':'s'}. Entrar cada día da +${BON.day}, y cada 7 días seguidos, +${BON.week} más.</p>
     ${w?`<h3>Aprende a jugar · ${wn} de ${MIS_W.length}</h3><div class="list">`+MIS_W.map(x=>li('w',x)).join('')+'</div>':''}
-    <h3>Hoy</h3><div class="list"><div class="mis paid"><i class="ti ti-circle-check"></i><span>Entra en la app</span><small class="hint">+${BON.day+(m.str%7?0:BON.week)} recibido</small></div>${li('d',misToday(m.day)[0])}</div>
-    <h3>Para ganar más hoy</h3><div class="list">${MIS_I.map(x=>li('d',x)).join('')}</div>
-    <h3>Esta semana</h3><div class="list">${MIS_S.map(x=>li('s',x)).join('')}</div>
-    <h3>Premio extra si otro lo confirma</h3><p class="hint">Cuando alguien comprueba un cache que has puesto y está bien, +${BON.okPub}. Cuando alguien confirma tu mantenimiento, +${BON.okMaint}.</p>
-    <h3>Misiones del mes</h3><div class="list">${MIS_M.map(x=>li('m',x)).join('')}</div>
+    ${relH('d','Hoy')}<div class="list"><div class="mis paid"><i class="ti ti-circle-check"></i><span>Entra en la app</span><small class="hint">+${BON.day+(m.str%7?0:BON.week)} recibido</small></div>${li('d',misToday(m.day)[0])}
+      <div class="mis"><i class="ti ti-map-pin-plus"></i><span>Publica un cache${pf?'':` <small class="hint">(hasta ${EARN.pubMax} al día)</small>`}</span><b>+${pf?EARN.pub1:EARN.pub}</b></div>
+      <div class="mis"><i class="ti ti-star"></i><span>Revisa un cache estando cerca <small class="hint">(+${EARN.revOld} si está olvidado)</small></span><b>+${EARN.rev}</b></div></div>
+    ${relH('s','Semana')}<div class="list">${MIS_S.map(x=>li('s',x)).join('')}</div>
+    <p class="hint">Se repiten y van creciendo. Si otra persona da por bueno tu cache, +${BON.okPub}; si confirma tu mantenimiento, +${BON.okMaint}.</p>
+    ${relH('m','Mes')}<div class="list">${MIS_M.map(x=>li('m',x)).join('')}</div>
     <h3>Invita a tus amigos</h3><p class="hint">+${BON.friend} tesoritos por cada amigo que se apunte con tu enlace (hasta ${BON.friendMax} al mes). A tu amigo le damos ${BON.guest}.</p>
     <button data-inv style="width:100%"><i class="ti ti-user-plus"></i>Invitar a un amigo</button></div>`;
 }
@@ -1728,7 +1866,7 @@ async function saveInvite(){
 // Contador de la pantalla principal: tesoritos, avance hacia el próximo día de Premium y aviso de premios por cobrar
 var pillN=null; // var: userUI() se llama antes de llegar a esta línea
 function pill(){
-  const b=$('bPas');if(!b)return;if(!user){pillN=null;$('pasN').textContent='0';$('pasB').style.width=0;$('pasD').style.display='none';return}
+  const b=$('bPas');if(!b||(user&&tesH>Date.now()))return;if(!user){pillN=null;$('pasN').textContent='0';$('pasB').style.width=0;$('pasD').style.display='none';return}
   const to=steps(),n=misReady(),el=$('pasN'),from=pillN==null?to:pillN;pillN=LED&&LED.uid===user.uid?to:null;
   $('pasB').style.width=Math.min(1,to/P_DAY)*100+'%';$('pasD').style.display=n?'grid':'none';$('pasD').textContent=n;
   b.setAttribute('aria-label',`Tesoritos: ${nf(to)}${n?`, ${n} premios por cobrar`:''}`);
@@ -1740,6 +1878,54 @@ function pill(){
 $('bPas').onclick=()=>VIEWS.steps();
 $('bAvg').addEventListener('click',()=>{if($('bAvg').classList.contains('on'))misEv('opt','1')}); // misión de aprendizaje
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&user&&FB&&LED&&LED.uid===user.uid)misSync()});
+
+// ---------- Cobro de tesoritos: cofre que se abre y diamantitos que vuelan al contador ----------
+// tesHold() congela el contador antes de apuntar el premio; tesFly(n,por qué) lo anima y tesFree() lo suelta (también si falla)
+var tesH=0;
+const GEM='<svg viewBox="0 0 20 18"><path d="M5 1h10l4 5-9 11L1 6z" fill="#5f8bff"/><path d="M5 1 1 6h6zM15 1l4 5h-6z" fill="#9dbcff"/><path d="M5 1h10l-2 5H7z" fill="#d5e3ff"/><path d="M7 6h6l-3 11z" fill="#3f6df0"/><path d="M5 1h10l4 5-9 11L1 6z" fill="none" stroke="#fff" stroke-width="1" stroke-linejoin="round"/></svg>';
+// Cofre grande: la tapa (.tl) gira al abrirse
+const TESBIG='<svg class="tchest" viewBox="0 0 120 104"><defs><linearGradient id="tg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4d79ff"/><stop offset="1" stop-color="#1a3799"/></linearGradient><linearGradient id="tg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7e0a6"/><stop offset=".5" stop-color="#bd8f48"/><stop offset="1" stop-color="#e2bd73"/></linearGradient></defs><ellipse cx="60" cy="98" rx="46" ry="5" fill="#0006"/><path class="tglow" d="M22 54h76L112 4H8z" fill="#9dbcff" opacity="0"/><path class="tin" d="M15 54V36H105V54Z" fill="#0c1747" stroke="#bd8f48" stroke-width="4" stroke-linejoin="round" opacity="0"/><g class="tl"><path d="M14 52V42Q14 22 34 22H86Q106 22 106 42V52Z" fill="url(#tg1)" stroke="url(#tg2)" stroke-width="5" stroke-linejoin="round"/><path d="M34 23V52M86 23V52" stroke="url(#tg2)" stroke-width="5"/></g><path d="M14 52H106V88Q106 94 100 94H20Q14 94 14 88Z" fill="url(#tg1)" stroke="url(#tg2)" stroke-width="5" stroke-linejoin="round"/><path d="M34 53V93M86 53V93" stroke="url(#tg2)" stroke-width="5"/><rect x="51" y="46" width="18" height="20" rx="4" fill="url(#tg2)"/><circle cx="60" cy="54" r="3" fill="#1a2b66"/><path d="M60 55v6" stroke="#1a2b66" stroke-width="3" stroke-linecap="round"/></svg>';
+function tesHold(){tesH=Date.now()+9000}
+function tesFree(){tesH=0;pill()}
+function tesFly(n,why){
+  document.querySelectorAll('.tesbox').forEach(x=>x.remove());
+  const d=document.createElement('div'),b=$('bPas'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;d.className='tesbox';
+  d.innerHTML=TESBIG+`<b>+${nf(n)} tesorito${n===1?'':'s'}</b>${why?`<small>${esc(why)}</small>`:''}`;document.body.appendChild(d);
+  setTimeout(()=>d.classList.add('open'),calm?0:320);setTimeout(()=>d.classList.add('bye'),2300);setTimeout(()=>d.remove(),2700);
+  if(calm){sfx('coins',n);tesFree();return}
+  const N=Math.max(4,Math.min(14,n)),c=d.querySelector('svg').getBoundingClientRect(),x0=c.left+c.width/2,y0=c.top+c.height/2;let land=0;
+  b.classList.add('tesup');
+  setTimeout(()=>{const t=b.getBoundingClientRect(),x1=t.left+20,y1=t.top+t.height/2;
+    for(let i=0;i<N;i++){const g=document.createElement('i');g.className='tesgem';g.innerHTML=GEM;document.body.appendChild(g);
+      const a=-Math.PI*(.12+.76*(N<2?.5:i/(N-1))),r=70+(i*37%45),mx=x0+Math.cos(a)*r,my=y0+Math.sin(a)*r,P=(x,y,s,o)=>({transform:`translate(${x-11}px,${y-10}px) scale(${s}) rotate(${o}deg)`});
+      const w=g.animate([{...P(x0,y0,.2,0),opacity:0,easing:'cubic-bezier(.2,.8,.4,1)'},{...P(mx,my,1.25,i%2?25:-25),opacity:1,offset:.36},{...P(mx,my+5,1.2,0),opacity:1,offset:.5,easing:'cubic-bezier(.6,0,.8,.5)'},{...P(x1,y1,.7,i%2?160:-160),opacity:1}],{duration:1150,delay:i*55,fill:'both'});
+      const done=()=>{g.remove();if(!land++){sfx('coins',n);tesFree()}if(land===N)setTimeout(()=>b.classList.remove('tesup'),900)};w.onfinish=done;w.oncancel=done}
+  },420);
+}
+// ---------- Guía de Premium: qué ofrece, página a página ----------
+const PG=[
+  {k:'',t:'Esto es Premium',p:()=>'Más ayuda para encontrar caches y más formas de jugar con tu gente. Te lo enseño en un momento.',d:'<i class="ti ti-crown pgc"></i>'},
+  {k:'chat',t:'Habla con tus amigos',p:()=>'Un chat para quedar, pedir una pista o contar lo que has encontrado. Basta con que uno de los dos tenga Premium.',d:'<div class="pgch"><span>¿Vamos a por el del río?</span><span class="me">¡Voy! Llevo linterna</span></div>'},
+  {k:'loc',t:'Comparte tu ubicación',p:()=>'Un amigo te ve en su mapa durante 10 minutos, media hora o una hora. Se apaga solo y puedes pararlo cuando quieras.',d:'<div class="pgmap"><i class="pgp" style="left:24%;top:58%">A</i><i class="pgp me" style="left:66%;top:30%">Tú</i><em><i class="ti ti-clock"></i> 10 min</em></div>'},
+  {k:'grupos',t:'Grupos grandes',p:()=>'Crea grupos de más de 5 personas para la familia, la clase o la pandilla, con sus propios caches privados.',d:'<div class="pggr">'+['#ff4f00','#27ae60','#e84393','#2e86de','#d4a70f','#8e2bd6','#16a085'].map((c,i)=>`<i class="pgp" style="background:${c}">${'ALMDPSN'[i]}</i>`).join('')+'</div>'},
+  {k:'filtros',t:'Filtra el mapa',p:()=>'Ve solo lo que buscas: fáciles, para niños, con perro, con tesoro o los que aún no has visto.',d:'<div class="pgfl"><span class="on"><i class="ti ti-mood-kid"></i>Niños</span><span class="on"><i class="ti ti-search"></i>Fácil</span><span><i class="ti ti-dog"></i>Con perro</span><span><i class="ti ti-eye-off"></i>No vistos</span></div>'},
+  {k:'pista',t:'Pista de precisión',p:()=>'La diana azul marca dónde está de verdad el cache, según quienes ya lo han encontrado, y te lleva hasta ella.',d:()=>`<div class="pgmap"><svg viewBox="0 0 240 110"><path d="M62 78 170 36" stroke="#2a55e5" stroke-width="3" stroke-dasharray="5 6"/></svg><i class="pgk" style="left:26%;top:70%"><i class="ti ti-box"></i></i><i style="left:71%;top:32%">${DIANA}</i></div>`},
+  {k:'icono',t:'Tu propio icono',p:()=>'Cambia la flecha del mapa por una huella, una bici, un cofre… y elige su color.',d:'<div class="pgfl big"><i class="ti ti-paw" style="color:#ff4f00"></i><i class="ti ti-bike" style="color:#2ecc40"></i><i class="ti ti-ghost" style="color:#e84393"></i><i class="ti ti-crown" style="color:#f5a623"></i></div>'},
+  {k:'fin',t:'¿Cómo se consigue?',p:()=>`Jugando: con ${P_DAY} tesoritos tienes 1 día de Premium. `+(user?`Ahora llevas ${nf(steps())}.`:'Inicia sesión para empezar a ganarlos.'),d:TESBIG}];
+let pgI=0;
+VIEWS.premium=k=>{pgI=Math.max(0,PG.findIndex(x=>x.k===(typeof k==='string'?k:'')));pgShow()};
+function pgShow(){
+  const s=PG[pgI],end=pgI===PG.length-1,can=user&&steps()>=P_DAY;
+  openSheet(head('ti-crown prc','Qué ofrece Premium')+`<div class="pg" id="pg"><div class="pgd${end?' open':''}">${typeof s.d==='function'?s.d():s.d}</div><b class="pgt">${s.t}</b><p>${s.p()}</p>
+    <div class="pgn">${PG.map((x,i)=>`<button data-pg="${i}" class="${i===pgI?'cur':''}" aria-label="${x.t}"></button>`).join('')}</div></div>
+    <div class="row">${pgI?'<button id="pgB" style="flex:0 0 auto"><i class="ti ti-arrow-left"></i>Atrás</button>':''}<button id="pgN" class="pr on">${end?(can?`<i class="ti ti-crown"></i>Canjear 1 día · ${P_DAY} tesoritos`:user?'<i class="ti tes"></i>Ver cómo ganar tesoritos':'<i class="ti ti-brand-google"></i>Iniciar sesión'):'Siguiente<i class="ti ti-arrow-right"></i>'}</button></div>`);
+  const mv=i=>{pgI=Math.max(0,Math.min(PG.length-1,i));sfx('tic');pgShow()};
+  $('pg').querySelectorAll('[data-pg]').forEach(b=>b.onclick=()=>mv(+b.dataset.pg));if($('pgB'))$('pgB').onclick=()=>mv(pgI-1);
+  $('pgN').onclick=async e=>{if(!end)return mv(pgI+1);if(!user){closeSheet();login();return}if(!can)return VIEWS.steps();e.currentTarget.disabled=true;await buyDay()};
+  let x=null;$('pg').ontouchstart=e=>x=e.touches[0].clientX;$('pg').ontouchend=e=>{if(x==null)return;const d=e.changedTouches[0].clientX-x;x=null;if(Math.abs(d)>50&&!(d<0&&end)&&!(d>0&&!pgI))mv(pgI+(d<0?1:-1))};
+}
+async function buyDay(){const now=Date.now();if(await spend(P_DAY,o=>{o.prem=Math.max(o.prem||0,now)+864e5}))toast('¡Día de Premium activado!',2600);VIEWS.steps()}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-prem]');if(!b)return;const m=$('misPop');if(m)m.classList.remove('show');VIEWS.premium(b.dataset.prem)});
 
 // ---------- Sonidos (hueco: el hilo de sonidos rellena window.SFX = {nombre: función}) ----------
 function sfx(n,...a){try{window.SFX&&window.SFX[n]&&window.SFX[n](...a)}catch(e){}}
@@ -1775,11 +1961,11 @@ function rollSteps(){const el=$('mStepsN'),to=steps();if(!user||!el)return;const
 // ---------- Tour de bienvenida (sale tras elegir apodo en una cuenta nueva; Ajustes → Ver la guía) ----------
 const TOUR=[
   {ic:'ti-confetti',t:'Te damos la bienvenida a VeoCofre',p:'Geocaching más preciso y una comunidad que mantiene los caches vivos. Te lo enseño en un momento.'},
-  {el:'bAvg',ic:'ti-target',t:'Más precisión',p:'Quédate quieto unos segundos y toca Precisión: la app afina tu posición mucho más que el GPS normal.'},
+  {el:'bAvg',gps:1,ic:'ti-target',t:'Más precisión',p:'Toca GPS y se abre este menú. Quédate quieto y toca Precisión: afina tu posición mucho más que el GPS normal.'},
   {demo:'move',ic:'ti-target-arrow',t:'Recoloca caches',p:'¿El cache no está donde dice? Ábrelo, toca Recolocar y arrastra el mapa. La diana marca el sitio real (función extra).'},
   {demo:'rate',ic:'ti-hand-click',t:'Qué hay dentro',p:'Toca dos veces un cache y valora sus 7 aspectos. Lo ya valorado se queda en gris; al completar los 7 se publica.'},
   {el:'bFlt',ic:'ti-filter',t:'Filtros',p:'Busca solo lo que te interesa: con tesoro, para niños, con perro… Es una función extra.'},
-  {el:'bPas',ic:'ti-diamond',t:'Tesoritos',p:'Revisa caches y publica: ganas tesoritos que abren días de funciones extra gratis. Aquí ves cuántos llevas; tócalo para ver tus misiones.'},
+  {el:'bPas',ic:'tes',t:'Tesoritos',p:'Revisa caches y publica: ganas tesoritos que abren días de funciones extra gratis. Aquí ves cuántos llevas; tócalo para ver tus misiones.'},
   {el:'bNew',ic:'ti-map-pin-plus',t:'¡A jugar!',p:'Toca Nuevo para guardar tu primer cache, o mira los públicos en ☰ → Caches públicos. Puedes volver a ver esta guía en Ajustes.'}];
 let tourI=0;
 // Demostraciones con manita: usan las pantallas de verdad (ficha, recolocar, menú de doble toque) sobre el cache ficticio DEMO.
@@ -1837,6 +2023,7 @@ async function demoPlay(kind){
   }catch(e){if(e!==STOP){console.warn('Tour:',e);demoClean()}}
 }
 function tourShow(){
+  gpsMenu(!!TOUR[tourI].gps);
   const s=TOUR[tourI],R=$('tourR'),C=$('tourC'),e=s.el&&$(s.el),last=tourI===TOUR.length-1;
   $('tourB').innerHTML=`<i class="ti ${s.ic} big"></i><h2>${s.t}</h2><p>${s.p}</p>`;
   $('tourD').innerHTML=TOUR.map((_,i)=>`<i class="${i===tourI?'on':''}"></i>`).join('');
@@ -1850,7 +2037,7 @@ function tourShow(){
   C.classList.remove('in');void C.offsetWidth;C.classList.add('in');
 }
 function tour(){tourI=0;$('drawer').classList.remove('show');$('tour').classList.add('show');tourShow();sfx('tourStart')}
-function tourEnd(){demoEnd();$('tour').classList.remove('show');store.set('tourDone',true);sfx('tourEnd');setTimeout(pendJoin,400)}
+function tourEnd(){demoEnd();gpsMenu(false);$('tour').classList.remove('show');store.set('tourDone',true);sfx('tourEnd');setTimeout(pendJoin,400)}
 $('tourN').onclick=()=>{if(tourI>=TOUR.length-1)return tourEnd();tourI++;tourShow();sfx('tourStep');if(navigator.vibrate)navigator.vibrate(10)};
 $('tourX').onclick=tourEnd;
 addEventListener('resize',()=>{if($('tour').classList.contains('show')&&!TOUR[tourI].demo)tourShow()});
@@ -1865,7 +2052,7 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
 function copy(t){try{navigator.clipboard.writeText(t).then(()=>toast('Copiado'),()=>toast(t))}catch(e){toast(t)}}
 $('coord').onclick=()=>{if(cur)copy(fmt(cur.lat,cur.lng));else showPerm()};
 
-setKmLabel();drawCaches();updHead();trkUI();
+setKmLabel();drawCaches();updHead();trkUI();gpsUI();
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 if(!window.isSecureContext)$('coord').textContent='GPS bloqueado: abre la app desde un enlace https://';
 else{startGPS();if(cfg.wake)wake();
