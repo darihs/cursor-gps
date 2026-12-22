@@ -10,3 +10,10 @@ self.addEventListener('fetch',e=>{
   // Librerías (Leaflet, iconos): caché primero
   if(/cdnjs\.cloudflare\.com|cdn\.jsdelivr\.net/.test(u.host)){e.respondWith(caches.match(e.request).then(m=>m||fetch(e.request).then(r=>{const c=r.clone();caches.open(V).then(x=>x.put(e.request,c));return r})))}
 });
+// Tocar un aviso de mensaje: vuelve a la app (o la abre) en ese chat
+self.addEventListener('notificationclick',e=>{
+  e.notification.close();const o=e.notification.data&&e.notification.data.chat;
+  e.waitUntil(self.clients.matchAll({type:'window',includeUncontrolled:true}).then(L=>{const c=L[0];
+    if(c){if(o)c.postMessage({chat:o});return c.focus().catch(()=>{})}
+    return self.clients.openWindow('./'+(o?'?chat='+encodeURIComponent(o):''))}));
+});

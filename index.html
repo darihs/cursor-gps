@@ -36,19 +36,19 @@ button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 .nav .n{color:var(--mut);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .fab{position:fixed;z-index:1001;width:52px;height:52px;flex:none;padding:0;border-radius:50%;background:#1f2124;color:var(--acc);box-shadow:0 2px 10px #0008}
 .fab .ti{font-size:26px}
-#bCenter.on{color:#fff}#bCenter{right:10px;top:calc(env(safe-area-inset-top) + 156px)}
-#bTrk{right:10px;top:calc(env(safe-area-inset-top) + 216px);color:var(--ink)}#bTrk.on{color:#fff}
-#bFlt{right:10px;top:calc(env(safe-area-inset-top) + 276px);color:var(--ink)}#bFlt.on{color:#fff}
-#trkFan{position:fixed;right:68px;top:calc(env(safe-area-inset-top) + 212px);z-index:1001;display:none;gap:6px;flex-direction:row-reverse}#trkFan.show{display:flex}
+#bCenter.on{color:#fff}#bCenter{right:10px;top:calc(env(safe-area-inset-top) + 156px - var(--tp,0px))}
+#bTrk{right:10px;top:calc(env(safe-area-inset-top) + 216px - var(--tp,0px));color:var(--ink)}#bTrk.on{color:#fff}
+#bFlt{right:10px;top:calc(env(safe-area-inset-top) + 276px - var(--tp,0px));color:var(--ink)}#bFlt.on{color:#fff}
+#trkFan{position:fixed;right:68px;top:calc(env(safe-area-inset-top) + 212px - var(--tp,0px));z-index:1001;display:none;gap:6px;flex-direction:row-reverse}#trkFan.show{display:flex}
 #trkFan>*{width:52px;height:52px;min-height:0;padding:0;border-radius:50%;background:#1f2124;border:2px solid #fff;color:#fff;display:grid;place-items:center;position:relative;box-shadow:0 2px 8px #0009;cursor:pointer;animation:pop .25s ease-out both}
 #trkFan>* small{position:absolute;top:56px;left:50%;transform:translateX(-50%);white-space:nowrap;font:700 10px system-ui;background:#000c;border-radius:6px;padding:1px 5px;color:#fff}
 #trkFan .on{--f:var(--acc)}#trkFan label{margin:0}#trkFan input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
 @keyframes pop{from{transform:translateX(30px) scale(.3);opacity:0}to{transform:none;opacity:1}}
-#fltBar{position:fixed;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top) + 96px);z-index:1001;background:var(--acc);color:#fff;border-radius:20px;padding:4px 4px 4px 14px;display:none;align-items:center;gap:6px;font:700 13px system-ui;white-space:nowrap}#fltBar.show{display:flex}#fltBar button{min-height:30px;width:30px;padding:0;border-radius:50%;background:#0003;border:0;color:#fff}
+#fltBar{position:fixed;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top) + 114px - var(--tp,0px));z-index:1001;background:var(--acc);color:#fff;border-radius:20px;padding:4px 4px 4px 14px;display:none;align-items:center;gap:6px;font:700 13px system-ui;white-space:nowrap}#fltBar.show{display:flex}#fltBar button{min-height:30px;width:30px;padding:0;border-radius:50%;background:#0003;border:0;color:#fff}
 .fg{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:4px}.fg button{flex:0 0 auto;min-height:40px;font-size:13px}
-#bMenu{left:10px;top:calc(env(safe-area-inset-top) + 96px);color:var(--ink)}
+#bMenu{left:10px;top:calc(env(safe-area-inset-top) + 96px - var(--tp,0px));color:var(--ink)}
 .leaflet-container{background:#222}
-.leaflet-top{top:calc(env(safe-area-inset-top) + 86px)}.leaflet-right .leaflet-control{margin-right:10px}.leaflet-bottom{bottom:0}.leaflet-bottom .leaflet-control{margin-bottom:4px}
+.leaflet-top{top:calc(env(safe-area-inset-top) + 86px - var(--tp,0px))}.leaflet-right .leaflet-control{margin-right:10px}.leaflet-bottom{bottom:0}.leaflet-bottom .leaflet-control{margin-bottom:4px}
 .leaflet-control-layers{font-size:15px}.leaflet-control-layers:not(.leaflet-control-layers-expanded){border-radius:50%!important;border:0!important;background:#1f2124!important;box-shadow:0 2px 10px #0008!important}.leaflet-control-layers label{color:var(--ink);margin:6px 0}.leaflet-control-layers-expanded{background:#1f2124!important;color:var(--ink)!important;border:1px solid #3a3d42!important;border-radius:14px!important;padding:10px 12px!important;box-shadow:0 4px 16px #000a!important;max-height:70vh;overflow:auto}body:has(.leaflet-control-layers-expanded) :is(#bCenter,#bTrk,#bFlt,#trkFan){visibility:hidden}.leaflet-control-layers-separator{border-top-color:#3a3d42!important}.leaflet-control-layers input{accent-color:var(--acc)}.leaflet-control-attribution{background:#000a!important;color:#bbb!important;font-size:10px}.leaflet-control-attribution a{color:#ddd!important}
 .leaflet-control-layers-toggle{width:52px!important;height:52px!important;border-radius:50%!important;--lay:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 3 2 8l10 5 10-5z' fill='%23ff4f00'/%3E%3Cpath d='m2 12 10 5 10-5M2 16l10 5 10-5' fill='none' stroke='%23e8eaed' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
 .leaflet-control-scale-line{background:#fffd;font-size:13px;border-color:#222}
@@ -114,8 +114,8 @@ body.tourdemo #ropt{bottom:var(--tcB,190px)}body.tourdemo.rating #tourC :is(p,.t
 .cm .s .ti{font-size:22px}
 .cm .n{left:26px;top:-2px}.cm .ne{left:52px;top:8px}.cm .se{left:52px;top:44px}.cm .sw2{left:0;top:44px}.cm .nw{left:0;top:8px}.cm .so{left:26px;top:52px}.cm .plus{position:absolute;right:-9px;bottom:-7px;min-width:24px;height:24px;display:grid;place-items:center;background:#111;color:#fff;border:1.5px solid #fff;border-radius:12px;font:800 13.5px system-ui;padding:0 3px;pointer-events:none;box-shadow:0 1px 3px #0009;z-index:5}
 /* Valoraciones alrededor del cache: solo en el que está en primer plano (tocado o, con 4 o menos en pantalla, el más centrado) */
-.far .cm .b{transform:scale(.8)}.cm:is(.on,.foc) .b{transform:none}.cm .s{display:none!important}.cm:is(.on,.foc) .s{display:grid!important}
-.cm.dep .s{animation:sDep .45s cubic-bezier(.3,1.5,.5,1) backwards;animation-delay:calc(var(--j)*45ms)}@keyframes sDep{from{transform:translate(var(--dx),var(--dy)) scale(.1);opacity:0}}
+.far .cm .b{transform:scale(.8)}.cm:is(.on,.foc) .b{transform:none}.cm .s{display:none!important}.cm:is(.foc,.fold) .s{display:grid!important}
+.cm.dep .s{animation:sDep .45s cubic-bezier(.3,1.5,.5,1) backwards;animation-delay:calc(var(--j)*45ms)}@keyframes sFold{to{transform:translate(var(--dx),var(--dy)) scale(.1);opacity:0}}.cm.fold .s{animation:sFold .22s ease-in both}@keyframes sDep{from{transform:translate(var(--dx),var(--dy)) scale(.1);opacity:0}}
 .cm .plus.tl{right:auto;left:-9px;top:-8px;bottom:auto}
 .confe{position:fixed;left:0;top:0;z-index:3002;pointer-events:none}
 .dnw svg{width:22px;height:22px;display:block}
@@ -140,7 +140,11 @@ body.rating :is(.top,.bot,.fab,#fltBar,#shBar,#trkFan,.leaflet-control-container
 #roptB button.rnx{position:sticky;bottom:0;z-index:2}
 #roptB button.on{border-color:#fff;outline:3px solid #fff}#roptB button.on::after{content:'✓';position:absolute;right:-5px;top:-7px;width:24px;height:24px;border-radius:50%;background:#fff;color:#141517;font:800 15px/24px system-ui}
 #roptB button.rnx{flex:0 0 100%!important;min-height:46px;flex-direction:row;justify-content:center;align-items:center;gap:6px;background:#1f2124;font-size:15px;padding:0 12px}#roptB button.rnx>.ti{font-size:20px}#roptB button.rnx:disabled{opacity:.6}
-@media (max-height:700px){#roptB button{min-height:76px;padding:6px 3px}#roptB button>.ti{font-size:25px}#roptB[data-c="3"] button:nth-child(n+4):not(.rnx),#roptB[data-c="3"]:has(button:nth-child(5)) button:not(.rnx){min-height:56px}#roptB[data-c="3"]:has(button:nth-child(5)) small{display:none}}
+/* Si no cabe, rFit() sube data-fit hasta que todas las respuestas se vean sin desplazar */
+#ropt:is([data-fit="1"],[data-fit="2"],[data-fit="3"],[data-fit="4"]) #roptB button{min-height:72px;padding:6px 3px}#ropt:not([data-fit="0"]) #roptB button>.ti{font-size:25px}#ropt:not([data-fit="0"]) #roptB button.rnx{min-height:44px}
+#ropt:is([data-fit="2"],[data-fit="3"],[data-fit="4"]) #roptB button:not(.rnx){min-height:56px}#ropt:is([data-fit="2"],[data-fit="3"],[data-fit="4"]) #roptB small{display:none}#ropt:is([data-fit="2"],[data-fit="3"],[data-fit="4"]) #roptH{margin-bottom:6px}
+#ropt:is([data-fit="3"],[data-fit="4"]) #roptB{gap:6px}#ropt:is([data-fit="3"],[data-fit="4"]) #roptB button:not(.rnx){min-height:46px;padding:3px 2px;gap:1px;font-size:12px}#ropt:is([data-fit="3"],[data-fit="4"]) #roptB button:not(.rnx)>.ti{font-size:20px}#ropt:is([data-fit="3"],[data-fit="4"]) #roptB button>svg{width:26px;height:26px;margin:-2px 0}#ropt:is([data-fit="3"],[data-fit="4"]) #roptB button>b{font-size:16px;line-height:22px}
+#ropt[data-fit="4"] #roptB button:not(.rnx){flex-basis:calc((100% - 18px)/4);min-height:42px;font-size:11px}@media (max-height:499px) and (orientation:portrait){.rb>small{display:none}}#ropt[data-fit="4"] #roptT small{display:none}#ropt[data-fit="4"] #roptH button{flex-basis:44px;width:44px;min-height:44px}
 .cm .b .stb.hv{left:auto;right:-13px;top:auto;bottom:-9px;width:auto;height:17px;padding:0 4px;border-radius:9px;background:#2b2d31;font:800 10px system-ui}
 .pal{position:relative;flex:0 0 auto;min-width:64px}.pal input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}.pal .sw3{width:14px;height:14px;border-radius:50%;border:2px solid #fff;display:inline-block}
 .list>label{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid #2a2c30;margin:0;color:var(--ink);font-size:15px}.list>label input{width:22px;height:22px;accent-color:var(--acc);flex:none}.selBar{position:sticky;bottom:calc(-16px - env(safe-area-inset-bottom));background:var(--card);padding:8px 0;margin-top:8px}
@@ -165,7 +169,7 @@ button:not(.rb):not(:disabled):active{transform:scale(.95)}
 @keyframes vcParty{0%{opacity:0}8%{opacity:1}80%{opacity:1}100%{opacity:0}}@keyframes vcBounce{from{transform:scale(.2) rotate(-20deg)}to{transform:none}}
 @keyframes vcRise{from{opacity:0;transform:translateY(16px)}30%{opacity:1;transform:none}to{opacity:1;transform:translateY(-30px)}}
 #mStepsN{display:inline-block}#mStepsN.bump{animation:vcBump .4s ease}@keyframes vcBump{50%{transform:scale(1.35)}}
-#bPas{left:10px;top:calc(env(safe-area-inset-top) + 156px);width:auto;min-width:52px;height:44px;min-height:44px;padding:0 12px 4px 9px;border-radius:22px;gap:5px;color:var(--ink)}#bPas .ti{font-size:21px;color:var(--prl)}#pasN{font:700 15px system-ui;font-variant-numeric:tabular-nums}
+#bPas{left:10px;top:calc(env(safe-area-inset-top) + 156px - var(--tp,0px));width:auto;min-width:52px;height:44px;min-height:44px;padding:0 12px 4px 9px;border-radius:22px;gap:5px;color:var(--ink)}#bPas .ti{font-size:21px;color:var(--prl)}#pasN{font:700 15px system-ui;font-variant-numeric:tabular-nums}
 #bPas u{position:absolute;left:14px;right:14px;bottom:6px;height:3px;border-radius:2px;background:#3a3d42;overflow:hidden}#pasB{display:block;height:100%;width:0;background:#5b82ff;transition:width .8s}
 #pasD{position:absolute;right:-5px;top:-6px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:#e5413b;border:2px solid #fff;color:#fff;font:800 11px/1 system-ui;display:none;place-items:center}#bPas.bump{animation:vcBump .4s ease}
 .list>.mis>span,.wr span{white-space:normal!important}.rel{display:flex;align-items:center;gap:8px}.rel small{margin-left:auto;font-weight:500;color:var(--mut)}.reloj{flex:none}
@@ -225,7 +229,7 @@ button{box-shadow:inset 0 1px 0 #ffffff1c,inset 0 -2px 2px #0000003d,0 1px 2px #
 .tesop .tchest{width:96px;display:block;margin:0 auto}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 #mDot{position:absolute;right:-4px;top:-5px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:#e5413b;border:2px solid #fff;color:#fff;font:800 11px/1 system-ui;display:none;place-items:center}
-#shBar{position:fixed;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top) + 100px);width:max-content;max-width:calc(100vw - 144px);z-index:1001;background:#1e8e3e;color:#fff;border-radius:20px;padding:4px 4px 4px 12px;display:none;align-items:center;gap:6px;font:700 13px/1.2 system-ui;box-shadow:0 2px 10px #0008}#shBar.show{display:flex}#shBar .ti{flex:none;font-size:18px}#shBar button{flex:0 0 auto;min-height:32px;padding:0 12px;border-radius:16px;font-size:13px}
+#shBar{position:fixed;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top) + 118px - var(--tp,0px));width:max-content;max-width:calc(100vw - 144px);z-index:1001;background:#1e8e3e;color:#fff;border-radius:20px;padding:4px 4px 4px 12px;display:none;align-items:center;gap:6px;font:700 13px/1.2 system-ui;box-shadow:0 2px 10px #0008}#shBar.show{display:flex}#shBar .ti{flex:none;font-size:18px}#shBar button{flex:0 0 auto;min-height:32px;padding:0 12px;border-radius:16px;font-size:13px}
 .frm{position:relative;width:36px;height:36px}.frm b{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:#1e8e3e;color:#fff;border:2.5px solid #fff;font:800 16px system-ui;box-shadow:0 2px 6px #0008}.frm span{position:absolute;left:50%;top:38px;transform:translateX(-50%);white-space:nowrap;background:#000c;color:#fff;border-radius:8px;padding:2px 7px;font:700 12px system-ui}
 #chL{display:flex;flex-direction:column;gap:6px;height:42vh;overflow:auto;margin:10px 0;padding:8px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}.chm{align-self:flex-start;max-width:84%;background:#2a2c30;border-radius:12px 12px 12px 3px;padding:7px 10px;overflow-wrap:anywhere;cursor:pointer}.chm.me{align-self:flex-end;background:#7a2b08;border-radius:12px 12px 3px 12px}.chm small{display:block;font-size:11px;color:#c3c7cc;text-align:right}.chx{min-height:36px;width:100%;margin-top:6px;font-size:13px}#chLoc>.row+*{margin-top:8px}
 /* Ranking y aviso del top 3 */
@@ -234,6 +238,27 @@ button{box-shadow:inset 0 1px 0 #ffffff1c,inset 0 -2px 2px #0000003d,0 1px 2px #
 #rkPop{position:fixed;inset:0;z-index:2395;background:#000a;display:none;align-items:center;justify-content:center;padding:20px}#rkPop.show{display:flex;animation:vcFade .2s ease-out}
 #rkPop .pc{background:var(--card);border:1px solid var(--acc);border-radius:18px;padding:20px 18px 18px;max-width:340px;width:100%;text-align:center;animation:vcBounce .5s cubic-bezier(.3,1.5,.5,1)}#rkPop h2{margin:12px 0 6px;font-size:21px}#rkPop p{margin:0 0 14px}#rkPop .rkm{width:84px;height:84px;margin:0 auto;font-size:40px;border-width:4px}
 .rk>.rkd{min-height:26px;padding:0;justify-content:center;border-bottom:0;font:800 22px/1 system-ui;letter-spacing:4px;color:var(--mut)}
+/* Cantidad + diamante */
+:root{--gem:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 18'%3E%3Cpath d='M5 1h10l4 5-9 11L1 6z' fill='%235f8bff'/%3E%3Cpath d='M5 1 1 6h6zM15 1l4 5h-6z' fill='%239dbcff'/%3E%3Cpath d='M5 1h10l-2 5H7z' fill='%23d5e3ff'/%3E%3Cpath d='M7 6h6l-3 11z' fill='%233f6df0'/%3E%3Cpath d='M5 1h10l4 5-9 11L1 6z' fill='none' stroke='%23fff' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.gm{display:inline-flex;align-items:center;gap:.25em;white-space:nowrap!important;font-weight:800;font-variant-numeric:tabular-nums;color:var(--ink);flex:none!important}.gm>i{width:1.15em;height:1.05em;flex:none;background:var(--gem) center/contain no-repeat}
+button .gm,.tag .gm,.tesbox .gm,.tesadd .gm{color:inherit}p .gm,small .gm{vertical-align:-.12em}.mis .gm,.mpr .gm,.wr>div>.gm{font-size:16px}.mis button.prz{flex:0 0 auto;min-width:76px;padding:0 10px;gap:4px}.mis .prz .ti{font-size:17px;opacity:.75;margin-right:-4px}.gmh{flex:none!important;white-space:nowrap!important}.mok{color:var(--ok);font-weight:700}
+/* Panel de coordenadas plegable: la flecha cuelga del borde */
+.top #bTop{position:absolute;left:50%;top:100%;transform:translateX(-50%);width:68px;height:24px;min-height:0;padding:0;border:0;border-radius:0 0 14px 14px;background:var(--pan);box-shadow:none;color:var(--ink)}#bTop::before{content:'';position:absolute;inset:-6px -14px -14px}#bTop .ti{font-size:20px;transition:transform .2s}
+.topmin{--tp:78px}.topmin .top{padding:env(safe-area-inset-top) 0 0;display:block}.topmin .top>:not(#bTop){display:none}.topmin #bTop .ti{transform:rotate(180deg)}
+.fab,.leaflet-top{transition:top .2s}
+/* Menú por grupos */
+.mgb hr{width:100%;margin:4px 0;border:0;border-top:1px dashed #50545b}.mg,.mtp{border-top:1px solid var(--line)!important;border-radius:0!important;font-weight:700!important}.mg .mgc{margin-left:auto;font-size:20px;width:auto;color:var(--mut);transition:transform .2s}.mg[aria-expanded=true]{color:#ff6a24}.mg[aria-expanded=true] .mgc{transform:rotate(180deg)}
+#uBtn{border-bottom:0!important}#mChG{margin-left:8px;color:var(--acc)}.mg[aria-expanded=true] #mChG{display:none}.mgb{flex:0 0 auto;margin:-2px 0 4px 16px;padding-left:4px;border-left:2px solid #ff6a24;animation:vcFade .2s ease-out}.mgb .mi{text-align:left;padding:0 6px;white-space:nowrap}.mgb:not([hidden]){display:flex;flex-direction:column}
+/* Vuelo de los tesoritos al contador */
+.tesveil{position:fixed;inset:0;z-index:3001;pointer-events:none;background:#000a;transition:opacity .35s;animation:vcFade .25s ease-out}.tesveil.bye{opacity:0}
+body:has(.tesveil) .toast{margin-top:110px}
+.tesgem{width:26px;height:24px}.tesgem svg{opacity:var(--o,1)}.tesgem.st{z-index:3003;filter:none}
+#bPas.tesup{visibility:visible!important;transform:scale(1.25);transform-origin:left center;transition:transform .25s;box-shadow:0 0 0 3px #8fabff,0 0 26px 8px #5f8bffaa}
+.tesadd{position:fixed;z-index:3005;pointer-events:none;margin-top:-16px;margin-left:14px;font:800 24px/32px system-ui;color:#fff;text-shadow:0 2px 6px #000,0 0 3px #000;animation:tesAdd 1.5s ease-out both}@keyframes tesAdd{0%{opacity:0;transform:translateX(-14px) scale(.6)}18%{opacity:1;transform:none}75%{opacity:1}100%{opacity:0;transform:translateY(-14px)}}
+#bMsg{position:relative}#msgN{position:absolute;right:50%;margin-right:-26px;top:3px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:#e5413b;border:2px solid #fff;color:#fff;font:800 11px/1 system-ui;display:none;place-items:center}
+#ntf{position:fixed;left:10px;right:10px;top:calc(env(safe-area-inset-top) + 8px);max-width:460px;margin:0 auto;z-index:2950;display:none;background:var(--card);border:1px solid var(--acc);border-radius:14px;box-shadow:0 6px 24px #000a;overflow:hidden}#ntf.show{display:flex;animation:ntfIn .28s ease-out}@keyframes ntfIn{from{transform:translateY(-120%)}to{transform:none}}@media(prefers-reduced-motion:reduce){#ntf.show{animation:none}}
+#ntfB{flex:1;justify-content:flex-start;text-align:left;gap:10px;border:0;background:none;box-shadow:none;padding:10px 12px;min-height:60px}#ntfB>.ti{font-size:26px;color:var(--acc);flex:none}#ntfB span{flex:1;line-height:1.3}#ntfB small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:#c3c7cc;font-weight:400;font-size:14px;overflow-wrap:anywhere}#ntfB em{font-style:normal;color:var(--acc);flex:none}#ntfX{flex:0 0 48px;border:0;background:none;box-shadow:none;padding:0}
+.list>.mst{cursor:pointer;min-height:60px}.mst .msa{flex:none;width:40px;height:40px;border-radius:50%;background:#2a2c30;display:grid;place-items:center}.mst>small{flex:none}.mst.new .msa{background:var(--acc);color:#fff}.mst.new span small{color:var(--ink);font-weight:700}.chm>button.on{display:flex;width:100%;min-height:40px;margin-top:8px;font-size:14px}
 </style>
 </head>
 <body>
@@ -245,6 +270,7 @@ button{box-shadow:inset 0 1px 0 #ffffff1c,inset 0 -2px 2px #0000003d,0 1px 2px #
   <div><b id="spd">—</b><small>velocidad</small></div>
   <div><b id="hdg">—</b><small>rumbo</small></div>
   <div class="coord" id="coord" title="Toca para copiar">Esperando GPS…</div>
+  <button id="bTop" aria-expanded="true" aria-label="Ocultar coordenadas y distancias"><i class="ti ti-chevron-up"></i></button>
 </div>
 
 <button id="bMenu" class="fab" aria-label="Menú"><i class="ti ti-menu-2"></i></button>
@@ -275,7 +301,7 @@ button{box-shadow:inset 0 1px 0 #ffffff1c,inset 0 -2px 2px #0000003d,0 1px 2px #
   </div>
   <div class="row">
     <button id="bGps" class="on" aria-expanded="false" aria-controls="gpsM"><i class="ti ti-satellite" id="gpsIc"></i><span id="gpsT">GPS</span><i class="ti ti-chevron-up up"></i></button>
-    <button id="bNew"><i class="ti ti-square-plus"></i>Nuevo</button>
+    <button id="bMsg"><i class="ti ti-message-circle"></i>Mensajes<b id="msgN"></b></button>
     <button id="bMine"><i class="ti ti-box"></i>Mis caches</button>
   </div>
 </div>
@@ -283,21 +309,42 @@ button{box-shadow:inset 0 1px 0 #ffffff1c,inset 0 -2px 2px #0000003d,0 1px 2px #
 <!-- Menú ☰ -->
 <div class="drawer" id="drawer"><div class="shade" data-close></div><nav>
   <button class="mi" id="uBtn" data-open="account" style="min-height:60px;gap:10px;margin-bottom:6px;border-bottom:1px solid var(--line);border-radius:10px 10px 0 0"><i class="ti ti-brand-google"></i>Iniciar sesión</button>
-  <button class="mi" data-open="steps" id="mSteps" style="display:none"><i class="ti tes"></i>Tesoritos y misiones<b id="mStepsN" style="margin-left:auto;color:var(--prl)"></b></button>
-  <button class="mi" data-open="ranking" id="mRk" style="display:none"><i class="ti ti-trophy"></i>Ranking</button>
-  <button class="mi" data-open="admin" id="mAdm" style="display:none"><i class="ti ti-shield-check"></i>Administración<b id="mAdmN" style="margin-left:auto;color:var(--acc)"></b></button>
-  <button class="mi" data-open="mine"><i class="ti ti-box"></i>Mis caches</button>
-  <button class="mi" data-open="guia"><i class="ti ti-map-pin-plus"></i>Guía: mi primer cache</button>
-  <button class="mi" data-open="public"><i class="ti ti-world"></i>Caches públicos</button>
-  <button class="mi" data-open="circles"><i class="ti ti-users-group"></i>Amigos, chat y grupos<b id="mChN" style="margin-left:auto;color:var(--acc)"></b></button>
-  <button class="mi" data-open="zone"><i class="ti ti-map-search"></i>Buscar por zona</button>
-  <button class="mi" data-open="diary"><i class="ti ti-notebook"></i>Diario de logs</button>
-  <button class="mi" data-open="premium"><i class="ti ti-crown prc"></i>Qué ofrece Premium</button>
-  <button class="mi" data-open="settings"><i class="ti ti-adjustments"></i>Ajustes</button>
-  <button class="mi pro" data-open="icon"><i class="ti ti-user-circle prc"></i>Icono personalizado<span class="tag prem"><i class="ti ti-crown"></i>PREMIUM</span></button>
-  <button class="mi" data-open="publish"><i class="ti ti-world-upload"></i>Publicar caches</button>
-  <button class="mi" data-open="feedback"><i class="ti ti-message-heart"></i>Comentarios al desarrollador</button>
-  <p class="hint" style="margin:auto 10px 0;padding-top:12px">VeoCofre · alfa 0.15 (22-12-2026)</p>
+  <!-- Cuenta arriba; el resto en grupos [data-mg]: solo uno abierto a la vez (menuGrp). Al abrir el ☰ sale abierto Geocaching -->
+  <button class="mi mg" data-mg="cta" aria-expanded="false" aria-controls="mg-cta"><i class="ti ti-user-circle"></i>Cuenta<i class="ti ti-chevron-down mgc"></i></button>
+  <div class="mgb" id="mg-cta" hidden>
+    <button class="mi" data-open="settings"><i class="ti ti-adjustments"></i>Ajustes</button>
+    <button class="mi" data-open="diary"><i class="ti ti-notebook"></i>Diario de logs</button>
+    <button class="mi pro" data-open="icon"><i class="ti ti-user-circle prc"></i>Icono personalizado<span class="tag prem"><i class="ti ti-crown"></i>PREMIUM</span></button>
+  </div>
+  <button class="mi mtp" data-open="steps" id="mSteps" style="display:none"><i class="ti tes"></i>Tesoritos y misiones<b id="mStepsN" style="margin-left:auto;color:var(--prl)"></b></button>
+  <button class="mi mg" data-mg="geo" aria-expanded="false" aria-controls="mg-geo"><i class="ti ti-map-2"></i>Geocaching<i class="ti ti-chevron-down mgc"></i></button>
+  <div class="mgb" id="mg-geo" hidden>
+    <button class="mi" data-open="mine"><i class="ti ti-box"></i>Mis caches</button>
+    <button class="mi" data-open="publish"><i class="ti ti-world-upload"></i>Publicar caches</button>
+    <hr>
+    <button class="mi" data-open="public"><i class="ti ti-world"></i>Caches públicos</button>
+    <button class="mi" data-open="zone"><i class="ti ti-map-search"></i>Buscar por zona</button>
+    <hr>
+    <button class="mi" data-open="guia"><i class="ti ti-map-pin-plus"></i>Guía: mi primer cache</button>
+  </div>
+  <button class="mi mg" data-mg="com" aria-expanded="false" aria-controls="mg-com"><i class="ti ti-users"></i>Comunidad<b id="mChG"></b><i class="ti ti-chevron-down mgc"></i></button>
+  <div class="mgb" id="mg-com" hidden>
+    <button class="mi" data-open="msgs"><i class="ti ti-message-circle"></i>Mensajes<b id="mChN" style="margin-left:auto;color:var(--acc)"></b></button>
+    <button class="mi" data-open="circles"><i class="ti ti-users-group"></i>Amigos y grupos</button>
+    <button class="mi" data-open="invite"><i class="ti ti-user-plus"></i>Invitar a un amigo</button>
+  </div>
+  <button class="mi mg" data-mg="rec" aria-expanded="false" aria-controls="mg-rec"><i class="ti ti-gift"></i>Recompensas<i class="ti ti-chevron-down mgc"></i></button>
+  <div class="mgb" id="mg-rec" hidden>
+    <button class="mi" data-open="ranking" id="mRk" style="display:none"><i class="ti ti-trophy"></i>Ranking</button>
+    <button class="mi" data-open="premium"><i class="ti ti-crown prc"></i>Qué ofrece Premium</button>
+  </div>
+  <button class="mi mg" data-mg="otr" aria-expanded="false" aria-controls="mg-otr"><i class="ti ti-dots-circle-horizontal"></i>Otros<i class="ti ti-chevron-down mgc"></i></button>
+  <div class="mgb" id="mg-otr" hidden>
+    <button class="mi" data-open="feedback"><i class="ti ti-message-heart"></i>Comentarios al desarrollador</button>
+    <button class="mi" data-open="tour"><i class="ti ti-help-circle"></i>Ver la guía de bienvenida</button>
+  </div>
+  <button class="mi mtp" data-open="admin" id="mAdm" style="display:none"><i class="ti ti-shield-check"></i>Administración<b id="mAdmN" style="margin-left:auto;color:var(--acc)"></b></button>
+  <p class="hint" style="margin:auto 10px 0;padding-top:12px">VeoCofre · alfa 0.16 (23-12-2026)</p>
 </nav></div>
 
 <div class="sheet" id="sheet"><div class="card" id="sheetC"></div></div>
@@ -322,6 +369,9 @@ const $=id=>document.getElementById(id);
 const toast=(t,ms)=>{const e=$('toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',ms||1700);if(/^(No se pudo|Error|Te faltan|Coordenada no válida|Esa copia no es)/.test(t))sfx('error')};
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+// Tesoritos, siempre como cantidad + diamante: gm(n) en HTML; en los avisos (solo texto), n+' 💎'
+const gm=n=>`<span class="gm">${n}<i role="img" aria-label="tesoritos"></i></span>`;
 
 // ---------- Ajustes ----------
 const cfg=Object.assign({thr:store.get('thr',25),baseOp:1,overOp:.85,trkColor:'#ff4f00',trkW:3,km:false,wake:false,trkShow:true,flt:{},icon:'arrow',iconColor:'#ff4f00',sound:true},store.get('cfg',{}));
@@ -559,20 +609,22 @@ const CATS=[
   s:[{t:'¿Cuesta encontrarlo?',v:['g','a','r']}]},
  {k:'pub',n:'Público',c:'#c2307a',i:'ti-users',o:[['kid','ti-mood-kid','Niños','Fácil y seguro para críos','#c2307a'],['fam','ti-users','Familia','Para ir todos juntos','#8544a8'],['adult','ti-user','Adultos','Acceso o búsqueda complicada','#3f566d']],
   s:[{t:'¿Para quién es?',v:['kid','fam','adult']}]},
- {k:'acc',n:'Acceso',c:'#8a5a00',i:'ti-route',o:[['acc:foot','ti-walk','Andando','Hay que andar un rato','#1e8e3e'],['acc:bike','ti-bike','En bici','Se llega pedaleando','#b36b00'],['acc:wheel','ti-wheelchair','Silla o carrito','Sin escalones ni baches','#2272b0'],['acc:car','ti-car','En coche','Se aparca al lado','#59616b'],['dog:yes','ti-dog','Con perro','Se puede ir con perro','#8d5a2b'],['dog:no','ti-paw-off','Sin perro','Mejor sin perro','#a3211b']],
-  s:[{t:'¿Cómo se llega?',v:['acc:foot','acc:bike','acc:wheel','acc:car'],m:1},{t:'¿Se puede ir con perro?',v:['dog:yes','dog:no'],opt:1}]}
+ {k:'acc',n:'Acceso',c:'#8a5a00',i:'ti-route',o:[['acc:foot','ti-walk','A pie','Hay que andar un rato','#1e8e3e'],['acc:bike','ti-bike','Bicicleta','Se llega pedaleando','#b36b00'],['acc:car','ti-car','Vehículo','Se aparca al lado','#59616b'],['acc:wheel','ti-wheelchair','Silla de ruedas','También carritos','#2272b0'],['acc:other','ti-kayak','Otro medio','Barca, caballo…','#8544a8'],
+   ['way:path','ti-trekking','Sendero','Estrecho, de monte','#3d7f2a'],['way:track','ti-trees','Camino','Ancho y de tierra','#8d5a2b'],['way:dirt','ti-tractor','Pista','Pasan vehículos','#b36b00'],['way:road','ti-road','Carretera','Asfalto o acera','#59616b'],['way:flat','ti-disabled-2','Accesible','Apto para silla de ruedas','#2272b0'],['way:climb','ti-mountain','Trepar o escalar','Hay que usar las manos','#a3211b'],
+   ['dog:yes','ti-dog','Con perro','Se puede ir con perro','#8d5a2b'],['dog:no','ti-paw-off','Sin perro','Mejor sin perro','#a3211b']],
+  s:[{t:'¿Cómo se llega?',v:['acc:foot','acc:bike','acc:car','acc:wheel','acc:other'],m:1},{t:'¿Por qué tipo de camino?',v:['way:path','way:track','way:dirt','way:road','way:flat','way:climb'],m:1,opt:1},{t:'¿Se puede ir con perro?',v:['dog:yes','dog:no'],opt:1}]}
 ];
 const BOOKS=['room','fullbook','ruinedbook'];
 // ¿Está marcada la opción v? / Marcar la opción v (en las preguntas de varias, quita si ya estaba)
 function hasOpt(a,k,v){const L=a.libreta||[],[p,x]=v.split(':');
-  return p==='size'?a.size===x:p==='dog'?a.dog===x:p==='acc'?(a.acc||[]).includes(x):k==='tes'&&v!=='full'&&v!=='empty'?(a.cont||[]).includes(v):k==='libreta'?v==='book'?L.some(y=>y!=='nobook'):L.includes(v):a[k]===v}
+  return p==='size'?a.size===x:p==='dog'?a.dog===x:p==='acc'||p==='way'?(a[p]||[]).includes(x):k==='tes'&&v!=='full'&&v!=='empty'?(a.cont||[]).includes(v):k==='libreta'?v==='book'?L.some(y=>y!=='nobook'):L.includes(v):a[k]===v}
 function setOpt(a,k,v){const[p,x]=v.split(':'),tog=(A,y)=>A.includes(y)?A.filter(z=>z!==y):A.concat(y);
-  if(p==='size')a.size=x;else if(p==='dog')a.dog=x;else if(p==='acc')a.acc=tog(a.acc||[],x);
+  if(p==='size')a.size=x;else if(p==='dog')a.dog=x;else if(p==='acc'||p==='way')a[p]=tog(a[p]||[],x);
   else if(k==='tes'){if(v!=='full'&&v!=='empty')a.cont=tog(a.cont||[],v);else{a.tes=v;if(v==='empty')a.cont=[]}}
   else if(k==='libreta'){const L=a.libreta||[];a.libreta=v==='nobook'?['nobook']:v==='book'?L.filter(y=>y!=='nobook'):L.filter(y=>y!=='nobook'&&!(BOOKS.includes(v)?BOOKS:['pen','nopen']).includes(y)).concat(v)}
   else a[k]=v}
 const OPTC={'ti-mood-sad':ESTC.sad,'ti-mood-empty':ESTC.meh,'ti-mood-smile':ESTC.happy,'ti-mood-kid':'#e84393','ti-users':'#9b59b6','ti-user':'#7f8fa6','ti-box':'#a0a4a8','ti-gift':'#f1c40f','ti-notebook':'#2e86de','ti-notebook-off':'#e67e22','ti-pencil':'#16a085','ti-book-off':'#c0392b','ti-dog':'#8d5a2b','ti-paw-off':'#7f8c8d','ti-ban':'#e74c3c','ti-pencil-off':'#7f8c8d','ti-circle-check':'#2ecc40','ti-droplet':'#3498db','ti-tool':'#e74c3c','ti-trash':'#c0392b'};
-CONT.forEach(x=>OPTC[x[1]]=OPTC[x[1]]||x[2]);Object.assign(OPTC,{'ti-walk':'#27ae60','ti-bike':'#f39c12','ti-wheelchair':'#3498db','ti-car':'#7f8fa6'});
+CONT.forEach(x=>OPTC[x[1]]=OPTC[x[1]]||x[2]);Object.assign(OPTC,{'ti-walk':'#27ae60','ti-bike':'#f39c12','ti-wheelchair':'#3498db','ti-car':'#7f8fa6','ti-kayak':'#9b59b6','ti-trekking':'#5fae45','ti-trees':'#b07a45','ti-tractor':'#f39c12','ti-road':'#95a5a6','ti-disabled-2':'#3498db','ti-mountain':'#e74c3c'});
 const optIcon=v=>v.startsWith('szl:')?`<span style="display:grid;place-items:center;min-width:28px;height:22px;padding:0 5px;border-radius:11px;background:#0b5a66;border:1.5px solid #fff;color:#fff;font:800 11px system-ui">${v.slice(4)}</span>`:v.startsWith('sz:')?`<span style="display:grid;place-items:center;width:22px;height:22px"><span style="width:${v.slice(3)}px;height:${v.slice(3)}px;background:#c98a3d;border:2px solid #f1c40f;border-radius:3px"></span></span>`:v.startsWith('bin:')?`<i class="ti ti-search" style="color:${v.slice(4)};font-size:22px"></i>`:v.startsWith('chest:')?chestSVG(v.slice(6),26):v.startsWith('dot:')?`<span class="dot" style="background:${v.slice(4)}"></span>`:`<i class="ti ${v}" style="color:${OPTC[v]||'inherit'};font-size:22px"></i>`;
 // Valoración completa: los 7 aspectos. El contenido y el perro se pueden saltar.
 // attrs.r = empezada con la rueda (0.15). Las completas de antes, sin r, siguen valiendo con sus 7 aspectos de entonces (sin Acceso)
@@ -603,7 +655,8 @@ function aggOf(pid){return pubAgg.get(pid)||{}}
 var DEMO=null; // cache ficticio del tour (id 'demo')
 const byId=id=>id==='demo'?DEMO:caches.find(c=>c.id===id)||pubList.find(c=>c.id===id);
 // Filtros guardados antes de la 0.15: acceso y perro tienen grupo propio y «Sin revisar» desaparece
-if(cfg.flt){const F=cfg.flt,ac=(F.pub||[]).filter(v=>v.includes(':'));if(ac.length){F.acc=(F.acc||[]).concat(ac);F.pub=F.pub.filter(v=>!v.includes(':'))}if(F.tes)F.tes=F.tes.filter(v=>v!=='closed')}
+if(cfg.flt){const F=cfg.flt,ac=(F.pub||[]).filter(v=>v.includes(':'));if(ac.length){F.acc=(F.acc||[]).concat(ac);F.pub=F.pub.filter(v=>!v.includes(':'))}if(F.tes)F.tes=F.tes.filter(v=>v!=='closed');
+  const dg=(F.acc||[]).filter(v=>v.startsWith('dog:'));if(dg.length){F.dog=(F.dog||[]).concat(dg);F.acc=F.acc.filter(v=>!v.startsWith('dog:'))}} // el perro tiene grupo propio (0.16)
 const idv=v=>/^\d+$/.test(v)?+v:v;
 const layer=L.layerGroup().addTo(map),zoneLayer=L.layerGroup().addTo(map);
 const MW=88,MC=44,MR=52;let selId=null;
@@ -629,8 +682,10 @@ function markerHTML(c,own){
     if(k.k==='estado'&&v)h+=badge(j,ti({sad:'ti-mood-sad',meh:'ti-mood-empty',happy:'ti-mood-smile'}[v]),ESTC[v]);
     if(k.k==='dif'&&v)h+=badge(j,ti('ti-search'),{g:'#2ecc40',a:'#f5a623',r:'#e74c3c'}[v]);
     if(k.k==='pub'&&v)h+=badge(j,ti({kid:'ti-mood-kid',fam:'ti-users',adult:'ti-user'}[v]),{kid:'#e84393',fam:'#9b59b6',adult:'#34495e'}[v]);
-    if(k.k==='acc'&&((v&&v.length)||a.dog)){const A={foot:['ti-walk','#1e8e3e'],bike:['ti-bike','#b36b00'],wheel:['ti-wheelchair','#2272b0'],car:['ti-car','#59616b']},D=a.dog==='yes'?['ti-dog','#8d5a2b']:['ti-paw-off','#555'],f=A[(v||[])[0]]||D;
-      h+=badge(j,ti(f[0])+(v&&v.length>1?`<b class="plus">+${v.length-1}</b>`:'')+(a.dog&&f!==D?`<b class="plus tl" style="background:${D[1]}"><i class="ti ${D[0]}" style="font-size:15px"></i></b>`:''),f[1])}
+    if(k.k==='acc'&&((v&&v.length)||(a.way||[]).length||a.dog)){ // el medio que estés filtrando (o el primero) en grande; trepar manda sobre el perro, y el perro sobre el camino
+      const O=x=>{const o=k.o.find(y=>y[0]===x);return o&&[o[1],o[4]]},F=prem()&&(cfg.flt||{}).acc||[],V=(v||[]).map(x=>'acc:'+x).sort((x,y)=>F.includes(y)-F.includes(x)),W=(a.way||[]).map(x=>'way:'+x),
+        T=[W.includes('way:climb')?'way:climb':'',a.dog?'dog:'+a.dog:'',W[0]].filter(Boolean),f=O(V[0]||T[0]),t=O(V[0]?T[0]:T[1]),m=V.length===2&&O(V[1]);
+      if(f)h+=badge(j,ti(f[0])+(m?`<b class="plus" style="background:${m[1]}"><i class="ti ${m[0]}" style="font-size:15px"></i></b>`:V.length>2?`<b class="plus">+${V.length-1}</b>`:'')+(t?`<b class="plus tl" style="background:${t[1]}"><i class="ti ${t[0]}" style="font-size:15px"></i></b>`:''),f[1])}
     if(k.k==='tes'&&(v||a.size)){const L0={micro:'XS',small:'S',regular:'M',large:'L',xl:'XL'}[a.size],bug=v!=='empty'&&(a.cont||[]).includes('bug'); // el trackable se destaca siempre
       h+=badge(j,chestSVG(v||'closed',29,1)+(L0?`<b class="plus" style="background:#0b5a66">${L0}</b>`:'')+(bug?'<b class="plus tl" style="background:#1f8a4c"><i class="ti ti-tag" style="font-size:15px"></i></b>':''),TCOL)}
     if(k.k==='libreta'&&v&&v.length){const o=v.includes('nobook')?['ti-ban','#7f1d1d']:v.includes('ruinedbook')?['ti-book-off','#c0392b']:v.includes('fullbook')?['ti-notebook-off','#c2560c']:v.includes('room')?['ti-notebook','#2e86de']:['ti-pencil','#16a085'];
@@ -638,7 +693,7 @@ function markerHTML(c,own){
     if(k.k==='dan'&&v)h+=badge(j,ti({ok:'ti-check',wet:'ti-droplet',broken:'ti-tool',ruined:'ti-trash'}[v]),v==='ok'?'#1e8e3e':v==='wet'?'#2980b9':'#c0392b');
   });
   const st=sitC(c),stb=st&&st.k==='mant'?'<b class="stb" style="background:#e67e22"><i class="ti ti-tool"></i></b>':'',hv=own&&halfVal(own)?`<b class="stb hv">${CATS.length-missing(own).length}/${CATS.length}</b>`:'';
-  return `<div class="cm${isOpen(c.id)?' on':''}"><div class="b" style="background:${bg}"><i class="ti ${sitIco(c)||(found?'ti-check':c.src==='pubx'?pubIco(c):'ti-box')}"></i>${stb}${hv}</div>${h}</div>`;
+  return `<div class="cm${isOpen(c.id)?c.id==='demo'?' on foc':' on':''}"><div class="b" style="background:${bg}"><i class="ti ${sitIco(c)||(found?'ti-check':c.src==='pubx'?pubIco(c):'ti-box')}"></i>${stb}${hv}</div>${h}</div>`;
 }
 const DIANA='<svg width="30" height="30" viewBox="0 0 30 30"><circle cx="15" cy="15" r="13" fill="#fff" stroke="#2a55e5" stroke-width="3"/><circle cx="15" cy="15" r="8" fill="#2a55e5"/><circle cx="15" cy="15" r="3.5" fill="#fff"/></svg>';
 var MK=new Map(); // marcador de cada cache (para el pulso)
@@ -654,22 +709,33 @@ function drawCaches(){
   });
   saveC();updNav();fltUI();focUpd();
 }
-// Cache en primer plano: el tocado o, si hay FOC_N o menos en pantalla, el más centrado. Solo ese enseña sus valoraciones alrededor
-const FOC_N=4;let focK=null;
-function focUpd(){
-  const w=innerWidth,top=96,bot=innerHeight-80,V=[];MK.forEach((m,id)=>{const p=map.latLngToContainerPoint(m.getLatLng());if(p.x>0&&p.x<w&&p.y>top&&p.y<bot)V.push([id,Math.hypot(p.x-w/2,p.y-(top+bot)/2)])});
-  const k=V.some(v=>v[0]===selId)?selId:V.length&&V.length<=FOC_N?V.reduce((a,b)=>b[1]<a[1]?b:a)[0]:null;
-  MK.forEach((m,id)=>{const e=m.getElement()&&m.getElement().querySelector('.cm');if(!e)return;const on=id===k;e.classList.toggle('foc',on);if(on&&k!==focK)e.classList.add('dep');else if(!on)e.classList.remove('dep');m.setZIndexOffset(on?1000:0)});
+// Cache en primer plano: el tocado o, si hay FOC_N o menos en pantalla, el más centrado. Solo ese enseña sus valoraciones alrededor,
+// y se repliegan si alguna taparía otro cache. zs = escala del zoom que viene (durante la animación solo se repliega, no se despliega)
+const FOC_N=4;let focK=null,focT=0;
+function focHit(k,pts,e,zs){
+  const o=pts.get(k),half=farZ?15:18,gap=18+(focK===k?3:9),S=[...e.querySelectorAll('.s')].map(x=>[parseFloat(x.style.left)-MC+18,parseFloat(x.style.top)-MC+18]); // más margen para volver a abrirse: así no parpadea
+  for(const[id,p]of pts){if(id===k)continue;const x=(p.x-o.x)*zs,y=(p.y-o.y)*zs;if(Math.abs(x)<120&&Math.abs(y)<120&&S.some(q=>Math.hypot(Math.max(0,Math.abs(x-q[0])-half),Math.max(0,Math.abs(y-q[1])-half))<gap))return true}
+  return false}
+const cmEl=m=>m&&m.getElement()&&m.getElement().querySelector('.cm');
+function focUpd(zs){
+  const w=innerWidth,top=96,bot=innerHeight-80,V=[],P=new Map();MK.forEach((m,id)=>{const p=map.latLngToContainerPoint(m.getLatLng());P.set(id,p);if(p.x>0&&p.x<w&&p.y>top&&p.y<bot)V.push([id,Math.hypot(p.x-w/2,p.y-(top+bot)/2)])});
+  let k=V.some(v=>v[0]===selId)?selId:V.length&&V.length<=FOC_N?V.reduce((a,b)=>b[1]<a[1]?b:a)[0]:null;
+  if(zs){if(focK==null||!cmEl(MK.get(focK))||!focHit(focK,P,cmEl(MK.get(focK)),zs))return;k=null}
+  else if(k!=null&&(!cmEl(MK.get(k))||focHit(k,P,cmEl(MK.get(k)),1)))k=null;
+  MK.forEach((m,id)=>{const e=cmEl(m);if(!e)return;const on=id===k,was=e.classList.contains('foc');e.classList.toggle('foc',on);if(on)e.classList.remove('fold');if(on&&k!==focK)e.classList.add('dep');else if(!on)e.classList.remove('dep');
+    if(was&&!on&&!calm()){e.classList.add('fold');setTimeout(()=>e.classList.remove('fold'),220)}m.setZIndexOffset(on?1000:0)});
   focK=k;
 }
-map.on('moveend resize',focUpd);
+map.on('moveend resize',()=>focUpd());map.on('zoom',()=>{if(!focT)focT=requestAnimationFrame(()=>{focT=0;focUpd()})});map.on('zoomanim',e=>{if(e.zoom<map.getZoom())focUpd(map.getZoomScale(e.zoom))});
 
 // ---------- Rueda de valorar (desde la ficha) ----------
 // rP = aspecto que está abajo, en grande (sube siempre: así la rueda gira en el sentido del reloj). rFirst = primera vez: se saltan los ya contestados
-let rId=null,rCat=null,rStep=0,rBook=false,rP=0,rDone=new Set(),rFirst=true,rTouch=false,rTok=0,rBusy=false;
-const RS=360/CATS.length,rR=()=>innerHeight<620?78:90,calm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
+let rId=null,rCat=null,rStep=0,rBook=false,rP=0,rDone=new Set(),rFirst=true,rTouch=false,rTok=0,rBusy=false,rD=null,rDirty=false;
+// rD = respuestas del aspecto que se está contestando. Pasan a la valoración al terminarlo; hasta entonces no se toca lo que había
+const RKEY={tes:['tes','size','cont'],acc:['acc','way','dog']},rLand=()=>innerWidth>innerHeight&&innerHeight<500;
+const RS=360/CATS.length,rR=()=>innerHeight<500&&innerWidth<innerHeight?64:innerHeight<700?78:90,calm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
 const rIsDone=j=>rFirst?isVal(byId(rId).attrs,CATS[j]):rDone.has(j);
-const rSteps=()=>{const a=byId(rId).attrs;return CATS[rCat].s.filter(s=>!s.si||s.si(a,rBook))};
+const rSteps=()=>{const a=rD;return CATS[rCat].s.filter(s=>!s.si||s.si(a,rBook))};
 function radialState(){
   const c=byId(rId);if(!c)return;const R0=$('radial');
   R0.querySelectorAll('.rb').forEach((b,j)=>{const d=rIsDone(j);b.classList.toggle('done',d);b.classList.toggle('sel',j===rCat);b.setAttribute('aria-label',CATS[j].n+(d?' (hecho)':' (sin contestar)'))});
@@ -681,9 +747,7 @@ function rPlace(){$('radial').querySelectorAll('.rb').forEach((b,j)=>rPos(b,90+(
 function openRadial(id){
   const c=byId(id),R0=$('radial'),tok=++rTok;rId=id;rCat=null;rStep=0;rDone=new Set();rTouch=false;rBusy=true;rFirst=!fullVal(c.attrs);
   $('ropt').classList.remove('show');document.body.classList.add('rating');
-  let p=map.latLngToContainerPoint([c.lat,c.lng]);const want=Math.max(rR()+48+(parseFloat(getComputedStyle(document.querySelector('.top')).paddingTop)||8),innerHeight*.2); // deja sitio a la muesca del móvil
-  if(Math.abs(p.y-want)>15||Math.abs(p.x-innerWidth/2)>15){map.panBy([p.x-innerWidth/2,p.y-want],{animate:false});p=map.latLngToContainerPoint([c.lat,c.lng])}
-  rMove(p);R0.style.setProperty('--rr',rR()*2+'px');
+  rCenter();R0.style.setProperty('--rr',rR()*2+'px');
   R0.innerHTML='<span class="rsh"></span><span class="rw"></span>'+CATS.map((k,j)=>`<button class="rb" data-j="${j}" style="--f:${k.c}">${k.i.startsWith('chest:')?chestSVG(k.i.slice(6),32,1):`<i class="ti ${k.i}"></i>`}<small>${SHORT[k.k]}</small></button>`).join('')+'<span class="rc"></span>';
   const first=Math.max(0,CATS.findIndex((k,j)=>!rIsDone(j)));rP=first;radialState();R0.classList.add('show');R0.classList.remove('ready');
   if(navigator.vibrate)navigator.vibrate(15);sfx('tic');
@@ -697,39 +761,52 @@ function openRadial(id){
     if(x<1)requestAnimationFrame(f);else{B.forEach(b=>b.style.opacity='');end()}};
   requestAnimationFrame(f);
 }
-function rMove(p){const R0=$('radial');R0.style.left=p.x+'px';R0.style.top=p.y+'px';R0.style.setProperty('--cx',p.x+'px');R0.style.setProperty('--cy',p.y+'px');$('ropt').style.top=p.y+rR()+50+'px'}
+// Sube el cache (y con él la rueda) a su sitio: arriba y centrado, o a la izquierda con el móvil tumbado
+function rCenter(){
+  const c=byId(rId);if(!c)return;const land=rLand(),mu=parseFloat(getComputedStyle(document.querySelector('.top')).paddingTop)||8, // mu: sitio para la muesca del móvil
+    x=land?rR()+74:innerWidth/2,y=land?innerHeight/2-8:rR()+34+mu;let p=map.latLngToContainerPoint([c.lat,c.lng]);
+  if(Math.abs(p.y-y)>3||Math.abs(p.x-x)>3){map.panBy([p.x-x,p.y-y],{animate:false});p=map.latLngToContainerPoint([c.lat,c.lng])}
+  rMove(p)}
+function rMove(p){const R0=$('radial'),O=$('ropt').style,land=rLand();R0.style.left=p.x+'px';R0.style.top=p.y+'px';R0.style.setProperty('--cx',p.x+'px');R0.style.setProperty('--cy',p.y+'px');O.left=land?p.x+rR()+62+'px':'';O.top=land?'10px':p.y+rR()+50+'px'}
+// Compacta las respuestas, nivel a nivel, hasta que todas se ven sin desplazar
+function rFit(){const O=$('ropt'),B=$('roptB');for(let i=0;i<5;i++){O.dataset.fit=i;if(B.dataset.c==='5'&&[...B.children].some(b=>b.scrollWidth>b.clientWidth+1&&!b.classList.contains('on')))B.dataset.c=3;if(O.scrollHeight<=O.clientHeight+1)break}}
+// Pasa a la valoración lo contestado del aspecto actual, si está completo
+function rSave(){
+  if(rCat==null||!rDirty||!isVal(rD,CATS[rCat]))return;const a=byId(rId).attrs,k=CATS[rCat].k;rDirty=false;if(!fullVal(a))a.r=1; // a partir de aquí cuenta con las reglas de la rueda
+  (RKEY[k]||[k]).forEach(x=>{if(hasVal(rD[x]))a[x]=rD[x];else if(Array.isArray(a[x]))a[x]=[];else if(x!=='size')delete a[x]});rDone.add(rCat);rTouch=true;
+  rId==='demo'?demoDraw():drawCaches()}
 function closeRadial(){
+  if(rId!=null&&byId(rId))rSave();
   const c=rId!=null&&rId!=='demo'&&rTouch?byId(rId):null;rTok++;rBusy=false;
   if(c&&halfVal(c.attrs))toast(`Valoración a medias. Falta: ${missTxt(c.attrs)}. ${c.pub?'No se publica hasta completar los '+CATS.length:'Complétala cuando quieras'}`,4000);
   rId=null;rCat=null;$('radial').classList.remove('show','ready');$('ropt').classList.remove('show');document.body.classList.remove('rating')}
 // Pone el aspecto j abajo y en grande (la rueda gira) y muestra su primera pregunta
 function pickCat(j){
-  const n=CATS.length;rP+=((j-rP)%n+n)%n;rCat=j;rStep=0;rBook=hasOpt(byId(rId).attrs,'libreta','book');radialState();rPlace();rAsk()}
+  const n=CATS.length;if(j!==rCat){rSave();rDirty=false;rD=Object.assign({libreta:[],cont:[],acc:[],way:[]},rIsDone(j)?JSON.parse(JSON.stringify(byId(rId).attrs)):{})} // sin contestar en esta vuelta: nada preseleccionado
+  rP+=((j-rP)%n+n)%n;rCat=j;rStep=0;rBook=hasOpt(rD,'libreta','book');radialState();rPlace();rAsk()}
 const rIcon=ic=>ic.startsWith('szl:')?`<b>${ic.slice(4)}</b>`:ic.startsWith('chest:')?chestSVG(ic.slice(6),44,1):`<i class="ti ${ic.startsWith('bin:')?'ti-search':ic}"></i>`;
 function rAsk(quiet){
-  const k=CATS[rCat],S=rSteps(),s=S[rStep],a=byId(rId).attrs,O=$('ropt'),any=s.v.some(v=>hasOpt(a,k.k,v)),n=s.v.length;
+  const k=CATS[rCat],S=rSteps(),s=S[rStep],a=rD,O=$('ropt'),any=s.v.some(v=>hasOpt(a,k.k,v)),n=s.v.length;
   O.style.setProperty('--qc',k.c);$('roptT').innerHTML=s.t+(s.m?' <small>Puedes marcar varias</small>':'');$('roptBk').style.visibility=rStep?'':'hidden';
-  const B=$('roptB');B.dataset.c=n===5?5:n%3?2:3;B.classList.toggle('quiet',!!quiet);
+  const B=$('roptB');B.dataset.c=k.k==='tes'&&n===5?5:n%3&&n!==5?2:3;B.classList.toggle('quiet',!!quiet);
   B.innerHTML=s.v.map((v,i)=>{const o=k.o.find(x=>x[0]===v),on=v==='book'?hasOpt(a,k.k,v)||rBook:hasOpt(a,k.k,v);return `<button data-v="${v}" class="${on?'on':''}" aria-pressed="${on}" style="--oc:${o[4]};--d:${i*55}ms">${rIcon(o[1])}<span>${o[2]}</span><small>${o[3]}</small></button>`}).join('')
     +(s.m||s.opt?`<button data-next class="rnx"${s.m&&!s.opt&&!any?' disabled':''}>${any?'<i class="ti ti-check"></i>Listo':s.opt?'No lo sé':'Elige al menos una'}</button>`:'');
-  O.classList.add('show');if(!quiet)O.scrollTop=0;
+  O.classList.add('show');rFit();if(!quiet)O.scrollTop=0;
 }
 // Contestada la pregunta: la siguiente del mismo aspecto o, si no quedan, el siguiente aspecto sin contestar
 function rNext(){
   if(rStep+1<rSteps().length){rStep++;rAsk();return}
-  rDone.add(rCat);const n=CATS.length;let j=-1;for(let i=1;i<=n;i++)if(!rIsDone((rCat+i)%n)){j=(rCat+i)%n;break}
+  rSave();if(isVal(rD,CATS[rCat]))rDone.add(rCat);const n=CATS.length;let j=-1;for(let i=1;i<=n;i++)if(!rIsDone((rCat+i)%n)){j=(rCat+i)%n;break}
   if(j>=0){sfx('turn');pickCat(j);return}
   // Terminada: todo en gris y la rueda se recoge
   const c=byId(rId),id=rId,tok=rTok;rCat=null;radialState();rPlace();$('ropt').classList.remove('show');rBusy=true;sfx('done');
   setTimeout(()=>{if(tok!==rTok)return;rTouch=false;closeRadial();if(id==='demo')return;selId=id;focK=null;drawCaches();
-    toast((rFirst?'¡Valoración completa!':'¡Valoración actualizada!')+(c.pub?' Se publica para la comunidad':''),2600)},calm()?300:900);
+    rateDone(c,rFirst)},calm()?300:900);
 }
 function rChoose(v){
-  if(rBusy||rId==null||rCat==null)return;const k=CATS[rCat],s=rSteps()[rStep],c=byId(rId),a=c.attrs;
-  if(!fullVal(a))a.r=1; // a partir de aquí cuenta con las reglas de la rueda
+  if(rBusy||rId==null||rCat==null)return;const k=CATS[rCat],s=rSteps()[rStep];
   if(v==='book')rBook=true;if(v==='nobook')rBook=false;
-  setOpt(a,k.k,v);sfx('tic');rTouch=true;
-  const id=rId;id==='demo'?demoDraw():drawCaches();rAsk(true);
+  setOpt(rD,k.k,v);sfx('tic');rDirty=true;rAsk(true);
   if(s.m)return;
   const tok=rTok;rBusy=true;setTimeout(()=>{if(tok!==rTok)return;rBusy=false;rNext()},320); // un momento para ver lo elegido
 }
@@ -737,18 +814,22 @@ $('radial').onclick=e=>{const b=e.target.closest('.rb');if(b&&!rBusy){sfx('turn'
 $('gpxFile').onchange=importGPX;
 $('roptX').onclick=()=>closeRadial();
 $('roptBk').onclick=()=>{if(!rBusy&&rStep){rStep--;rAsk()}};
-$('roptB').onclick=e=>{const b=e.target.closest('button');if(!b||rBusy)return;if(b.hasAttribute('data-next')){if(!b.disabled){if(!rSteps()[rStep].v.some(v=>hasOpt(byId(rId).attrs,CATS[rCat].k,v)))rTouch=true;rNext()}}else rChoose(b.dataset.v)};
+$('roptB').onclick=e=>{const b=e.target.closest('button');if(!b||rBusy)return;if(b.hasAttribute('data-next')){if(!b.disabled)rNext()}else rChoose(b.dataset.v)};
 let lastMv=0;map.on('click',()=>{if(Date.now()-lastMv>600&&!rBusy)closeRadial()}); // un arrastre corto no cuenta como toque
 map.on('move zoom',()=>{lastMv=Date.now();if(rId==null)return;const c=byId(rId);if(c)rMove(map.latLngToContainerPoint([c.lat,c.lng]))});
+map.on('resize',()=>{if(rId==null)return;$('radial').style.setProperty('--rr',rR()*2+'px');rCenter();if(rCat!=null&&!rBusy){rPlace();rFit()}}); // girar el móvil o esconderse la barra del navegador
 
 // ---------- Hojas (menú, ficha, formularios) ----------
 const sheet=$('sheet'),SC=$('sheetC');
 function openSheet(html){SC.innerHTML=html;sheet.classList.add('show');SC.scrollTop=0}
 function closeSheet(){sheet.classList.remove('show')}
 sheet.onclick=e=>{if(e.target===sheet)closeSheet()};
-$('bMenu').onclick=()=>{$('drawer').classList.add('show');rollSteps()};
-$('drawer').onclick=e=>{const o=e.target.closest('[data-open]');if(e.target.hasAttribute('data-close')||o)$('drawer').classList.remove('show');if(o)VIEWS[o.dataset.open]()};
-$('bNew').onclick=()=>VIEWS.new();
+// Panel de arriba: siempre empieza desplegado; la flecha lo pliega y los botones suben (body.topmin → --tp)
+$('bTop').onclick=()=>{const m=document.body.classList.toggle('topmin'),b=$('bTop');b.setAttribute('aria-expanded',!m);b.setAttribute('aria-label',(m?'Mostrar':'Ocultar')+' coordenadas y distancias')};
+// Grupos del ☰: abrir uno cierra los demás; sin argumento, se cierran todos
+function menuGrp(k){$('drawer').querySelectorAll('[data-mg]').forEach(b=>{const on=b.dataset.mg===k&&b.getAttribute('aria-expanded')!=='true',L=b.nextElementSibling;b.setAttribute('aria-expanded',on);L.hidden=!on;if(on)L.scrollIntoView({block:'nearest'})})}
+$('bMenu').onclick=()=>{menuGrp();menuGrp('geo');$('drawer').classList.add('show');$('drawer').querySelector('nav').scrollTop=0;rollSteps()};
+$('drawer').onclick=e=>{const g=e.target.closest('[data-mg]');if(g)return menuGrp(g.dataset.mg);const o=e.target.closest('[data-open]');if(e.target.hasAttribute('data-close')||o)$('drawer').classList.remove('show');if(o)VIEWS[o.dataset.open]()};
 $('bMine').onclick=()=>VIEWS.mine();
 const head=(ic,t)=>`<h2><i class="ti ${ic}"></i>${t}<button data-x style="margin-left:auto;flex:0 0 auto;min-height:40px" aria-label="Cerrar"><i class="ti ti-x"></i></button></h2>`;
 const VIEWS={
@@ -756,10 +837,10 @@ const VIEWS={
     const row=c=>miniIco(c)+`<span>${esc(c.name)}<br><small class="hint">${esc(fmt(c.lat,c.lng))}${cur?' · '+fmtD(dist(cur.lat,cur.lng,c.lat,c.lng)):''}${c.seen?' · encontrado':''}${c.pub?isPriv(c.pub)?' · <i class="ti ti-lock"></i> privado':' · <i class="ti ti-world"></i> público':''}</small></span>`;
     const one=c=>sel?`<label><input type="checkbox" data-ck="${c.id}">${row(c)}</label>`:`<div>${row(c)}<button data-go="${c.id}"><i class="ti ti-navigation"></i></button><button data-show="${c.id}"><i class="ti ti-pencil"></i></button></div>`;
     const G=[['Sin publicar',caches.filter(c=>!c.pub)],['Publicados por ti',caches.filter(c=>c.pub&&c.pubOwn)],['De otras personas',caches.filter(c=>c.pub&&!c.pubOwn)]],p1=user&&LED&&typeof pubFirst==='function'?!pubFirst():caches.some(c=>c.pubOwn&&c.pub&&!isPriv(c.pub));
-    const promo=`<div class="pfix" style="display:block;padding:10px"><p style="margin:0 0 8px">Publica tus caches y consigue tesoritos: ${p1?`hasta <b>+${EARN.pub}</b> por cada uno`:`hasta <b>+${EARN.pub1}</b> por el primero y <b>+${EARN.pub}</b> por los siguientes`}. Con fotos, pista y valoración ganas más.</p><button data-view="publish" class="on" style="width:100%"><i class="ti ti-world-upload"></i>Publicar</button></div>`;
-    const list=caches.length?G.map(([t,l],i)=>l.length?`<h3>${t} (${l.length})</h3>${!i&&!sel?promo:''}${l.map(one).join('')}`:'').join(''):'<p class="hint">Aún no tienes caches. Añade uno con Nuevo.</p>';
+    const promo=`<div class="pfix" style="display:block;padding:10px"><p style="margin:0 0 8px">Publica tus caches y consigue tesoritos: ${p1?`hasta ${gm(EARN.pub)} por cada uno`:`hasta ${gm(EARN.pub1)} por el primero y ${gm(EARN.pub)} por los siguientes`}. Con fotos, pista y valoración ganas más.</p><button data-view="publish" class="on" style="width:100%"><i class="ti ti-world-upload"></i>Publicar</button></div>`;
+    const list=caches.length?G.map(([t,l],i)=>l.length?`<h3>${t} (${l.length})</h3>${!i&&!sel?promo:''}${l.map(one).join('')}`:'').join(''):'<p class="hint">Aún no tienes caches. Crea el primero con Nuevo cache.</p>';
     const top=sel?`<div class="row" style="margin-bottom:8px"><button id="sAll"><i class="ti ti-checks"></i>Todos</button>${fltOn()?'<button id="sFlt"><i class="ti ti-filter"></i>Los del filtro</button>':''}<button data-view="mine"><i class="ti ti-x"></i>Terminar</button></div><p class="hint">Marca los caches y elige qué hacer con ellos.</p>`
-      :`${caches.length?'<div class="row" style="margin-bottom:8px"><button data-view="sel"><i class="ti ti-list-check"></i>Seleccionar</button></div>':''}<p class="hint">Toca uno para ver su ficha. En el mapa: un toque abre la ficha, y desde ella puedes valorarlo (si lo creaste tú o has estado a menos de 50 m en los últimos 3 días).</p>`;
+      :`<div class="row" style="margin-bottom:8px"><button data-view="new" class="on"><i class="ti ti-square-plus"></i>Nuevo cache</button><button data-view="import"><i class="ti ti-file-import"></i>Importar GPX</button>${caches.length?'<button data-view="sel"><i class="ti ti-list-check"></i>Seleccionar</button>':''}</div><p class="hint">Toca uno para ver su ficha. En el mapa: un toque abre la ficha, y desde ella puedes valorarlo (si lo creaste tú o has estado a menos de 50 m en los últimos 3 días).</p>`;
     openSheet(head('ti-box','Mis caches')+top+`<div class="list">${list}</div>`+(sel?`<div class="selBar row"><button id="sDel"></button><button id="sPub"><i class="ti ti-world-upload"></i>Publicar</button></div>`:''));
     if(!sel)return;
     const cks=()=>[...SC.querySelectorAll('[data-ck]')],ids=()=>cks().filter(x=>x.checked).map(x=>+x.dataset.ck),d=$('sDel');
@@ -827,6 +908,7 @@ const VIEWS={
     <div class="sw"><span>Sonidos de la app (botones, guía, acercarte a un cache, tesoritos)</span><input type="checkbox" id="sSnd" ${cfg.sound!==false?'checked':''}></div>
     <h3><i class="ti ti-bell"></i>Avisos</h3>
     <div class="sw"><span>Avisarme cuando alguien visite mis caches (al abrir la app)</span><input type="checkbox" id="sVis" ${cfg.vis?'checked':''}></div>
+    <div class="sw"><span>Avisos en el móvil o el navegador cuando te escriban o te compartan algo (con VeoCofre abierta, aunque estés en otra app)</span><input type="checkbox" id="sMsg" ${nfOn()?'checked':''}></div>
     <h3><i class="ti ti-map-2"></i>Mapa</h3>
     <label>Opacidad del mapa base: <b id="vBo">${Math.round(cfg.baseOp*100)}%</b></label><input type="range" id="sBo" min="20" max="100" value="${cfg.baseOp*100}">
     <label>Opacidad de capas encima (rutas, topo…): <b id="vOo">${Math.round(cfg.overOp*100)}%</b></label><input type="range" id="sOo" min="10" max="100" value="${cfg.overOp*100}">
@@ -855,6 +937,7 @@ const VIEWS={
     bind('sThr',t=>{cfg.thr=+t.value;$('vThr').textContent=t.value});
     $('sSnd').onchange=e=>{cfg.sound=e.target.checked;saveCfg();if(cfg.sound)sfx('tic')};
     $('sVis').onchange=e=>setVis(e.target.checked);
+    $('sMsg').onchange=async e=>{const c=e.target;if(c.checked)c.checked=await nfAsk();else{cfg.msg=false;saveCfg()}};
     $('sKm').onchange=e=>{cfg.km=e.target.checked;saveCfg();setKmLabel()};
     $('sWake').onchange=e=>{cfg.wake=e.target.checked;saveCfg();wake()};
     $('sTour').onclick=()=>{closeSheet();tour()};
@@ -945,7 +1028,7 @@ function showCache(id){
     ${halfVal(a)?`<div class="pfix"><b><i class="ti ti-progress" style="color:var(--acc)"></i> Valoración a medias · ${CATS.length-missing(a).length}/${CATS.length}</b><p class="hint" style="margin:4px 0 0">Falta: ${missTxt(a)}.${c.pub?' La comunidad no la verá hasta que esté completa.':''}</p></div>`:''}
     <div class="row">${seenBtn(c)}<button data-go="${c.id}"><i class="ti ti-navigation"></i>Ir</button>${rateBtn(c)}</div>
     <button id="cMove" style="width:100%;margin-top:8px"><span class="dnw">${DIANA}</span>Recolocar en el mapa</button>
-    ${c.pub?`<p class="hint" style="margin-top:10px"><i class="ti ti-world" style="color:var(--acc)"></i> ${c.pubOwn?'Lo publicaste tú. Lo ve '+esc(visTxt(c.pub))+'.':isPriv(c.pub)?'Es un cache privado. Lo ve '+esc(visTxt(c.pub))+', y también tu valoración y tus logs.':'Es un cache público: tu valoración y tus logs los ve la comunidad.'}</p>${c.pubOwn&&isPriv(c.pub)&&CIR[gidOf(c.pub)]?.kind==='cache'?codeBox(gidOf(c.pub)):''}${tempHTML(c.pub,!!c.pubOwn)}<button data-share="${c.pub}" style="width:100%"><i class="ti ti-share"></i>Compartir con un amigo</button>${sitHTML(c.pub,!!c.pubOwn)}<div id="mtBox"></div>${commHTML(c.pub)}`:`<button data-pub="${c.id}" style="width:100%;margin-top:8px"><i class="ti ti-world-upload"></i>Publicar en VeoCofre<span class="tag prem" style="margin:0 0 0 4px;font-size:14px;padding:2px 8px">hasta +${pubPrize(c)} <i class="ti tes" style="font-size:17px;width:1.15em"></i></span></button>`}
+    ${c.pub?`<p class="hint" style="margin-top:10px"><i class="ti ti-world" style="color:var(--acc)"></i> ${c.pubOwn?'Lo publicaste tú. Lo ve '+esc(visTxt(c.pub))+'.':isPriv(c.pub)?'Es un cache privado. Lo ve '+esc(visTxt(c.pub))+', y también tu valoración y tus logs.':'Es un cache público: tu valoración y tus logs los ve la comunidad.'}</p>${c.pubOwn&&isPriv(c.pub)&&CIR[gidOf(c.pub)]?.kind==='cache'?codeBox(gidOf(c.pub)):''}${tempHTML(c.pub,!!c.pubOwn)}<button data-share="${c.pub}" style="width:100%"><i class="ti ti-share"></i>Compartir con un amigo</button>${sitHTML(c.pub,!!c.pubOwn)}<div id="mtBox"></div>${commHTML(c.pub)}`:`<button data-pub="${c.id}" style="width:100%;margin-top:8px"><i class="ti ti-world-upload"></i>Publicar en VeoCofre<span class="tag prem" style="margin:0 0 0 4px;font-size:14px;padding:2px 8px">hasta ${gm(pubPrize(c))}</span></button>`}
     ${c.fix&&!prem()?`<div class="pfix pr"><p class="hint" style="margin:0 0 8px">Tiene una recolocación guardada. Ver la diana es <span class="tag prem"><i class="ti ti-crown"></i>PREMIUM</span></p><button id="cOrig" style="width:100%"><i class="ti ti-trash"></i>Quitar recolocación</button></div>`:''}${c.fix&&prem()?`<div class="pfix pr"><b><i class="ti ti-target-arrow prc"></i> Pista de precisión</b> <span class="tag prem"><i class="ti ti-crown"></i>PREMIUM</span><p class="hint">La diana marca dónde está de verdad: a ${fmtD(dist(c.lat,c.lng,c.fix.lat,c.fix.lng))} de la coordenada publicada${(c.fixes||[]).length>1?', media de '+c.fixes.length+' recolocaciones':''}. Se navega hacia la diana.</p><button id="cOrig" style="width:100%"><i class="ti ti-trash"></i>Quitar recolocación</button></div>`:''}
     ${c.hint?`<h3>Pista</h3><button id="cHint" style="width:100%"><i class="ti ti-eye"></i>Ver pista</button><p id="cHintT" class="hint" style="display:none">${esc(c.hint)}</p>`:''}
     <h3>Editar</h3>
@@ -986,7 +1069,7 @@ const vref=pid=>{const g=gidOf(pid);return g?FB.s.doc(FB.db,'groups',g,'pv',pid.
 // caches/{id}/visits/{uid}: uid, alias, attrs, fix, logs [{day,type,text}], seen, day (la valoración de cada persona; también la del dueño). Nunca nombre real ni hora.
 // profiles/{uid}: alias, since (público)
 // reports/{id}: pid, by, text, ts (denuncias y peticiones de retirada; solo se pueden crear)
-const valsOf=(a,k)=>(k.k==='tes'?[a.tes,a.size&&'size:'+a.size].concat(a.tes==='empty'?[]:a.cont||[]):k.k==='acc'?(a.acc||[]).map(x=>'acc:'+x).concat(a.dog?'dog:'+a.dog:[]):k.m?a[k.k]||[]:[a[k.k]]).filter(Boolean);
+const valsOf=(a,k)=>(k.k==='tes'?[a.tes,a.size&&'size:'+a.size].concat(a.tes==='empty'?[]:a.cont||[]):k.k==='acc'?(a.acc||[]).map(x=>'acc:'+x).concat((a.way||[]).map(x=>'way:'+x),a.dog?'dog:'+a.dog:[]):k.m?a[k.k]||[]:[a[k.k]]).filter(Boolean);
 function chipsOf(a,cnt){return CATS.flatMap(k=>valsOf(a,k).map(v=>{const o=k.o.find(x=>x[0]===v),n=cnt&&cnt[k.k+'|'+v];return o?`<span class="chip">${optIcon(o[1])}${o[2]}${n>1?` <b style="color:var(--acc)">×${n}</b>`:''}</span>`:''})).join('')}
 const hasVal=x=>Array.isArray(x)?x.length:x;
 // En el mapa, los públicos que tienes en Mis caches muestran tu valoración y, donde no hayas puesto nada, la de la comunidad
@@ -1035,8 +1118,11 @@ function buildPubs(){
   });
   pubList=pubDocs.filter(p=>!p.del&&!over(p)&&!mine.has(p.id)).map(p=>{const g=pubAgg.get(p.id);return{id:'p_'+p.id,pid:p.id,src:'pubx',name:p.name,lat:p.lat,lng:p.lng,hint:p.hint||'',notes:p.desc||'',attrs:g.attrs,fix:g.fix,logs:[],seen:false,owner:p.owner,alias:p.alias||'',type:p.type||'',d:p.d||'',t:p.t||''}});
 }
-async function loadPubs(){
-  try{const F=await fbLoad(),S=F.s;const[a,b]=await Promise.all([S.getDocs(S.collection(F.db,'caches')),S.getDocs(S.collectionGroup(F.db,'visits'))]);
+// Las cargas van en fila (una antigua no puede pisar a otra más nueva) y, si se ha escrito algo mientras tanto, se vuelve a leer
+let pubP=Promise.resolve(),pubW=0;
+function loadPubs(){return pubP=pubP.then(loadPubs1)}
+async function loadPubs1(){
+  try{const F=await fbLoad(),S=F.s,rd=()=>Promise.all([S.getDocs(S.collection(F.db,'caches')),S.getDocs(S.collectionGroup(F.db,'visits'))]);let w=pubW,[a,b]=await rd();if(w!==pubW)[a,b]=await rd();
     const d=[],v=[];a.forEach(x=>d.push(Object.assign({},x.data(),{id:x.id})));b.forEach(x=>v.push(Object.assign({},x.data(),{pid:x.ref.parent.parent.id,vid:x.id})));
     const pv=user&&await loadPriv()||{d:pubDocs.filter(p=>isPriv(p.id)),v:pubVisits.filter(x=>isPriv(x.pid))};d.push(...pv.d);v.push(...pv.v);
     pubDocs=d;pubVisits=v;store.set('pubs',{d,v});pubAt=Date.now();buildPubs();drawCaches();ownerNotice();visitNotice();openShared();careNotice();if(user&&LED&&LED.uid===user.uid)misSync();if(user){loadChats();ownTemps();pendJoin()}return true}
@@ -1049,21 +1135,24 @@ function adopt(pid){
   if(target==='p_'+pid)target=c.id;selId=c.id;buildPubs();drawCaches();return c.id;
 }
 const vh=store.get('vhash',{});
-function updLocalVisit(pid,v){pubVisits=pubVisits.filter(x=>!(x.pid===pid&&x.vid===user.uid)).concat(Object.assign({},v,{pid,vid:user.uid}));store.set('pubs',{d:pubDocs,v:pubVisits});buildPubs()}
+function updLocalVisit(pid,v){pubW++;pubVisits=pubVisits.filter(x=>!(x.pid===pid&&x.vid===user.uid)).concat(Object.assign({},v,{pid,vid:user.uid}));store.set('pubs',{d:pubDocs,v:pubVisits});buildPubs()}
 // Sube tu valoración de cada cache público y, si es tuyo, su nombre y descripción
 async function pushPub(){
   if(!user||!FB||!myAlias())return;const S=FB.s,db=FB.db;let ch=false;
-  for(const c of caches){if(!c.pub||(isPriv(c.pub)&&!docOf(c.pub)))continue;
+  for(const c of [...caches]){if(!c.pub||(isPriv(c.pub)&&!docOf(c.pub)))continue;
+    if(pubAt&&!docOf(c.pub)){ // ya no existe en la nube: no se sube nada; si era tuyo, se puede volver a publicar
+      if(c.pubOwn)try{if(!(await S.getDoc(cref(c.pub))).exists()){delete vh['o'+c.pub];delete vh['v'+c.pub];delete c.pub;delete c.pubOwn;delete c.paid;ch=true}}catch(e){syncErr=e.code||'error'}
+      continue}
     const pv=pubVisits.find(x=>x.pid===c.pub&&x.vid===user.uid),ok=fullVal(c.attrs),at=JSON.parse(JSON.stringify(ok?c.attrs:pv&&pv.attrs||{libreta:[],cont:[]})); // copia: lo publicado no cambia al tocar los tuyos
     if(ok||pv||pubAt){ // a medias y sin saber aún qué hay publicado: esperar a cargar los públicos
-    const v={uid:user.uid,alias:myAlias(),attrs:at,fix:c.fix||null,logs:(c.logs||[]).slice(-20).map(l=>({day:dia(l.ts),type:l.type||'',text:String(l.text||'').slice(0,500)})),seen:!!c.seen},h=stab(v);
+    const v={uid:user.uid,alias:myAlias(),attrs:at,fix:c.fix||null,logs:(c.logs||[]).slice(-20).map(l=>({day:dia(l.ts),type:l.type||'',text:String(l.text||'').slice(0,500)})),seen:!!c.seen},h=stab(v)+(c.rv||''); // rv = día en que la terminaste: valorar otro día lo mismo también cuenta
     const empty=!Object.values(at).some(hasVal)&&!c.fix&&!(c.logs||[]).length;
-    if(vh['v'+c.pub]!==h&&!(empty&&!vh['v'+c.pub])){try{v.day=dia();await S.setDoc(vref(c.pub),Object.assign(JSON.parse(JSON.stringify(v)),isPriv(c.pub)?{cid:c.pub.split('~')[1]}:{}));vh['v'+c.pub]=h;updLocalVisit(c.pub,v);ch=true;revEarn(c)}catch(e){if(!isPriv(c.pub)||e.code!=='permission-denied')syncErr=e.code||'error'}}}
-    if(c.pubOwn){pubMore(c);const o=Object.assign({name:c.pname||c.name,desc:c.pdesc||'',alias:myAlias()},c.phint!=null?{hint:c.phint}:{}),oh=stab(o);if(vh['o'+c.pub]!==oh){try{const pd=pubDocs.find(x=>x.id===c.pub),mig={ownerName:S.deleteField()};if(pd&&typeof pd.created==='number')mig.created=dia(pd.created);await S.updateDoc(cref(c.pub),Object.assign({upd:dia()},o,mig));if(pd){delete pd.ownerName;if(mig.created)pd.created=mig.created}vh['o'+c.pub]=oh;const d=pubDocs.find(x=>x.id===c.pub);if(d)Object.assign(d,o);ch=true}catch(e){syncErr=e.code||'error'}}}
+    if(vh['v'+c.pub]!==h&&!(empty&&!vh['v'+c.pub])){try{v.day=dia();await S.setDoc(vref(c.pub),Object.assign(JSON.parse(JSON.stringify(v)),isPriv(c.pub)?{cid:c.pub.split('~')[1]}:{}));revEarn(c);vh['v'+c.pub]=h;store.set('vhash',vh);updLocalVisit(c.pub,v);ch=true}catch(e){if(!isPriv(c.pub)||e.code!=='permission-denied')syncErr=e.code||'error'}}}
+    if(c.pubOwn&&(docOf(c.pub)||{owner:user.uid}).owner===user.uid){pubMore(c);const o=Object.assign({name:c.pname||c.name,desc:c.pdesc||'',alias:myAlias()},c.phint!=null?{hint:c.phint}:{}),oh=stab(o);if(vh['o'+c.pub]!==oh){try{const pd=pubDocs.find(x=>x.id===c.pub),mig={ownerName:S.deleteField()};if(pd&&typeof pd.created==='number')mig.created=dia(pd.created);await S.updateDoc(cref(c.pub),Object.assign({upd:dia()},o,mig));if(pd){delete pd.ownerName;if(mig.created)pd.created=mig.created}vh['o'+c.pub]=oh;const d=pubDocs.find(x=>x.id===c.pub);if(d)Object.assign(d,o);ch=true}catch(e){syncErr=e.code||'error'}}}
   }
   store.set('vhash',vh);if(ch)drawCaches();
 }
-function retirePub(pid){if(['mant','lost','arch'].includes((aggOf(pid).sit||{}).k))misEv('fix',pid+dia().slice(0,7));if(user&&FB)FB.s.updateDoc(cref(pid),{del:true,upd:dia()}).catch(()=>{});const d=pubDocs.find(x=>x.id===pid);if(d)d.del=true;store.set('pubs',{d:pubDocs,v:pubVisits});buildPubs()}
+function retirePub(pid){pubW++;if(['mant','lost','arch'].includes((aggOf(pid).sit||{}).k))misEv('fix',pid+dia().slice(0,7));if(user&&FB)FB.s.updateDoc(cref(pid),{del:true,upd:dia()}).catch(()=>{});const d=pubDocs.find(x=>x.id===pid);if(d)d.del=true;store.set('pubs',{d:pubDocs,v:pubVisits});buildPubs()}
 function commHTML(pid){
   const g=pubAgg.get(pid);if(!g)return'';const others=g.visits.filter(v=>!user||v.vid!==user.uid);
   if(!others.length)return`<h3>Comunidad</h3><p class="hint">Nadie más lo ha valorado todavía.</p>`;
@@ -1120,13 +1209,13 @@ VIEWS.pub=id=>{
   const save=()=>{D.name=$('ppName').value;D.desc=$('ppDesc').value;D.hint=$('ppHint').value};
   const upd=()=>{
     if(!$('ppEx'))return;save();const m=misOf(LED),lim=m.day===dia()&&(m.dp.pub||0)>=EARN.pubMax,pay=$('ppWho').value==='all'&&!lim,f=pubFirst(''),ok=fullVal(c.attrs),p=pubParts((D.img.cache?'c':'')+(D.img.ubi?'u':''),D.hint,ok);
-    const top=f?EARN.pub1:EARN.pub,sum=PP.pub+top-EARN.pub+p.c+p.u+p.h+p.val,b=n=>pay?`<b>+${n}</b>`:'';
+    const top=f?EARN.pub1:EARN.pub,sum=PP.pub+top-EARN.pub+p.c+p.u+p.h+p.val,b=n=>pay?gm(n):'';
     const row=(on,ic,t,n,x)=>`<div>${on&&on!==true?`<img src="${on}" alt="" style="width:40px;height:40px;object-fit:cover;border-radius:8px;flex:none">`:`<i class="ti ${on?'ti-circle-check':ic}" style="font-size:22px;flex:none;color:${on?'var(--ok)':'var(--acc)'}"></i>`}<span>${t}</span>${b(n)}${x}</div>`;
     const ft=(k,t,n)=>row(D.img[k],FK[k][2],t,n,`<label class="pal" style="margin:0"><button tabindex="-1" style="pointer-events:none"><i class="ti ti-camera"></i>${D.img[k]?'Cambiar':'Foto'}</button><input type="file" accept="image/*" data-pf="${k}" aria-label="${t}"></label>`);
-    $('ppInfo').innerHTML=pay?`Cuanto más cuentes, más tesoritos: llevas <b style="color:var(--ink)">${sum} de ${top}</b>. Publicar da ${PP.pub}${f?`, y ${top-EARN.pub} más por ser el primero`:''}. Lo que falte lo puedes añadir después y lo cobras entonces.`:lim&&$('ppWho').value==='all'?`Hoy ya has cobrado ${EARN.pubMax} caches, así que este no da tesoritos. Completarlo ayuda a quien lo busque.`:'Los privados no dan tesoritos, pero completarlo ayuda a quien lo busque.';
-    $('ppEx').innerHTML=row(p.h===PP.h,'ti-bulb',p.h===PP.h?'Pista completa':p.h?`Pista breve${pay?` (+${p.h})`:''}. Con ${H_LONG} letras cuenta como larga: llevas ${D.hint.trim().length}`:'Escribe una pista arriba',PP.h,'')+ft('cache','Foto de cómo es el cache',PP.c)+ft('ubi','Foto de dónde está',PP.u)
+    $('ppInfo').innerHTML=pay?`Cuanto más cuentes, más tesoritos: llevas <b style="color:var(--ink)">${gm(sum+' de '+top)}</b>. Publicar da ${gm(PP.pub)}${f?`, y ${gm(top-EARN.pub)} más por ser el primero`:''}. Lo que falte lo puedes añadir después y lo cobras entonces.`:lim&&$('ppWho').value==='all'?`Hoy ya has cobrado ${EARN.pubMax} caches, así que este no da tesoritos. Completarlo ayuda a quien lo busque.`:'Los privados no dan tesoritos, pero completarlo ayuda a quien lo busque.';
+    $('ppEx').innerHTML=row(p.h===PP.h,'ti-bulb',p.h===PP.h?'Pista completa':p.h?`Pista breve${pay?` (${gm(p.h)})`:''}. Con ${H_LONG} letras cuenta como larga: llevas ${D.hint.trim().length}`:'Escribe una pista arriba',PP.h,'')+ft('cache','Foto de cómo es el cache',PP.c)+ft('ubi','Foto de dónde está',PP.u)
       +row(ok,'ti-mood-smile',ok?'Valoración completa':canRate(c)?'Valóralo entero':'Valóralo entero cuando estés cerca',PP.val,ok||!canRate(c)?'':'<button id="ppRate">Valorar</button>');
-    $('ppGo').innerHTML=`<i class="ti ti-world-upload"></i>Publicar${pay?' · +'+sum:''}`;
+    $('ppGo').innerHTML=`<i class="ti ti-world-upload"></i>Publicar${pay?' · '+gm(sum):''}`;
     if($('ppRate'))$('ppRate').onclick=()=>{rateFrom(id);toast('Al terminar, vuelve a Publicar: tus textos y fotos siguen ahí',3600)};
   };
   ['ppName','ppDesc'].forEach(k=>$(k).oninput=save);$('ppHint').oninput=upd;['ppWho','ppTmp'].forEach(k=>$(k).addEventListener('change',upd));
@@ -1156,7 +1245,7 @@ async function doPublish(c,o){
     const b=S.writeBatch(db);b.set(cref(pid),d);if(key){b.set(cref(pid,'secret','k'),{k:key});OSEC[pid]=key}await b.commit()}catch(e){toast('No se pudo publicar ('+(e.code||e.message)+')',3500);return}
   payB.add(pid); // no cobrar hasta que estén las fotos
   c.pub=pid;c.pubOwn=true;c.pname=o.name;c.pdesc=o.desc;c.phint=o.hint;if(o.who==='all')c.paid={};vh['o'+pid]=stab({name:o.name,desc:o.desc});store.set('vhash',vh);
-  pubDocs.push(Object.assign({},d,{id:pid}));store.set('pubs',{d:pubDocs,v:pubVisits});buildPubs();drawCaches();closeSheet();
+  pubW++;pubDocs.push(Object.assign({},d,{id:pid}));store.set('pubs',{d:pubDocs,v:pubVisits});buildPubs();drawCaches();closeSheet();
   let mal=false;const im=Object.keys(o.img);if(im.length)toast('Subiendo fotos…',15000);for(const k of im)try{await putFoto(pid,k,o.img[k])}catch(e){mal=true;console.warn('Foto:',e)}
   delete pubDr[c.id];if(o.who!=='all'||key)showCache(c.id);toast(mal?'Publicado, pero alguna foto no se ha subido: prueba desde su ficha':key?'¡Publicado! Escribe la clave en un papel dentro del cache':o.who==='all'?'¡Publicado! Ya lo puede ver todo el mundo':'¡Publicado! Lo ve '+visTxt(pid),3000);sfx('publish');if(o.who==='all')setTimeout(()=>pubEarn(pid),3100);
   misEv('pub',pid);const rp=o.who==='all'&&pubDocs.find(p=>p.id!==pid&&!p.del&&!isPriv(p.id)&&(aggOf(p.id).sit||{}).k==='arch'&&dist(p.lat,p.lng,d.lat,d.lng)<=PUB_M);if(rp)misEv('fix',rp.id+dia().slice(0,7)); // reemplaza a uno archivado
@@ -1208,18 +1297,18 @@ async function loadPriv(){
   }catch(e){console.warn('Privados:',e);return null}
 }
 function dropPriv(){CIR={};saveCir();pubDocs=pubDocs.filter(p=>!isPriv(p.id));pubVisits=pubVisits.filter(v=>!isPriv(v.pid));store.set('pubs',{d:pubDocs,v:pubVisits});buildPubs();drawCaches()}
-const codeURL=c=>location.origin+location.pathname+'?k='+c;
+const codeURL=c=>appURL(user?{k:c,inv:user.uid}:{k:c});
 async function shareCode(gid){
   const g=CIR[gid];if(!g||!g.code){toast('Pide el código a quien lo creó',2400);return}
   const t=g.kind==='amigos'?'Hazte amigo mío en VeoCofre':g.kind==='cache'?`Busca mi cache «${g.name}» en VeoCofre`:`Únete a mi grupo «${g.name}» en VeoCofre`,text=`${t}. Código: ${g.code}`;
-  if(navigator.share)try{await navigator.share({title:'VeoCofre',text,url:codeURL(g.code)});return}catch(e){if(e.name==='AbortError')return}
-  copy(text+' '+codeURL(g.code));
+  const ext=()=>shareLink('VeoCofre',text,codeURL(g.code));
+  if(g.kind==='amigos')ext();else shPick('🔑 '+g.code,g.kind==='cache'?'el código del cache «'+g.name+'»':'la invitación al grupo «'+g.name+'»',ext,null,()=>VIEWS.circle(gid));
 }
 const codeBox=gid=>{const g=CIR[gid];return g&&g.code?`<div class="row" style="align-items:center"><b style="flex:1;font-size:20px;letter-spacing:2px">${esc(g.code)}</b><button data-shr="${esc(gid)}" class="on" style="flex:0 0 auto"><i class="ti ti-share"></i>Compartir</button></div>`:''};
 SC.addEventListener('click',e=>{const b=e.target.closest('[data-shr]');if(b)shareCode(b.dataset.shr)});
 // Entrar con un código (enlace ?k= o escrito a mano)
 let pendK=(new URLSearchParams(location.search).get('k')||store.get('pendk','')||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
-if(new URLSearchParams(location.search).has('k')){store.set('pendk',pendK);history.replaceState(null,'',location.pathname)}
+if(new URLSearchParams(location.search).has('k')){store.set('pendk',pendK);const q=new URLSearchParams(location.search);q.delete('k');history.replaceState(null,'',location.pathname+(q.size||[...q].length?'?'+q:''))}
 function pendJoin(){if(!pendK)return;
   if(!user){openSheet(head('ti-lock-open','Te han invitado')+`<p>Para entrar tienes que iniciar sesión con Google.</p><button id="pkL" class="on" style="width:100%"><i class="ti ti-brand-google"></i>Iniciar sesión</button>`);$('pkL').onclick=()=>{closeSheet();login()};return}
   if(!myAlias())return;const k=pendK;pendK='';store.set('pendk','');joinCode(k)}
@@ -1284,13 +1373,13 @@ const pubOpts=()=>`<label>Quién lo ve</label><select id="ppWho"><option value="
   <label>¿Es temporal?</label><select id="ppTmp"><option value="">No, se queda</option><option value="race">Sí: premio para el primero que lo encuentre</option><option value="date">Sí: abierto a todos hasta que acabe el tiempo</option></select>
   <div id="ppFinB" style="display:none"><label>Cuánto dura</label><select id="ppFin">${FINS.map(([v,t])=>`<option value="${v}">${t}</option>`).join('')}</select><p class="hint">Al publicarlo te daremos una clave para escribirla en un papel dentro del cache: quien la encuentre la mete en la app. <span id="ppTP"></span></p></div>`;
 function pubOptsBind(){const f=()=>{const t=$('ppTmp').value,priv=$('ppWho').value!=='all',F=$('ppFin');$('ppFinB').style.display=t?'block':'none';F.options[0].disabled=t==='date';if(t==='date'&&!F.value)F.value='24';
-  $('ppTP').textContent=priv?'En los privados no hay tesoritos de premio, solo la gloria.':t==='race'?`El primero gana ${TP.win} tesoritos y tú ${TP.ownWin}.`:`Cada persona gana ${TP.date} tesoritos y tú ${TP.ownDate} por cada una (hasta ${TP.ownMax}).`};
+  $('ppTP').textContent=priv?'En los privados no hay tesoritos de premio, solo la gloria.':t==='race'?`El primero gana ${TP.win} 💎 y tú ${TP.ownWin} 💎.`:`Cada persona gana ${TP.date} 💎 y tú ${TP.ownDate} 💎 por cada una (hasta ${TP.ownMax} 💎).`};
   $('ppTmp').onchange=$('ppWho').onchange=f}
 const pubOptsRead=()=>{const temp=$('ppTmp').value,h=+$('ppFin').value;return{who:$('ppWho').value,temp,fin:temp&&h?Date.now()+h*36e5:0}};
 // Caja del temporal en la ficha
 function tempHTML(pid,own){
   const p=docOf(pid);if(!p||!p.temp)return'';const r=p.temp==='race',done=over(p);
-  return`<div class="pfix"><b><i class="ti ${r?'ti-trophy':'ti-hourglass'}" style="color:var(--acc)"></i> ${r?'Premio para el primero':'Cache temporal'}</b><p class="hint" style="margin:4px 0 8px">${p.win?`Lo encontró primero <b>${esc(p.win.alias)}</b> el ${fmtDia(p.win.day)}.`:done?'Se acabó el tiempo.':(p.fin?'Quedan '+leftTxt(p.fin)+'. ':'Sin límite de tiempo. ')+(own?'':isPriv(pid)?'':`Ganas ${r?TP.win:TP.date} tesoritos.`)}</p>`
+  return`<div class="pfix"><b><i class="ti ${r?'ti-trophy':'ti-hourglass'}" style="color:var(--acc)"></i> ${r?'Premio para el primero':'Cache temporal'}</b><p class="hint" style="margin:4px 0 8px">${p.win?`Lo encontró primero <b>${esc(p.win.alias)}</b> el ${fmtDia(p.win.day)}.`:done?'Se acabó el tiempo.':(p.fin?'Quedan '+leftTxt(p.fin)+'. ':'Sin límite de tiempo. ')+(own?'':isPriv(pid)?'':`Ganas ${gm(r?TP.win:TP.date)}.`)}</p>`
     +(own?'<p class="hint" id="tmK">Clave para escribir dentro del cache: …</p>':clm[pid]?'<p style="margin:0"><i class="ti ti-circle-check" style="color:var(--ok)"></i> Ya lo encontraste.</p>':done?'':`<label>Clave que hay dentro del cache</label><div class="row"><input type="text" id="tmC" maxlength="5" autocapitalize="characters" autocomplete="off" style="flex:1"><button id="tmGo" class="on" style="flex:0 0 auto"><i class="ti ti-key"></i>Lo tengo</button></div>`)+'</div>';
 }
 function tempBind(pid,own){
@@ -1300,7 +1389,7 @@ function tempBind(pid,own){
 async function claim(pid,clave){
   const S=FB.s,p=docOf(pid),race=p.temp==='race',pay=race&&!isPriv(pid),w={uid:user.uid,alias:myAlias(),day:dia()},lref=S.doc(FB.db,'ledger',user.uid);let led=null,late=false;
   try{
-    if(pay)await ledTx(o=>o); // que exista el saldo antes de cobrar
+    if(pay){await misSync();await ledTx(o=>o)} // que exista el saldo antes de cobrar
     await(ledQ=ledQ.catch(()=>{}).then(()=>S.runTransaction(FB.db,async t=>{
       late=false;const d=(await t.get(cref(pid))).data(),l=pay?(await t.get(lref)).data():null;if(!d||d.win||d.del){late=true;throw{code:'tarde'}}
       t.set(cref(pid,'claims',user.uid),Object.assign({clave,cob:false},w));if(race)t.update(cref(pid),{win:w});
@@ -1308,14 +1397,14 @@ async function claim(pid,clave){
   }catch(e){if(late){toast('¡Uy! Alguien lo encontró antes',2800);loadPubs()}else toast(e.code==='permission-denied'?'Esa clave no es correcta, o ya se acabó el tiempo':'No se pudo ('+(e.code||'error')+')',3000);return}
   clm[pid]=1;store.set('clm',clm);if(led){setLed(led);rankSync()}if(race)p.win=w;
   const c=byId(adopt(pid));c.seen=true;c.logs.push({ts:Date.now(),date:today(),type:'found',text:race?'¡El primero!':''});buildPubs();drawCaches();showCache(c.id);sfx('found');
-  party(race?'¡Has sido el primero!':'¡Encontrado!');if(pay)toast(`+${TP.win} tesoritos · Primero en encontrarlo`,3000);else if(!isPriv(pid))earn('d'+pid,TP.date,'Encontrar un cache temporal');
+  party(race?'¡Has sido el primero!':'¡Encontrado!');if(pay)toast(`${TP.win} 💎 · Primero en encontrarlo`,3000);else if(!isPriv(pid))earn('d'+pid,TP.date,'Encontrar un cache temporal');
 }
 // Aviso y tesoritos al dueño cuando le encuentran un temporal
 async function ownTemps(){
   const S=FB.s,uid=user.uid,fin=store.get('tfin',{});
   for(const p of pubDocs.filter(p=>p.owner===uid&&p.temp&&!p.del&&!fin[p.id]))try{
     const g=gidOf(p.id),L=[];(await S.getDocs(S.collection(cref(p.id),'claims'))).forEach(d=>L.push(Object.assign({},d.data(),{ref:d.ref})));let n=L.filter(x=>x.cob).length;
-    for(const x of L.filter(x=>!x.cob)){await S.updateDoc(x.ref,{cob:true});n++;toast(`¡${x.alias} ha encontrado tu cache «${p.name}»!`,3200);if(!g&&(p.temp==='race'||n<=TP.ownMax))await earn('t'+p.id+x.uid,p.temp==='race'?TP.ownWin:TP.ownDate,`${x.alias} encontró «${p.name}»`)}
+    for(const x of L.filter(x=>!x.cob)){n++;toast(`¡${x.alias} ha encontrado tu cache «${p.name}»!`,3200);if(!g&&(p.temp==='race'||n<=TP.ownMax))earn('t'+p.id+x.uid,p.temp==='race'?TP.ownWin:TP.ownDate,`${x.alias} encontró «${p.name}»`);await S.updateDoc(x.ref,{cob:true})}
     if(over(p)){fin[p.id]=1;store.set('tfin',fin)}
   }catch(e){console.warn('Temporales:',e)}
 }
@@ -1338,13 +1427,13 @@ const frFin=o=>{const d=user&&CHS[chId(o)];return d&&isFr(o)&&+(d.loc||{})[o]>Da
 const saveShr=()=>store.set('shr',SHR),agoTxt=ms=>{const m=Math.floor((Date.now()-ms)/6e4);return m<1?'ahora mismo':'hace '+m+' min'};
 document.body.insertAdjacentHTML('beforeend','<div id="shBar"><i class="ti ti-map-pin-share"></i><span id="shTxt"></span><button id="shOff">Parar</button></div>');
 $('bMenu').insertAdjacentHTML('beforeend','<b id="mDot"></b>');
-function chBadge(){const n=myFr().filter(chUnread).length;$('mDot').style.display=n?'grid':'none';$('mDot').textContent=n;const m=$('mChN');if(m)m.textContent=n||''}
+function chBadge(){const n=myFr().filter(chUnread).length;$('mDot').style.display=n?'grid':'none';$('mDot').textContent=n;['mChN','mChG'].forEach(i=>{const m=$(i);if(m)m.textContent=n||''});$('msgN').style.display=n?'grid':'none';$('msgN').textContent=n;$('bMsg').setAttribute('aria-label',n?`Mensajes, ${n} sin leer`:'Mensajes')}
 async function loadChats(){
   if(!user||!FB||chBusy)return;if(!myFr().length){CHS={};chAt=Date.now();chBadge();return}
   const S=FB.s,uid=user.uid;chBusy=true;
   try{const C={};(await S.getDocs(S.query(S.collection(FB.db,'chats'),S.where('u','array-contains',uid)))).forEach(d=>C[d.id]=d.data());
-    if(user&&user.uid===uid){CHS=C;const now=chOpen();
-      for(const o of myFr()){const t=tms(((C[chId(o)]||{}).last||{})[o]);if(o!==now&&chUnread(o)&&chTold[o]!==t){chTold[o]=t;toast('Mensaje nuevo de '+CIR[o].name,2600);sfx('tic')}}
+    if(user&&user.uid===uid){CHS=C;const now=document.visibilityState==='visible'?chOpen():'',N=[];
+      for(const o of myFr()){const t=tms(((C[chId(o)]||{}).last||{})[o]);if(o!==now&&chUnread(o)&&chTold[o]!==t){chTold[o]=t;N.push(o)}}if(N.length)chAlert(N);if(chWait&&isFr(chWait)){const w=chWait;chWait='';VIEWS.chat(w)}
       chBadge();if(myFr().some(frFin))loadLocs();else drawFr()}
   }catch(e){console.warn('Chat:',e)}
   chAt=Date.now();chBusy=false;
@@ -1375,9 +1464,9 @@ function chBatch(o,text,fin){
   const S=FB.s,uid=user.uid,cid=chId(o),b=S.writeBatch(FB.db),ts=S.serverTimestamp(),up={u:[uid,o].sort(),last:{[uid]:ts}};if(fin)up.loc={[uid]:fin};
   b.set(chRef(cid),up,{merge:true});b.set(S.doc(chMsgs(cid)),{by:uid,text,ts});return b;
 }
-async function chSend(o,text){
+async function chSend(o,text,free){
   try{await chBatch(o,text).commit();return true}
-  catch(e){if(e.code==='permission-denied'){if(prem())toast('No se pudo enviar. Espera un segundo y prueba otra vez; si sigue igual, puede que ya no seáis amigos',3600);else needPrem('Para escribir hace falta que tú o tu amigo tengáis Premium. Mientras uno de los dos comparte su ubicación, podéis escribiros gratis.')}else errT(e);return false}
+  catch(e){if(e.code==='permission-denied'){if(free||prem())toast('No se pudo enviar. Espera un segundo y prueba otra vez; si sigue igual, puede que ya no seáis amigos',3600);else needPrem('Para escribir hace falta que tú o tu amigo tengáis Premium. Mientras uno de los dos comparte su ubicación, podéis escribiros gratis.')}else errT(e);return false}
 }
 const shPos=fin=>({lat:+cur.lat.toFixed(5),lng:+cur.lng.toFixed(5),acc:Math.round(cur.acc),ts:FB.s.serverTimestamp(),fin});
 async function shStart(o,min){
@@ -1437,7 +1526,7 @@ VIEWS.loc=()=>{
   SC.querySelectorAll('[data-sh]').forEach(b=>b.onclick=()=>shFin(b.dataset.sh)?VIEWS.chat(b.dataset.sh):shAsk(b.dataset.sh));
 };
 const chTime=ms=>new Date(ms).toLocaleString('es',Date.now()-ms<432e5?{hour:'2-digit',minute:'2-digit'}:{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
-const chMsg=(id,m)=>`<div class="chm${m.by===user.uid?' me':''}" data-mid="${esc(id)}" data-by="${esc(m.by)}"><span>${esc(m.text)}</span><small>${chTime(tms(m.ts))}</small></div>`;
+const chMsg=(id,m)=>`<div class="chm${m.by===user.uid?' me':''}" data-mid="${esc(id)}" data-by="${esc(m.by)}">${chBody(m.text)}<small>${chTime(tms(m.ts))}</small></div>`;
 // Mensajes: al abrir, los 40 últimos; después, solo los nuevos
 async function chLoad(o){
   const S=FB.s,cid=chId(o),first=!chLast;chPoll=Date.now();
@@ -1458,12 +1547,12 @@ VIEWS.chat=o=>{
   openSheet(head('ti-message-circle',esc(CIR[o].name))+`<div id="chLoc"></div><div id="chL" data-o="${esc(o)}"><p class="hint" style="margin:auto">Cargando…</p></div>
     <div class="row" id="chF"><input type="text" id="chI" maxlength="500" autocomplete="off" enterkeyhint="send" placeholder="Escribe un mensaje" style="flex:1"><button id="chGo" class="on" style="flex:0 0 auto" aria-label="Enviar"><i class="ti ti-send"></i></button></div>
     <p class="hint">${prem()?'':'<i class="ti ti-crown prc"></i> Escribir es de Premium, pero basta con que lo tenga uno de los dos. '}Toca un mensaje para borrarlo o denunciarlo.</p>
-    <div class="row"><button data-view="circles"><i class="ti ti-arrow-left"></i>Amigos</button><button id="chUn"><i class="ti ti-user-minus"></i>Quitar amigo</button></div>`);
+    <div class="row"><button data-view="msgs"><i class="ti ti-arrow-left"></i>Mensajes</button><button id="chUn"><i class="ti ti-user-minus"></i>Quitar amigo</button></div>`);
   chLocUI();chLoad(o);chOld(chId(o));if(Date.now()-chAt>2e4)loadChats();
   const go=async()=>{const i=$('chI'),t=i.value.trim();if(!t||$('chGo').disabled)return;$('chGo').disabled=true;const ok=await chSend(o,t);if(ok&&chOpen()===o){i.value='';await chLoad(o)}if($('chGo'))$('chGo').disabled=false};
   $('chGo').onclick=go;$('chI').onkeydown=e=>{if(e.key==='Enter')go()};
   $('chUn').onclick=async e=>{const b=e.currentTarget;if(!b.dataset.k){b.dataset.k=1;b.innerHTML='<i class="ti ti-alert-triangle"></i>¿Seguro? Toca otra vez';return}try{await unfriend(o);VIEWS.circles();toast('Ya no sois amigos: no puede escribirte ni ver dónde estás',3000)}catch(err){errT(err)}};
-  $('chL').onclick=e=>{const m=e.target.closest('.chm');if(!m)return;const old=m.querySelector('.chx');SC.querySelectorAll('.chx').forEach(x=>x.remove());if(old)return;
+  $('chL').onclick=e=>{const m=e.target.closest('.chm');if(!m||e.target.closest('[data-sc],[data-sk]'))return;const old=m.querySelector('.chx');SC.querySelectorAll('.chx').forEach(x=>x.remove());if(old)return;
     const mine=m.dataset.by===user.uid;m.insertAdjacentHTML('beforeend',`<button class="chx"><i class="ti ti-${mine?'trash':'flag'}"></i>${mine?'Borrar para los dos':'Denunciar'}</button>`);
     m.querySelector('.chx').onclick=async ev=>{ev.stopPropagation();const x=ev.currentTarget;x.disabled=true;
       try{if(mine){await FB.s.deleteDoc(chRef(chId(o),'msgs',m.dataset.mid));m.remove()}
@@ -1472,16 +1561,77 @@ VIEWS.chat=o=>{
 };
 SC.addEventListener('click',e=>{const b=e.target.closest('[data-chat]');if(!b)return;const o=b.dataset.chat;if(!CIR[o])CIR[o]={name:b.dataset.n,kind:'amigos'};VIEWS.chat(o)});
 const chBtn=m=>`<button data-chat="${esc(m.uid)}" data-n="${esc(m.alias)}" aria-label="Chat"${chUnread(m.uid)?' class="on"':''}><i class="ti ti-message-circle"></i></button>`;
-// Latido: envía mi posición, trae la de mis amigos y los mensajes. Con la app oculta no hace nada
+// ---------- Mensajes, avisos y compartir dentro de la app ----------
+// Un cache o un código enviados a un amigo viajan como un mensaje corto del chat: '📦 <id del cache público>' o '🔑 <código>'. Son gratis (lo comprueban las reglas)
+// Avisos: ventana arriba (popMsg) con la app a la vista; aviso del sistema (sysNote) con la app abierta en segundo plano. Con la app cerrada haría falta un servidor
+const SHC=/^📦 ([A-Za-z0-9]{10,40})$/u,SHK=/^🔑 ([A-HJ-NP-Z2-9]{8})$/u,chPre={};
+const pubName=id=>{const p=docOf(id);return p?p.name:''};
+// Un mensaje en una línea (lista, ventana y aviso del sistema)
+const chShort=t=>{let m;t=String(t||'');return(m=t.match(SHC))?(pubName(m[1])?`Te ha enviado el cache «${pubName(m[1])}»`:'Te ha enviado un cache'):SHK.test(t)?'Te ha enviado una invitación':t.startsWith('📍 ')?'Comparte su ubicación contigo':t};
+const chBody=t=>{let m;if(m=t.match(SHC))return`<span><i class="ti ti-box"></i> ${esc(pubName(m[1])||'Un cache')}</span><button data-sc="${m[1]}" class="on"><i class="ti ti-map-pin"></i>Ver el cache</button>`;
+  if(m=t.match(SHK))return`<span><i class="ti ti-lock-open"></i> Invitación con código ${m[1]}</span><button data-sk="${m[1]}" class="on"><i class="ti ti-check"></i>Ver la invitación</button>`;return`<span>${esc(t)}</span>`};
+SC.addEventListener('click',async e=>{const b=e.target.closest('[data-sc],[data-sk]');if(!b)return;if(b.dataset.sk)return joinCode(b.dataset.sk);
+  const id=b.dataset.sc;if(!docOf(id)){b.disabled=true;await loadPubs();b.disabled=false}closeSheet();goPid=id;openShared()});
+// Ventana de aviso, arriba: icono, título, texto y qué hacer al tocarla
+document.body.insertAdjacentHTML('beforeend','<div id="ntf" role="status"><button id="ntfB"></button><button id="ntfX" aria-label="Cerrar aviso"><i class="ti ti-x"></i></button></div>');
+function popMsg(ic,t,sub,fn){const n=$('ntf');$('ntfB').innerHTML=`<i class="ti ${ic}"></i><span><b>${esc(t)}</b>${sub?`<small>${esc(sub)}</small>`:''}</span>${fn?'<em>Ver</em>':''}`;$('ntfB').onclick=()=>{popOff();if(fn)fn()};
+  n.classList.remove('show');void n.offsetWidth;n.classList.add('show');clearTimeout(popMsg.t);popMsg.t=setTimeout(popOff,fn?9000:3500)}
+function popOff(){$('ntf').classList.remove('show')}
+$('ntfX').onclick=popOff;
+// Último mensaje de un chat; solo se vuelve a leer si ha cambiado la hora del chat
+async function chPeek(o){const cid=chId(o),l=(CHS[cid]||{}).last||{},at=Math.max(0,...Object.values(l).map(tms)),k=chPre[cid];if(!at)return null;if(k&&k.at===at)return k;
+  try{let r={at,text:'',by:''};(await FB.s.getDocs(FB.s.query(chMsgs(cid),FB.s.orderBy('ts','desc'),FB.s.limit(1)))).forEach(d=>r={at,text:d.data().text,by:d.data().by});return chPre[cid]=r}catch(e){return k||{at,text:'',by:''}}}
+// Mensajes nuevos: N = amigos que han escrito
+async function chAlert(N){
+  const uid=user.uid,L=await Promise.all(N.map(async o=>{const m=await chPeek(o);return{o,n:CIR[o]?CIR[o].name:'Un amigo',t:m&&m.by===o?chShort(m.text):'Tienes un mensaje nuevo'}}));if(!user||user.uid!==uid)return;
+  if(document.visibilityState!=='visible'){L.forEach(x=>sysNote(x.n,x.t,x.o));return}
+  sfx('tic');if($('tour').classList.contains('show'))return; // no tapar la guía: queda el número en Mensajes
+  if(L.length===1)popMsg('ti-message-circle',L[0].n,L[0].t,()=>VIEWS.chat(L[0].o));else popMsg('ti-message-circle','Mensajes nuevos','De '+L.map(x=>x.n).join(', '),()=>VIEWS.msgs());
+}
+// Avisos del sistema: hace falta permiso, y solo se pide al tocar un botón
+const nfHas=()=>'Notification'in window,nfPerm=()=>nfHas()?Notification.permission:'no',nfOn=()=>nfPerm()==='granted'&&cfg.msg!==false;
+const isIOS=()=>/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+async function sysNote(t,body,o){if(!nfOn())return;const op={body,icon:'icon-192.png',badge:'icon-192.png',tag:'chat-'+o,renotify:true,lang:'es',data:{chat:o}};
+  try{const r=navigator.serviceWorker&&await navigator.serviceWorker.getRegistration();if(r){await r.showNotification(t,op);return}}catch(e){}
+  try{const n=new Notification(t,op);n.onclick=()=>{window.focus();n.close();VIEWS.chat(o)}}catch(e){}}
+async function nfAsk(){
+  const p=nfPerm();if(p==='no'){toast(isIOS()?'En iPhone, primero añade VeoCofre a la pantalla de inicio (Compartir → Añadir a pantalla de inicio) y ábrela desde ahí':'Este navegador no permite avisos',5000);return false}
+  if(p==='denied'){toast('Los avisos están bloqueados. Actívalos en los permisos de esta página o de la app, en los ajustes del móvil',5000);return false}
+  const r=p==='granted'?p:await Notification.requestPermission();cfg.msg=r==='granted';saveCfg();if(r==='granted')popMsg('ti-bell','Avisos activados','Te avisaremos mientras VeoCofre siga abierta, aunque estés en otra app');else toast('Sin permiso, solo verás los avisos dentro de la app',3000);return r==='granted'}
+if(navigator.serviceWorker)navigator.serviceWorker.addEventListener('message',e=>{if(e.data&&e.data.chat)goChat(e.data.chat)});
+// Entrar a un chat desde un aviso (?chat=uid si la app estaba cerrada)
+let chWait='';{const q=new URLSearchParams(location.search),c=q.get('chat');if(c!==null){if(/^\w{1,128}$/.test(c))chWait=c;q.delete('chat');const s=q.toString();history.replaceState(null,'',location.pathname+(s?'?'+s:'')+location.hash)}}
+function goChat(o){if(isFr(o))VIEWS.chat(o);else chWait=o}
+// Enviar algo a un amigo dentro de la app o, como antes, por otra app. ext() = compartir fuera; ok() = tras el primer envío; back = botón Volver
+function shPick(text,name,ext,ok,back){
+  const F=myFr();if(!F.length)return ext();if(!chOk(()=>shPick(text,name,ext,ok,back)))return;let done=false;
+  openSheet(head('ti-share','Compartir')+`<p>Enviar <b>${esc(name)}</b> a:</p><div class="list">${F.map(o=>`<div><i class="ti ti-user"></i><span style="flex:1">${esc(CIR[o].name)}</span><button data-to="${esc(o)}" class="on"><i class="ti ti-send"></i>Enviar</button></div>`).join('')}</div>
+    <button id="spX" style="width:100%;margin-top:12px"><i class="ti ti-share"></i>Compartir con otra app</button>${back?'<button id="spB" style="width:100%;margin-top:8px"><i class="ti ti-arrow-left"></i>Volver</button>':''}`);
+  $('spX').onclick=ext;if(back)$('spB').onclick=back;
+  SC.querySelectorAll('[data-to]').forEach(b=>b.onclick=async()=>{const o=b.dataset.to,n=CIR[o].name;b.disabled=true;
+    if(await chSend(o,text,true)){b.classList.remove('on');b.innerHTML='<i class="ti ti-check"></i>Enviado';popMsg('ti-circle-check','Enviado a '+n,'Lo tiene en sus mensajes. Le saldrá un aviso cuando tenga VeoCofre abierta');if(!done&&ok){done=true;ok()}loadChats()}else b.disabled=false});
+}
+VIEWS.msgs=async()=>{
+  if(!needMe(()=>VIEWS.msgs()))return;const T=head('ti-message-circle','Mensajes');
+  const draw=()=>{const F=myFr().map(o=>({o,n:CIR[o].name,k:chPre[chId(o)],at:Math.max(0,...Object.values((CHS[chId(o)]||{}).last||{}).map(tms))})).sort((a,b)=>b.at-a.at||a.n.localeCompare(b.n,'es'));
+    openSheet(T+`<div id="msL">${nfHas()||isIOS()?nfOn()||nfPerm()==='granted'?'':`<div class="pfix" style="display:block"><p style="margin:0 0 8px"><i class="ti ti-bell" style="color:var(--acc)"></i> ¿Te avisamos cuando te escriban o te compartan algo?</p><button id="msN" class="on" style="width:100%"><i class="ti ti-bell"></i>Activar avisos</button></div>`:''}
+      <div class="list">${F.map(x=>`<div class="mst${chUnread(x.o)?' new':''}" data-chat="${esc(x.o)}" data-n="${esc(x.n)}" role="button" tabindex="0"><b class="msa">${esc([...x.n][0].toUpperCase())}</b><span><b>${esc(x.n)}</b><br><small class="hint">${x.at?frFin(x.o)?'<i class="ti ti-map-pin" style="color:var(--ok)"></i> Comparte su ubicación':esc((x.k&&x.k.by===user.uid?'Tú: ':'')+(x.k?x.k.by===user.uid&&(SHC.test(x.k.text)||SHK.test(x.k.text)||x.k.text.startsWith('📍 '))?chShort(x.k.text).replace('Te ha enviado','has enviado').replace('Comparte su ubicación contigo','has compartido tu ubicación'):chShort(x.k.text):'')):'Toca para escribirle'}</small></span>${x.at?`<small class="hint">${chTime(x.at)}</small>`:''}</div>`).join('')||'<p class="hint">Aquí verás los mensajes de tus amigos y lo que te compartan. Para empezar, pásale tu código a alguien.</p>'}</div>
+      <div class="row" style="margin-top:12px"><button data-view="circles"${F.length?'':' class="on"'}><i class="ti ti-users-group"></i>${F.length?'Amigos y grupos':'Añadir un amigo'}</button>${F.length?'<button data-view="loc"><i class="ti ti-map-pin-share"></i>Mi ubicación</button>':''}</div></div>`);
+    if($('msN'))$('msN').onclick=async()=>{if(await nfAsk()&&$('msL'))draw()}};
+  draw();await loadChats();await Promise.all(myFr().map(chPeek));if($('msL')&&sheet.classList.contains('show'))draw();
+};
+$('bMsg').onclick=()=>VIEWS.msgs();
+
+// Latido: envía mi posición, trae la de mis amigos y los mensajes
 setInterval(()=>{
   if(!user||!FB)return;const now=Date.now();
   for(const cid of Object.keys(SHR)){const s=SHR[cid];if(s.uid!==user.uid||s.busy)continue;
     if(s.stop||s.fin<=now){if(now-(s.try||0)>3e4)shStop(cid,true);continue}
     if(!isFr(s.o)&&chAt){shStop(cid,true);continue}
     if(cur&&cur!==s.pos&&(now-s.at>6e4||(now-s.at>2e4&&dist(s.lat,s.lng,cur.lat,cur.lng)>10)))shSend(cid)}
-  shUI();if(document.visibilityState!=='visible')return;
+  shUI();if(document.visibilityState!=='visible'){if(nfOn()&&now-chAt>18e4)loadChats();return} // en segundo plano solo mira si hay mensajes, cada 3 min y con los avisos activados
   const o=chOpen();if(o&&now-chPoll>(now-chNew>3e5?2e4:8e3))chLoad(o);
-  if(now-chAt>(o?6e4:18e4))loadChats();else if(now-flAt>2e4){if(myFr().some(frFin))loadLocs();else if(Object.keys(FL).length)drawFr()}
+  if(now-chAt>(myFr().length>10?12e4:6e4))loadChats();else if(now-flAt>2e4){if(myFr().some(frFin))loadLocs();else if(Object.keys(FL).length)drawFr()}
 },4000);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&user&&FB&&Date.now()-chAt>2e4)loadChats()});
 
@@ -1569,18 +1719,21 @@ const FEXTRA={seen:{n:'Encontrado',o:[['found','ti-confetti','Encontrados'],['no
 function cacheVals(c,k){const a=c.attrs;
   if(k==='sit'){const s=sitC(c);if(!s)return[];return[s.k||'ok'].concat(s.old?['old']:[])}
   if(k==='seen'){const v=[],f=c.seen;v.push(f?'found':'notfound');const rev=c.logs.length||['estado','dif','pub','tes','dan','dog','size'].some(x=>a[x])||(a.libreta||[]).length||(a.cont||[]).length||(a.acc||[]).length;v.push(rev?'rev':'unrev');return v}
-  if(k==='cont')return a.tes==='empty'?[]:a.cont||[];const K=CATS.find(x=>x.k===k);return K?valsOf(a,K):[]}
+  const b=disp(c).attrs; // lo mismo que enseña el mapa: tu valoración y, donde no hayas puesto nada, la de la comunidad
+  if(k==='cont')return b.tes==='empty'?[]:b.cont||[];if(k==='acc'||k==='way')return(b[k]||[]).map(x=>k+':'+x);if(k==='dog')return b.dog?['dog:'+b.dog]:[];
+  const K=CATS.find(x=>x.k===k);return K?valsOf(b,K):[]}
 function passF(c){if(!prem())return true;const F=cfg.flt||{};return Object.keys(F).every(k=>!F[k].length||cacheVals(c,k).some(v=>F[k].includes(v)))}
 function fltOn(){return prem()&&Object.values(cfg.flt||{}).some(x=>x.length)}
 function fltUI(){const on=fltOn();$('bFlt').classList.toggle('on',on);$('fltBar').classList.toggle('show',on);if(on)$('fltTxt').textContent='Filtro: '+caches.filter(passF).length+' de '+caches.length}
 $('fltOff').onclick=()=>{cfg.flt={};saveCfg();drawCaches()};
 $('bFlt').onclick=()=>prem()?VIEWS.filters():VIEWS.premium('filtros');
 VIEWS.filters=()=>{
-  const groups=[['seen',FEXTRA.seen.n,FEXTRA.seen.o],['sit',FEXTRA.sit.n,FEXTRA.sit.o]].concat(CATS.flatMap(k=>k.k==='tes'?[['tes',SHORT.tes,k.o.slice(0,-CONT.length)],['cont','Qué hay dentro',k.o.slice(-CONT.length)]]:[[k.k,SHORT[k.k],k.o.filter(o=>o[0]!=='book')]]));
-  const html=groups.map(([k,n,o])=>`<h3>${n}</h3><div class="fg">${o.map(([v,ic,t])=>`<button data-fk="${k}" data-fv="${v}" class="${(cfg.flt[k]||[]).includes(v)?'on':''}">${optIcon(ic)}${t}</button>`).join('')}</div>`).join('');
+  const groups=[['seen',FEXTRA.seen.n,FEXTRA.seen.o],['sit',FEXTRA.sit.n,FEXTRA.sit.o]].concat(CATS.flatMap(k=>k.k==='tes'?[['tes',SHORT.tes,k.o.slice(0,-CONT.length)],['cont','Qué hay dentro',k.o.slice(-CONT.length)]]:k.k==='acc'?[['acc','Acceso: ¿cómo vas a ir?','acc:'],['way','Acceso: ¿por qué camino?','way:'],['dog','Perro','dog:']].map(([x,n,p])=>[x,n,k.o.filter(o=>o[0].startsWith(p))]):[[k.k,SHORT[k.k],k.o.filter(o=>o[0]!=='book')]]));
+  const html=groups.map(([k,n,o])=>`<h3>${n}</h3>${k==='way'?'<p class="hint" id="fWayH">Elige primero cómo vas a ir.</p>':''}<div class="fg"${k==='way'?' id="fWay"':''}>${o.map(([v,ic,t])=>`<button data-fk="${k}" data-fv="${v}" class="${(cfg.flt[k]||[]).includes(v)?'on':''}">${optIcon(ic)}${t}</button>`).join('')}</div>`).join('');
   openSheet(head('ti-filter','Filtros')+`<p class="hint"><span class="tag prem"><i class="ti ti-crown"></i>PREMIUM</span> Todos los caches siguen siendo visibles para todos; esto solo elige cuáles ves tú. Dentro de un grupo vale cualquiera de las opciones marcadas; entre grupos, todas.</p><p id="fCount" class="hint"></p>${html}<div class="row" style="margin-top:12px"><button id="fClear"><i class="ti ti-filter-off"></i>Quitar filtros</button><button data-x class="pr on"><i class="ti ti-check"></i>Ver mapa</button></div>`);
   const cnt=()=>$('fCount').textContent='Se ven '+caches.filter(passF).length+' de '+caches.length+' caches';cnt();
-  SC.querySelectorAll('[data-fk]').forEach(b=>b.onclick=()=>{const k=b.dataset.fk,v=b.dataset.fv,a=cfg.flt[k]=cfg.flt[k]||[];const i=a.indexOf(v);i<0?a.push(v):a.splice(i,1);b.classList.toggle('on',i<0);saveCfg();drawCaches();cnt()});
+  const way=()=>{const on=(cfg.flt.acc||[]).length>0;$('fWay').style.display=on?'':'none';$('fWayH').style.display=on?'none':'';if(!on&&(cfg.flt.way||[]).length){cfg.flt.way=[];$('fWay').querySelectorAll('.on').forEach(b=>b.classList.remove('on'))}};way();
+  SC.querySelectorAll('[data-fk]').forEach(b=>b.onclick=()=>{const k=b.dataset.fk,v=b.dataset.fv,a=cfg.flt[k]=cfg.flt[k]||[];const i=a.indexOf(v);i<0?a.push(v):a.splice(i,1);b.classList.toggle('on',i<0);way();saveCfg();drawCaches();cnt()});
   $('fClear').onclick=()=>{cfg.flt={};saveCfg();drawCaches();VIEWS.filters()};
 };
 
@@ -1624,7 +1777,7 @@ async function push(){
   const S=FB.s,db=FB.db,now=Date.now(),ops=[],seen=new Set();
   caches.forEach(c=>{const id=String(c.id),h=hashC(c);seen.add(id);if(synced.get(id)!==h){c.upd=now;ops.push([id,h,JSON.parse(JSON.stringify(c))])}});
   synced.forEach((h,id)=>{if(h!=='del'&&!seen.has(id))ops.push([id,'del',{del:true,upd:now}])});
-  if(!ops.length){await pushPub();return}
+  if(!ops.length){syncErr='';await pushPub();userUI();return}
   syncing=true;userUI();store.set('caches',caches);
   try{for(let i=0;i<ops.length;i+=400){const part=ops.slice(i,i+400),b=S.writeBatch(db);part.forEach(([id,,d])=>b.set(S.doc(db,'users',user.uid,'caches',id),d));await b.commit();part.forEach(([id,h])=>synced.set(id,h))}syncErr=''}
   catch(e){syncErr=e.code||e.message||'error'}
@@ -1634,21 +1787,21 @@ async function push(){
 const ANI=['Zorro','Lince','Búho','Tejón','Ciervo','Nutria','Águila','Erizo','Lobo','Ardilla','Halcón','Gato'],COL=['Azul','Rojo','Verde','Dorado','Gris','Negro','Blanco','Ocre'];
 const randAlias=()=>ANI[Math.random()*ANI.length|0]+' '+COL[Math.random()*COL.length|0]+' '+(10+Math.random()*90|0);
 const ALIAS_RE=/^[\p{L}0-9 _.-]{3,20}$/u;
-let prof=store.get('prof',null);
+let prof=store.get('prof',null),noProf='',profBad=false,staffBad=false; // noProf = cuenta recién creada; *Bad = no se pudo leer: se repite solo
 const myAlias=()=>user&&prof&&prof.uid===user.uid?prof.alias:'';
 async function loadProfile(){
   if(!user)return;const S=FB.s,old=myAlias(); // se lee siempre: el admin puede haber cambiado el apodo
-  try{const d=await S.getDoc(S.doc(FB.db,'profiles',user.uid));
+  try{const d=await S.getDoc(S.doc(FB.db,'profiles',user.uid));profBad=false;
     if(d.exists()&&d.data().alias){if(old&&old!==d.data().alias)setTimeout(()=>toast('Tu apodo ahora es «'+d.data().alias+'»',4500),1500);prof={uid:user.uid,alias:d.data().alias,since:d.data().since||''};store.set('prof',prof);userUI();rankSync();return}
-    aliasSheet(()=>{closeSheet();toast('Apodo guardado',2000);saveInvite();if(!store.get('tourDone',false))setTimeout(tour,600)});
-  }catch(e){console.warn('Perfil:',e)}
+    noProf=user.uid;aliasSheet(()=>{closeSheet();toast('Apodo guardado',2000);if(!store.get('tourDone',false))setTimeout(tour,600)});
+  }catch(e){profBad=true;console.warn('Perfil:',e)}
 }
 async function saveAlias(a){
   a=a.trim().replace(/\s+/g,' ');if(!ALIAS_RE.test(a)){toast('De 3 a 20 letras, números, espacios o _ . -',3000);return false}
   const bn=badName(a,1);if(bn){toast(badMsg(bn),3200);return false}
   const since=prof&&prof.uid===user.uid&&prof.since||dia().slice(0,7);
   try{await FB.s.setDoc(FB.s.doc(FB.db,'profiles',user.uid),{alias:a,since})}catch(e){toast('No se pudo guardar ('+(e.code||'error')+')',3000);return false}
-  prof={uid:user.uid,alias:a,since};store.set('prof',prof);userUI();queueSync();rankSync();setTimeout(()=>{if(!$('tour').classList.contains('show'))pendJoin()},1200);return true;
+  prof={uid:user.uid,alias:a,since};store.set('prof',prof);newInvite();userUI();queueSync();rankSync();setTimeout(()=>{if(!$('tour').classList.contains('show'))pendJoin()},1200);return true;
 }
 function aliasSheet(then){
   openSheet(head('ti-mask','Elige tu apodo público')+`<p>En VeoCofre los demás no ven tu nombre de Google: ven tu apodo en los caches que publiques, en tus valoraciones y en tus logs.</p>
@@ -1688,8 +1841,31 @@ VIEWS.account=()=>{
 };
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&synced){clearTimeout(syncT);push()}});
 {const s=store.get('pubs',null);if(s){pubDocs=s.d||[];pubVisits=s.v||[];buildPubs()}}
-setTimeout(()=>fbLoad().then(F=>{loadPubs();F.a.onAuthStateChanged(F.auth,u=>{user=u;synced=null;syncErr='';userUI();if(u)pull().then(loadPubs);else{dropPriv();chClear();pendJoin()}})}).catch(()=>{}),300);
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&FB&&Date.now()-pubAt>3e5)loadPubs()});
+let booted=false;
+function boot(){return fbLoad().then(F=>{if(booted)return;booted=true;loadPubs();F.a.onAuthStateChanged(F.auth,u=>{user=u;synced=null;syncErr='';userUI();if(u)pull().then(loadPubs);else{dropPriv();chClear();pendJoin()}})}).catch(()=>{})}
+setTimeout(boot,300);
+// ---------- Al día sin recargar ----------
+// Lo que se quedó a medias (abrir sin cobertura, subidas, premios, invitación) se repite solo cada 20 s y al volver la conexión
+let rsBusy=false;
+const mineIn=k=>store.get(k,[]).some(e=>e.u===user.uid);
+const pendNet=()=>!FB||!booted||!!user&&(!synced||!!syncErr||profBad||staffBad||mineIn('earnq')||mineIn('misq')||(store.get('invp',null)||{}).u===user.uid);
+async function resync(){
+  if(!FB||!booted){boot();return}if(!user||rsBusy||syncing)return;rsBusy=true;
+  try{if(!synced){await pull();if(synced)await loadPubs()}
+    else{if(profBad)await loadProfile();if(staffBad)await loadStaff();if(syncErr)await push();if(!pubAt)await loadPubs()}
+    if(user&&synced){await saveInvite();await misSync();await earnRun()}
+  }catch(e){console.warn('Reintento:',e)}finally{rsBusy=false}
+}
+// Cada cuánto se vuelve a leer lo público: 1 minuto con pocos caches y más despacio según crecen (unas 2000 lecturas por persona y hora)
+const refMs=()=>Math.max(6e4,(pubDocs.length+pubVisits.length+20)*1800);
+const quiet=()=>!['moving','rating'].some(c=>document.body.classList.contains(c));
+async function refresh(){if(rsBusy||syncing||!quiet())return;rsBusy=true;try{if(await loadPubs()&&user&&synced)await loadStaff();else if(!pubAt||Date.now()-pubAt>refMs())pubAt=pubAt&&Date.now()-refMs()+3e4}finally{rsBusy=false}}
+setInterval(()=>{if(document.visibilityState!=='visible')return;if(pendNet())resync();else if(Date.now()-pubAt>refMs())refresh()},2e4);
+addEventListener('online',()=>setTimeout(resync,500));
+document.addEventListener('visibilitychange',async()=>{
+  if(document.visibilityState!=='visible'||!booted)return;if(pendNet()){resync();return}const t=Date.now()-pubAt;
+  if(t>3e5&&user&&quiet()&&!sheet.classList.contains('show')){await push();await pull();loadPubs()} // también lo tuyo, por si lo has cambiado en otro móvil
+  else if(t>Math.min(refMs(),3e5))refresh()});
 userUI();
 
 // ---------- Tesoritos, fotos y administración ----------
@@ -1697,14 +1873,19 @@ userUI();
 // ledger/{uid}: steps (tesoritos), inf + real (modo infinito del admin y su saldo real), prem (Premium hasta, ms), fotos {pid:1} (desbloqueadas)
 // caches/{id}/fotos/{ubi|cache}: img (JPEG reducido en el móvil, ≤190 KB), day. En caches/{id}, ph = 'u', 'c' o 'uc' (qué fotos tiene)
 const INF=1000000,P_DAY=30,P_FOTO=3,EARN={rev:5,revOld:10,pub1:25,pub:20,pubMax:3};
-const earnK=store.get('earnk',{}),fotoMem={},nf=n=>(n||0).toLocaleString('es');
+// Lo ya apuntado en este móvil, por cuenta (antes era común a todas: la segunda cuenta de un móvil no cobraba)
+const earnA=store.get('earnk2',{});localStorage.removeItem('earnk');
+const kOf=()=>earnA[user.uid]=earnA[user.uid]||{},saveK=()=>store.set('earnk2',earnA);
+// Recibos: ledger.mis.wc._r = últimos premios y avances ya sumados. Si se repite un envío (red lenta, dos móviles) no se suma otra vez
+const RC_MAX=150,rcHas=(o,id)=>((o.mis&&o.mis.wc||{})._r||[]).includes(id),rcAdd=(o,L)=>{const m=o.mis=misOf(o);m.wc._r=(m.wc._r||[]).concat(L).slice(-RC_MAX)};
+const fotoMem={},nf=n=>(n||0).toLocaleString('es');
 const steps=()=>LED&&user&&LED.uid===user.uid?LED.steps||0:0;
 function setLed(d){LED=Object.assign({fotos:{}},d||{steps:0},{uid:user.uid});store.set('led',LED);userUI();refreshCursor();drawCaches()}
 async function loadStaff(){
   if(!user)return;const S=FB.s;banCheck();
   try{const[a,b]=await Promise.all([S.getDoc(S.doc(FB.db,'staff',user.uid)),S.getDoc(S.doc(FB.db,'ledger',user.uid))]);
-    STAFF=a.exists()?{uid:user.uid,role:a.data().role}:null;store.set('staff',STAFF);fbCount();setLed(b.exists()?b.data():null);misInvites();rankSync()}
-  catch(e){console.warn('Tesoritos:',e)}
+    staffBad=false;STAFF=a.exists()?{uid:user.uid,role:a.data().role}:null;store.set('staff',STAFF);fbCount();setLed(b.exists()?b.data():null);await misInvites();rankSync();earnRun()}
+  catch(e){staffBad=true;console.warn('Tesoritos:',e)}
 }
 // Cambia un saldo leyendo antes el último valor de la nube (así no se pisa con lo que haga el admin)
 let ledQ=Promise.resolve();
@@ -1713,10 +1894,21 @@ async function ledTx(fn,uid){
   const out=await(ledQ=ledQ.catch(()=>{}).then(()=>S.runTransaction(FB.db,async t=>{const s=await t.get(ref),o=s.exists()?s.data():{steps:0},n=fn(JSON.parse(JSON.stringify(o)),!s.exists());if(!n)return null;n.tot=totOf(o)+(adj?0:Math.max(0,balOf(n)-balOf(o)));t.set(ref,n);return n})));
   if(out&&user&&uid===user.uid){setLed(out);rankSync()}return out;
 }
-async function earn(key,n,why){
-  if(!user||!FB||earnK[key])return;earnK[key]=1;store.set('earnk',earnK);if(shownSteps==null)shownSteps=steps();
-  tesHold();try{await ledTx(o=>{if(o.inf)o.real=(o.real||0)+n;else o.steps=(o.steps||0)+n;return o});tesFly(n,why)}
-  catch(e){tesFree();delete earnK[key];store.set('earnk',earnK);console.warn('Tesoritos:',e)}
+// Los premios se apuntan en una cola del móvil (earnq) y no salen de ella hasta que la nube confirma que están sumados
+function earn(key,n,why){
+  if(!user)return Promise.resolve();const K=kOf();if(K[key])return Promise.resolve();
+  store.set('earnq',store.get('earnq',[]).concat({id:key,n,why,u:user.uid}));K[key]=1;saveK();return earnRun();
+}
+let earnP=Promise.resolve();
+function earnRun(){return earnP=earnP.then(earnFlush).catch(e=>{tesFree();console.warn('Tesoritos:',e)})}
+async function earnFlush(){
+  if(!user||!FB)return;const uid=user.uid,Q=()=>store.get('earnq',[]),out=(id,f)=>store.set('earnq',Q().flatMap(x=>x.u===uid&&x.id===id?f?[Object.assign(x,{f})]:[]:[x]));
+  const L=Q().filter(x=>x.u===uid);if(!L.length)return;await misSync(); // misSync crea el saldo (con su regalo) si la cuenta es nueva
+  for(const e of L){if(!user||user.uid!==uid)return;let ya=null,no=false;if(shownSteps==null)shownSteps=steps();tesHold();
+    try{await ledTx((o,nuevo)=>{ya=null;no=nuevo;if(nuevo)return null;if(rcHas(o,e.id)){ya=o;return null}rcAdd(o,[e.id]);payTo(o,e.n);return o})}
+    catch(x){tesFree();if(x.code!=='permission-denied')throw x;out(e.id,(e.f||0)<9?(e.f||0)+1:0);console.warn('Premio rechazado:',e.id);continue}
+    if(no){tesFree();setLed(null);return} // aún no hay saldo en la nube: a la próxima
+    out(e.id);if(ya&&user&&user.uid===uid)setLed(ya);tesFly(e.n,e.why)}
 }
 async function spend(n,fn){
   if(!user){login();return false}
@@ -1742,34 +1934,42 @@ async function pubMore(c){
   const pid=c.pub,P=c.paid,N=Object.assign({pub:PP.pub},pubParts(phOf(pid),c.phint,fullVal(c.attrs))),due={},f=!P.pub&&pubFirst(pid);let n=f?EARN.pub1-EARN.pub:0;
   Object.keys(N).forEach(k=>{if(N[k]>(P[k]||0)){due[k]=N[k];n+=N[k]-(P[k]||0)}});if(!n)return;
   payB.add(pid);const key='p'+pid+'|'+Object.keys(due).map(k=>k+due[k]).join('');
-  await earn(key,n,f?'Tu primer cache publicado':P.pub?'Completar tu cache':'Publicar un cache');payB.delete(pid);
-  const q=caches.find(x=>x.pub===pid);if(q&&earnK[key]){q.paid=Object.assign({},P,due);saveC()}
+  earn(key,n,f?'Tu primer cache publicado':P.pub?'Completar tu cache':'Publicar un cache');payB.delete(pid);
+  const q=caches.find(x=>x.pub===pid);if(q){q.paid=Object.assign({},P,due);saveC()}
 }
 // Lo que aún puede sumar un cache tuyo ya publicado
 function pubLeft(pid){
   const c=caches.find(x=>x.pub===pid&&x.pubOwn);if(!c||!c.paid)return'';const p=pubParts(phOf(pid),c.phint,fullVal(c.attrs));
-  const l=[['c','foto de cómo es'],['u','foto de dónde está'],['h',p.h?'pista más larga (en Editar)':'pista (en Editar)'],['val','valoración completa']].filter(([k])=>Math.max(p[k],c.paid[k]||0)<PP[k]).map(([k,t])=>`${t} <b>+${PP[k]-Math.max(p[k],c.paid[k]||0)}</b>`);
+  const l=[['c','foto de cómo es'],['u','foto de dónde está'],['h',p.h?'pista más larga (en Editar)':'pista (en Editar)'],['val','valoración completa']].filter(([k])=>Math.max(p[k],c.paid[k]||0)<PP[k]).map(([k,t])=>`${t} ${gm(PP[k]-Math.max(p[k],c.paid[k]||0))}`);
   return l.length?`<div class="pfix"><p style="margin:0">Este cache aún puede darte tesoritos: ${l.join(', ')}.</p></div>`:'';
 }
 // Revisar un cache público estando cerca: una vez al día por cache; más si nadie lo revisaba desde hace 3 meses
 function revEarn(c){
-  if(c.pubOwn||isPriv(c.pub)||!(c.near&&Date.now()-c.near<NEAR_MS))return;const p=pubDocs.find(x=>x.id===c.pub);
+  const ok=isNear(c)||c.rvOk;delete c.rvOk;if(c.pubOwn||isPriv(c.pub)||!ok)return;const p=pubDocs.find(x=>x.id===c.pub);
   const last=[typeof p?.created==='string'?p.created:''].concat((aggOf(c.pub).visits||[]).filter(v=>v.vid!==user.uid).map(v=>v.day||'')).sort().pop()||'';
   const sk=(aggOf(c.pub).sit||{}).k,old=!last||Date.now()-new Date(last).getTime()>90*864e5||['mant','lost','arch'].includes(sk);
   misEv('rev',c.pub+dia());if(fullVal(c.attrs))misEv('val',c.pub+dia());
   if(p&&typeof p.created==='string'&&p.created>=addD(dia(),-30)&&!(aggOf(c.pub).visits||[]).some(v=>v.vid!==user.uid&&v.vid!==p.owner))misEv('conf',c.pub+lunes(dia()));if(old)misEv('old',c.pub+dia());if(['mant','lost','arch'].includes(sk))misEv('bad',c.pub+dia());
   earn('r'+c.pub+dia(),old?EARN.revOld:EARN.rev,old?'Revisar un cache olvidado':'Revisar un cache');
 }
+// Fin de la rueda. rv = día de la valoración; rvOk = estabas cerca al hacerla (por si se sube más tarde)
+function rateDone(c,first){
+  const t=first?'¡Valoración completa!':'¡Valoración actualizada!';if(!c.pub){toast(t,2600);return}
+  const own=c.pubOwn&&c.paid&&!isPriv(c.pub)&&(c.paid.val||0)<PP.val;
+  const no=!user?'Inicia sesión para ganar tesoritos':isPriv(c.pub)?'Los caches privados no dan tesoritos':pubAt&&!docOf(c.pub)?'Este cache ya no está publicado':own?'':c.pubOwn?'Es tuyo: los tesoritos son por revisar los de otras personas'
+    :!isNear(c)?'Sin tesoritos: hay que haber estado a menos de 50 m en los últimos 3 días':!myAlias()?'Elige tu apodo en Mi cuenta para publicarla y ganar tesoritos':kOf()['r'+c.pub+dia()]?'Hoy ya has cobrado por este cache':!synced||navigator.onLine===false?'Sin conexión: tus tesoritos llegarán en cuanto vuelva':'';
+  if(isNear(c))c.rvOk=1;c.rv=dia();saveC();toast(t+(no?' '+no:' Se publica para la comunidad'),no?4500:2600);
+}
 VIEWS.steps=()=>{
   if(!user){openSheet(head('tes','Tesoritos')+`<p>Revisa caches, publica y cumple misiones: ganas tesoritos que abren días de Premium gratis. Solo por entrar cada día ya te llevas uno.</p><button id="stLog" class="on" style="width:100%"><i class="ti ti-brand-google"></i>Iniciar sesión para empezar</button>`);$('stLog').onclick=()=>{closeSheet();login()};return}
   const pu=LED&&LED.prem>Date.now();
-  openSheet(head('tes','Tesoritos')+`<p style="font-size:22px;margin:4px 0"><b>${nf(steps())}</b> tesoritos${LED&&LED.inf?' <span class="tag">INFINITO</span>':''}</p>
+  openSheet(head('tes','Tesoritos')+`<p style="font-size:22px;margin:4px 0">${gm(nf(steps()))}${LED&&LED.inf?' <span class="tag">INFINITO</span>':''}</p>
     ${pu?`<p class="hint"><i class="ti ti-crown prc"></i> Premium activo hasta el ${new Date(LED.prem).toLocaleString('es',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}.</p>`:''}
-    <button id="stDay" class="pr on" style="width:100%"><i class="ti ti-crown"></i>${pu?'Añadir':'Canjear'} 1 día de Premium · ${P_DAY} tesoritos</button><button data-prem="" style="width:100%;margin-top:8px"><i class="ti ti-crown prc"></i>Ver qué ofrece Premium</button><button data-rk style="width:100%;margin-top:8px"><i class="ti ti-trophy"></i>Ranking</button>
+    <button id="stDay" class="pr on" style="width:100%"><i class="ti ti-crown"></i>${pu?'Añadir':'Canjear'} 1 día de Premium · ${gm(P_DAY)}</button><button data-prem="" style="width:100%;margin-top:8px"><i class="ti ti-crown prc"></i>Ver qué ofrece Premium</button><button data-rk style="width:100%;margin-top:8px"><i class="ti ti-trophy"></i>Ranking</button>
     ${misHTML()}
     <h3>En qué se gastan</h3><div class="list wr">
-    <div><span style="flex:1"><i class="ti ti-crown prc"></i> 1 día de Premium: chat y ubicación con amigos, filtros, pista de precisión e icono propio</span><b>${P_DAY}</b></div>
-    <div><span style="flex:1">Ver las fotos que subió el creador de un cache</span><b>${P_FOTO}</b></div></div>
+    <div><span style="flex:1"><i class="ti ti-crown prc"></i> 1 día de Premium: chat y ubicación con amigos, filtros, pista de precisión e icono propio</span>${gm(P_DAY)}</div>
+    <div><span style="flex:1">Ver las fotos que subió el creador de un cache</span>${gm(P_FOTO)}</div></div>
     <p class="hint">Durante la alfa los tesoritos son de prueba y pueden reiniciarse.</p>`);
   $('stDay').onclick=async()=>{const now=Date.now();if(await spend(P_DAY,o=>{o.prem=Math.max(o.prem||0,now)+864e5})){toast('¡Día de Premium activado!',2600);VIEWS.steps()}};
 };
@@ -1818,7 +2018,7 @@ VIEWS.maint=id=>{
     <p style="margin:14px 0 8px"><b>¿Qué has hecho?</b> <span class="hint">Toca uno o varios</span></p>
     <div class="mtd">${DID.map(([k,ic,t])=>`<button data-did="${k}" aria-pressed="false"><i class="ti ${ic}"></i>${t}</button>`).join('')}</div>
     <button id="mtSend" class="on" style="width:100%;margin-top:14px" disabled><i class="ti ti-send"></i>Enviar</button>
-    <p class="hint">${isPriv(c.pub)?'Lo ve '+esc(visTxt(c.pub))+'.':`La foto será pública.${isNear(c)?` Ganas +${BON.maint} ahora y +${BON.okMaint} cuando otra persona vea que está bien.`:' Para ganar tesoritos tienes que haber estado a menos de 50 m en los últimos 3 días.'}`}</p>`);
+    <p class="hint">${isPriv(c.pub)?'Lo ve '+esc(visTxt(c.pub))+'.':`La foto será pública.${isNear(c)?` Ganas ${gm(BON.maint)} ahora y ${gm(BON.okMaint)} cuando otra persona vea que está bien.`:' Para ganar tesoritos tienes que haber estado a menos de 50 m en los últimos 3 días.'}`}</p>`);
   const upd=()=>{if($('mtSend'))$('mtSend').disabled=busy||!img||!did.size};
   $('mtF').onchange=async e=>{const f=e.target.files[0];if(!f)return;busy=true;upd();toast('Preparando foto…',2500);
     try{img=await compress(f);if($('mtPrev'))$('mtPrev').innerHTML=`<img src="${img}" alt="Foto del mantenimiento"><b><i class="ti ti-refresh"></i> Cambiar</b>`}catch(x){toast('No se pudo leer la foto ('+x.message+')',3000)}busy=false;upd()};
@@ -1861,7 +2061,7 @@ function xBox(pid,own){
   const el=$('xBox');if(!el||!pid)return;const ph=phOf(pid),n=ph.length,unl=own||isPriv(pid)||!!(LED&&LED.fotos&&LED.fotos[pid]);let h='';
   if(own&&user)h+=pubLeft(pid)+`<h3>Fotos públicas</h3><p class="hint">Sube hasta dos: la ubicación y cómo es el cache. Se reducen en el móvil y se les quita la posición GPS. ${isPriv(pid)?'Quien puede ver el cache las ve gratis.':`Los demás las ven por ${P_FOTO} tesoritos.`}</p>`
     +Object.keys(FK).map(k=>`<div class="row" style="margin-bottom:6px"><label class="pal" style="flex:1;margin:0"><button tabindex="-1" style="pointer-events:none;width:100%"><i class="ti ${FK[k][2]}"></i>${ph.includes(FK[k][0])?'Cambiar':'Subir'}: ${FK[k][1].toLowerCase()}</button><input type="file" accept="image/*" data-fk="${k}"></label>${ph.includes(FK[k][0])?`<button data-fdel="${k}" style="flex:0 0 auto" aria-label="Quitar foto"><i class="ti ti-trash"></i></button>`:''}</div>`).join('')+'<div id="xImgs"></div>';
-  else if(n)h+=`<h3>Fotos del creador (${n})</h3>`+(unl?'':`<button id="xUnl" style="width:100%"><i class="ti ti-lock-open"></i>Ver fotos · ${P_FOTO} tesoritos</button>`)+'<div id="xImgs"></div>';
+  else if(n)h+=`<h3>Fotos del creador (${n})</h3>`+(unl?'':`<button id="xUnl" style="width:100%"><i class="ti ti-lock-open"></i>Ver fotos · ${gm(P_FOTO)}</button>`)+'<div id="xImgs"></div>';
   if(isAdmin())h+=`<h3>Administración</h3><button id="xRet" style="width:100%"><i class="ti ti-trash"></i>Retirar del mapa para todos</button>`;
   el.innerHTML=h;
   const show=async()=>{const b=$('xImgs');if(!b)return;b.innerHTML='<p class="hint">Cargando fotos…</p>';try{b.innerHTML=imgHTML(await getFotos(pid))}catch(e){b.innerHTML='<p class="hint">No se pudieron cargar las fotos</p>'}};
@@ -2102,10 +2302,10 @@ function misTick(o){
 // Avances: se apuntan en una cola del móvil y se suben a la nube (si no hay red, a la próxima)
 let misP=Promise.resolve();
 function misEv(k,key){if(String(key).includes('~'))return; // los privados no cuentan
-  if(!user)return;const id='m'+k+'|'+key;if(earnK[id])return;earnK[id]=1;store.set('earnk',earnK);
-  store.set('misq',store.get('misq',[]).concat({k,d:dia(),u:user.uid,id}));misSync();
+  if(!user)return;const id='m'+k+'|'+key,K=kOf();if(K[id])return;
+  store.set('misq',store.get('misq',[]).concat({k,d:dia(),u:user.uid,id}));K[id]=1;saveK();misSync();
 }
-function misSync(nInv){return misP=misP.then(()=>misFlush(nInv)).catch(e=>console.warn('Misiones:',e))}
+function misSync(inv){return misP=misP.then(()=>misFlush(inv)).catch(e=>console.warn('Misiones:',e))}
 // 'c~cache' = otra persona ha visto bien el cache que pusiste; 't~cache~lunes' = otra persona confirma tu mantenimiento de esa semana
 function misOks(){
   const r=new Map(),me=user.uid;
@@ -2115,24 +2315,28 @@ function misOks(){
     L.filter(l=>l.type==='mok'&&l.who!==me).forEach(k=>{const m=lastMaint(L,k.who,k.day);if(m&&m.who===me)r.set('t~'+p.id+'~'+lunes(m.day),[BON.okMaint,p.name,1])})});
   return r;
 }
-async function misFlush(nInv){
+async function misFlush(inv){ // inv = quiénes se han apuntado con tu enlace
   if(!user||!FB)return;const uid=user.uid,q=store.get('misq',[]).filter(e=>e.u===uid),done=new Set(q.map(e=>e.id)),oks=misOks(),paid=(LED&&LED.uid===uid&&LED.mis||{}).wc||{};let okN=[];
-  if(!q.length&&nInv==null&&![...oks.keys()].some(k=>!paid[k])&&LED&&LED.uid===uid&&LED.mis&&LED.mis.day>=dia())return;
-  const was=misReady();let got=0,fr=0,str=0,gift=false;
+  if(!q.length&&!(inv||[]).some(i=>!paid['i~'+i])&&![...oks.keys()].some(k=>!paid[k])&&LED&&LED.uid===uid&&LED.mis&&LED.mis.day>=dia())return;
+  const was=misReady();let got=0,fr=0,str=0,gift=false,nw=[];
   await ledTx((o,nuevo)=>{
-    gift=nuevo;if(nuevo)o.prem=Date.now()+864e5;got=misTick(o);const m=o.mis,d=dia(),add=(p,k,n)=>{m[p][k]=(m[p][k]||0)+n};str=m.str;
-    q.forEach(e=>{if(e.d===d)add('dp',e.k,1);if(lunes(e.d)===m.wk)add('sp',e.k,1);if(e.d.slice(0,7)===m.mo)add('mp',e.k,1);add('wp',e.k,1);if(e.k==='guest')m.pend+=BON.guest});
-    fr=Math.max(0,(nInv||0)-m.iv);if(fr){m.pend+=BON.friend*Math.max(0,Math.min(fr,BON.friendMax-(m.mp.inv||0)));m.iv=nInv;add('mp','inv',fr);add('wp','inv',fr)}
+    gift=nuevo;if(nuevo)o.prem=Date.now()+864e5;got=misTick(o);let m=o.mis;const d=dia(),add=(p,k,n)=>{m[p][k]=(m[p][k]||0)+n};str=m.str;
+    const q1=q.filter(e=>!rcHas(o,e.id));if(q1.length){rcAdd(o,q1.map(e=>e.id));m=o.mis}
+    q1.forEach(e=>{if(e.d===d)add('dp',e.k,1);if(lunes(e.d)===m.wk)add('sp',e.k,1);if(e.d.slice(0,7)===m.mo)add('mp',e.k,1);add('wp',e.k,1);if(e.k==='guest')m.pend+=BON.guest});
+    // Cada amigo se paga una vez (wc['i~uid']). iv = cuántos van; los de antes de la 0.16 solo tenían el número
+    nw=(inv||[]).filter(i=>!m.wc['i~'+i]);fr=Math.max(0,nw.length-Math.max(0,m.iv-Object.keys(m.wc).filter(k=>k.startsWith('i~')).length));nw.forEach(i=>m.wc['i~'+i]=1);
+    m.iv=Math.max(m.iv,Object.keys(m.wc).filter(k=>k.startsWith('i~')).length);if(fr){m.pend+=BON.friend*Math.max(0,Math.min(fr,BON.friendMax-(m.mp.inv||0)));add('mp','inv',fr);add('wp','inv',fr)}
     okN=[];oks.forEach((x,k)=>{if(!m.wc[k]){m.wc[k]=1;m.pend+=x[0];okN.push(x)}});
-    return got||q.length||fr||okN.length?o:null});
-  store.set('misq',store.get('misq',[]).filter(e=>!done.has(e.id)));
+    return got||q.length||nw.length||okN.length?o:null});
+  store.set('misq',store.get('misq',[]).filter(e=>e.u!==uid||!done.has(e.id)));
+  if(gift){earnA[uid]={};store.get('earnq',[]).concat(store.get('misq',[])).forEach(e=>{if(e.u===uid)earnA[uid][e.id]=1});saveK()} // saldo nuevo (o puesto a cero): lo apuntado antes ya no vale
   if(got)misPop(got,str,gift);
-  if(okN.length)setTimeout(()=>{const x=okN[0];toast(okN.length>1?`¡${okN.length} caches o mantenimientos tuyos confirmados! Tienes +${okN.reduce((t,y)=>t+y[0],0)} por cobrar`:x[2]?`¡Han confirmado tu mantenimiento de «${x[1]}»! +${x[0]} por cobrar`:`¡Han comprobado tu cache «${x[1]}»! +${x[0]} por cobrar`,4000);sfx('tourEnd')},got?3000:0);
+  if(okN.length)setTimeout(()=>{const x=okN[0];toast(okN.length>1?`¡${okN.length} caches o mantenimientos tuyos confirmados! Tienes ${okN.reduce((t,y)=>t+y[0],0)} 💎 por cobrar`:x[2]?`¡Han confirmado tu mantenimiento de «${x[1]}»! ${x[0]} 💎 por cobrar`:`¡Han comprobado tu cache «${x[1]}»! ${x[0]} 💎 por cobrar`,4000);sfx('tourEnd')},got?3000:0);
   else if(fr)setTimeout(()=>toast(fr>1?`¡${fr} amigos se han apuntado gracias a ti!`:'¡Un amigo se ha apuntado gracias a ti!',3500),got?3000:0);
   else if(misReady()>was)setTimeout(()=>{toast('¡Misión cumplida! Toca el cofre para cobrar el premio',3000);sfx('tourEnd')},got?3000:2700);
 }
 async function misInvites(){ // amigos que se apuntaron con tu enlace
-  try{const S=FB.s,s=await S.getDocs(S.query(S.collection(FB.db,'invites'),S.where('by','==',user.uid)));await misSync(s.size)}
+  try{const S=FB.s,s=await S.getDocs(S.query(S.collection(FB.db,'invites'),S.where('by','==',user.uid))),L=[];s.forEach(d=>L.push(d.id));await misSync(L)}
   catch(e){console.warn('Invitaciones:',e);await misSync()}
 }
 async function misClaim(g,id){
@@ -2162,41 +2366,44 @@ function misPop(got,str,gift){
     if(!user||dia()!==d)return;
     if(!myAlias()||document.body.classList.contains('moving')||['tour','perm','sheet','drawer','mtPop','rkPop'].some(i=>$(i)&&$(i).classList.contains('show'))){if(gift||Date.now()-t0<12e4)setTimeout(wait,1200);return}
     const m=misOf(LED),best=(g,L)=>L.map(x=>({x,s:misSt(m,g,x)})).filter(y=>!y.s.paid).sort((a,b)=>b.s.v/b.s.n-a.s.v/a.s.n)[0];
-    const row=(g,q)=>q?`<div class="mpr">${reloj(g,26)}<span>${q.s.t}${q.s.n>1?` <small>(${q.s.v} de ${q.s.n})</small>`:''}</span><b>+${q.x.r}</b></div>`:'';
+    const row=(g,q)=>q?`<div class="mpr">${reloj(g,26)}<span>${q.s.t}${q.s.n>1?` <small>(${q.s.v} de ${q.s.n})</small>`:''}</span>${gm(q.x.r)}</div>`:'';
     const i=Math.floor(new Date(d+'T12:00:00Z').getTime()/864e5)%POPT.length;
-    $('misPop').innerHTML=`<div class="pc" role="dialog" aria-modal="true" aria-label="Misiones de hoy"><div class="mpi"><div class="open tesop">${TESBIG}</div></div><h2>${gift?'¡Regalo de bienvenida!':d.endsWith('-01')?'¡Mes nuevo, misiones nuevas!':POPT[i]}</h2>
-      <p>${gift?'<b class="prc"><i class="ti ti-crown"></i> Tienes 1 día de Premium gratis.</b><br><button data-prem="chat" class="pr" style="width:100%;margin:8px 0 12px">Ver todo lo que puedes hacer</button>':''}<b>+${got} tesorito${got>1?'s':''}</b> por entrar${str>1?` · ${str} días seguidos`:''}</p>
+    $('misPop').innerHTML=`<div class="pc" role="dialog" aria-modal="true" aria-label="Misiones de hoy"><div class="mpi"><div class="open tesop">${TESBIG.replace(/tg([12])/g,'tp$1')}</div></div><h2>${gift?'¡Regalo de bienvenida!':d.endsWith('-01')?'¡Mes nuevo, misiones nuevas!':POPT[i]}</h2>
+      <p>${gift?'<b class="prc"><i class="ti ti-crown"></i> Tienes 1 día de Premium gratis.</b><br><button data-prem="chat" class="pr" style="width:100%;margin:8px 0 12px">Ver todo lo que puedes hacer</button>':''}<b>${gm(got)}</b> por entrar${str>1?` · ${str} días seguidos`:''}</p>
       ${row('d',best('d',misShow(m)))}${row('s',best('s',MIS_S))}${row('m',best('m',MIS_M))}
       <button class="on" data-pop="0" style="width:100%;margin-top:12px">¡Vamos!</button><button data-pop="1" style="width:100%;margin-top:8px">Ver todas las misiones</button></div>`;
-    $('misPop').classList.add('show');sfx('coins',got);
+    $('misPop').classList.add('show');sfx('coins',got);misGot=got;
   })();
 }
-$('misPop').onclick=e=>{const b=e.target.closest('[data-pop]');if(!b&&e.target!==$('misPop'))return;$('misPop').classList.remove('show');if(b&&b.dataset.pop==='1')VIEWS.steps()};
+var misGot=0;
+$('misPop').onclick=e=>{const b=e.target.closest('[data-pop]');if(!b&&e.target!==$('misPop'))return;$('misPop').classList.remove('show');if(b&&b.dataset.pop==='1')VIEWS.steps();
+  if(misGot&&user&&LED&&!LED.inf){pillN=Math.max(0,steps()-misGot);cancelAnimationFrame(pill.r);$('pasN').textContent=nf(pillN);tesHold();tesFly(misGot,'Por entrar hoy')}misGot=0};
 function misHTML(){
   const m=misOf(LED);if(m.day!==dia())return'<div id="misBox"><p class="hint">Cargando misiones… (hace falta conexión)</p></div>';
-  const li=(g,x)=>{const s=misSt(m,g,x);return`<div class="mis${s.paid?' paid':''}"><i class="ti ${s.paid?'ti-circle-check':x.ic}"></i><span>${s.t}${s.n>1?`<br><small class="hint">${s.v} de ${s.n}</small><em><u style="width:${s.v/s.n*100}%"></u></em>`:''}</span>${s.paid?'<small class="hint">Cobrado</small>':s.ok?`<button class="on" data-mis="${g}|${x.id}">Cobrar +${x.r}</button>`:g==='w'||x.go?`<button data-mdo="${x.k}">Ir · +${x.r}</button>`:`<b>+${x.r}</b>`}</div>`};
+  const li=(g,x)=>{const s=misSt(m,g,x);return`<div class="mis${s.paid?' paid':''}"><i class="ti ${s.paid?'ti-circle-check':x.ic}"></i><span>${s.t}${s.n>1?`<br><small class="hint">${s.v} de ${s.n}</small><em><u style="width:${s.v/s.n*100}%"></u></em>`:''}${s.ok&&!s.paid?'<br><small class="mok">¡Hecha! Toca el premio para cobrarlo</small>':''}</span>${s.paid?'<small class="hint">Cobrado</small>'+gm(x.r):s.ok?`<button class="on prz" data-mis="${g}|${x.id}" aria-label="Cobrar ${x.r} tesoritos">${gm(x.r)}</button>`:g==='w'||x.go?`<button class="prz" data-mdo="${x.k}" aria-label="Ir a hacerla: ${x.r} tesoritos">${gm(x.r)}<i class="ti ti-chevron-right"></i></button>`:gm(x.r)}</div>`};
   const w=MIS_W.some(x=>!misSt(m,'w',x).paid),pf=pubFirst(''),wn=MIS_W.filter(x=>misSt(m,'w',x).ok).length;
-  return`<div id="misBox">${m.pend>0?`<button class="on" data-mis="p|" style="width:100%;margin-top:8px"><i class="ti ti-gift"></i>Cobrar premios pendientes · +${Math.min(20,m.pend)}</button>`:''}
-    <p class="hint"><i class="ti ti-flame" style="color:var(--acc)"></i> ${m.str} día${m.str===1?'':'s'} seguido${m.str===1?'':'s'}. Entrar cada día da +${BON.day}, y cada 7 días seguidos, +${BON.week} más.</p>
+  return`<div id="misBox">${m.pend>0?`<button class="on" data-mis="p|" style="width:100%;margin-top:8px"><i class="ti ti-gift"></i>Cobrar premios pendientes · ${gm(Math.min(20,m.pend))}</button>`:''}
+    <p class="hint"><i class="ti ti-flame" style="color:var(--acc)"></i> ${m.str} día${m.str===1?'':'s'} seguido${m.str===1?'':'s'}. Entrar cada día da ${gm(BON.day)}, y cada 7 días seguidos, ${gm(BON.week)} más.</p>
     ${w?`<h3>Aprende a jugar · ${wn} de ${MIS_W.length}</h3><div class="list">`+MIS_W.map(x=>li('w',x)).join('')+'</div>':''}
-    ${relH('d','Hoy')}<div class="list"><div class="mis paid"><i class="ti ti-circle-check"></i><span>Entra en la app</span><small class="hint">+${BON.day+(m.str%7?0:BON.week)} recibido</small></div>${misShow(m).map(x=>li('d',x)).join('')}
-      <div class="mis"><i class="ti ti-map-pin-plus"></i><span>Publica un cache con fotos, pista y valoración${pf?'':` <small class="hint">(hasta ${EARN.pubMax} al día)</small>`}</span><b style="white-space:nowrap">hasta +${pf?EARN.pub1:EARN.pub}</b></div>
-      <div class="mis"><i class="ti ti-star"></i><span>Revisa un cache estando cerca <small class="hint">(+${EARN.revOld} si está olvidado)</small></span><b>+${EARN.rev}</b></div></div>
+    ${relH('d','Hoy')}<div class="list"><div class="mis paid"><i class="ti ti-circle-check"></i><span>Entra en la app</span><small class="hint">Cobrado</small>${gm(BON.day+(m.str%7?0:BON.week))}</div>${misShow(m).map(x=>li('d',x)).join('')}
+      <div class="mis"><i class="ti ti-map-pin-plus"></i><span>Publica un cache con fotos, pista y valoración${pf?'':` <small class="hint">(hasta ${EARN.pubMax} al día)</small>`}</span><span class="gmh"><small class="hint">hasta</small> ${gm(pf?EARN.pub1:EARN.pub)}</span></div>
+      <div class="mis"><i class="ti ti-star"></i><span>Revisa un cache estando cerca <small class="hint">(${gm(EARN.revOld)} si está olvidado)</small></span>${gm(EARN.rev)}</div></div>
     ${relH('s','Semana')}<div class="list">${MIS_S.map(x=>li('s',x)).join('')}</div>
-    <p class="hint">Se repiten y van creciendo. Si otra persona da por bueno tu cache, +${BON.okPub}; si confirma tu mantenimiento, +${BON.okMaint}.</p>
+    <p class="hint">Se repiten y van creciendo. Si otra persona da por bueno tu cache, ${gm(BON.okPub)}; si confirma tu mantenimiento, ${gm(BON.okMaint)}.</p>
     ${relH('m','Mes')}<div class="list">${MIS_M.map(x=>li('m',x)).join('')}</div>
-    <h3>Invita a tus amigos</h3><p class="hint">+${BON.friend} tesoritos por cada amigo que se apunte con tu enlace (hasta ${BON.friendMax} al mes). A tu amigo le damos ${BON.guest}.</p>
+    <h3>Invita a tus amigos</h3><p class="hint">${gm(BON.friend)} por cada amigo que se apunte con tu enlace (hasta ${BON.friendMax} al mes). A tu amigo le damos ${gm(BON.guest)}.</p>
     <button data-inv style="width:100%"><i class="ti ti-user-plus"></i>Invitar a un amigo</button></div>`;
 }
 // Compartir: enlaces ?c=<cache> y ?inv=<quién invita>
 const appURL=q=>location.origin+location.pathname+'?'+new URLSearchParams(q);
 async function shareLink(title,text,url){
-  if(navigator.share){try{await navigator.share({title,text,url});return true}catch(e){if(e&&e.name==='AbortError')return false}}
+  if(navigator.share){try{await navigator.share({title,text,url});popMsg('ti-circle-check','Compartido',title);return true}catch(e){if(e&&e.name==='AbortError')return false}}
   try{await navigator.clipboard.writeText(text+' '+url);toast('Enlace copiado: pégalo donde quieras',2600);return true}catch(e){toast(url,6000);return false}
 }
 async function shareCache(pid){
   const p=pubDocs.find(x=>x.id===pid);if(!p)return;if(isPriv(pid)){const g=gidOf(pid);if(CIR[g]&&CIR[g].kind==='cache')shareCode(g);else toast('Es privado: solo lo ve '+visTxt(pid),2600);return}
-  if(await shareLink(p.name,`Mira este cache en VeoCofre: «${p.name}».`,appURL(user?{c:pid,inv:user.uid}:{c:pid})))misEv('share',pid+dia());
+  const ok=()=>misEv('share',pid+dia()),loc=caches.find(c=>c.pub===pid);
+  shPick('📦 '+pid,p.name,async()=>{if(await shareLink(p.name,`Mira este cache en VeoCofre: «${p.name}».`,appURL(user?{c:pid,inv:user.uid}:{c:pid})))ok()},ok,()=>showCache(loc?loc.id:'p_'+pid));
 }
 function invite(){if(!user){login();return}shareLink('VeoCofre','Vente a buscar caches conmigo en VeoCofre.',appURL({inv:user.uid}))}
 SC.addEventListener('click',e=>{const b=e.target.closest('[data-share],[data-inv],[data-mis],[data-mdo]');if(!b)return;if(b.dataset.mdo){misDo[b.dataset.mdo]();return}
@@ -2211,10 +2418,17 @@ function openShared(){
   if(!c){toast('Ese cache ya no está publicado',3000);return}
   follow=false;$('bCenter').classList.remove('on');map.setView([c.lat,c.lng],18);if(!sheet.classList.contains('show'))showCache(c.id);
 }
-// Cuenta recién creada desde el enlace de un amigo
+// Cuenta recién creada desde el enlace de un amigo: queda en invp hasta que la nube lo confirma
+function newInvite(){
+  if(!user||noProf!==user.uid)return;noProf='';const by=store.get('inv','');localStorage.removeItem('inv');
+  if(by&&by!==user.uid){store.set('invp',{by,u:user.uid});saveInvite()}
+}
 async function saveInvite(){
-  const by=store.get('inv','');if(!by||!user||by===user.uid)return;
-  try{await FB.s.setDoc(FB.s.doc(FB.db,'invites',user.uid),{by,day:dia()});localStorage.removeItem('inv');misEv('guest',user.uid)}catch(e){console.warn('Invitación:',e)}
+  const p=store.get('invp',null);if(!p||!user||!FB||p.u!==user.uid)return;const S=FB.s,ref=S.doc(FB.db,'invites',p.u);let ok=true;
+  try{await S.setDoc(ref,{by:p.by,day:dia()})}
+  catch(e){if(e.code!=='permission-denied'){console.warn('Invitación:',e);return}
+    try{ok=(await S.getDoc(ref)).exists()}catch(x){return}} // ya estaba apuntada, o quien invita ya no tiene cuenta
+  localStorage.removeItem('invp');if(ok)misEv('guest',p.u);
 }
 // Contador de la pantalla principal: tesoritos, avance hacia el próximo día de Premium y aviso de premios por cobrar
 var pillN=null; // var: userUI() se llama antes de llegar a esta línea
@@ -2240,19 +2454,32 @@ const GEM='<svg viewBox="0 0 20 18"><path d="M5 1h10l4 5-9 11L1 6z" fill="#5f8bf
 const TESBIG='<svg class="tchest" viewBox="0 0 120 104"><defs><linearGradient id="tg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4d79ff"/><stop offset="1" stop-color="#1a3799"/></linearGradient><linearGradient id="tg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7e0a6"/><stop offset=".5" stop-color="#bd8f48"/><stop offset="1" stop-color="#e2bd73"/></linearGradient></defs><ellipse cx="60" cy="98" rx="46" ry="5" fill="#0006"/><path class="tglow" d="M22 54h76L112 4H8z" fill="#9dbcff" opacity="0"/><path class="tin" d="M15 54V36H105V54Z" fill="#0c1747" stroke="#bd8f48" stroke-width="4" stroke-linejoin="round" opacity="0"/><g class="tl"><path d="M14 52V42Q14 22 34 22H86Q106 22 106 42V52Z" fill="url(#tg1)" stroke="url(#tg2)" stroke-width="5" stroke-linejoin="round"/><path d="M34 23V52M86 23V52" stroke="url(#tg2)" stroke-width="5"/></g><path d="M14 52H106V88Q106 94 100 94H20Q14 94 14 88Z" fill="url(#tg1)" stroke="url(#tg2)" stroke-width="5" stroke-linejoin="round"/><path d="M34 53V93M86 53V93" stroke="url(#tg2)" stroke-width="5"/><rect x="51" y="46" width="18" height="20" rx="4" fill="url(#tg2)"/><circle cx="60" cy="54" r="3" fill="#1a2b66"/><path d="M60 55v6" stroke="#1a2b66" stroke-width="3" stroke-linecap="round"/></svg>';
 function tesHold(){tesH=Date.now()+9000}
 function tesFree(){tesH=0;pill()}
-function tesFly(n,why){
-  document.querySelectorAll('.tesbox').forEach(x=>x.remove());
-  const d=document.createElement('div'),b=$('bPas'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;d.className='tesbox';
-  d.innerHTML=TESBIG+`<b>+${nf(n)} tesorito${n===1?'':'s'}</b>${why?`<small>${esc(why)}</small>`:''}`;document.body.appendChild(d);
-  setTimeout(()=>d.classList.add('open'),calm?0:320);setTimeout(()=>d.classList.add('bye'),2300);setTimeout(()=>d.remove(),2700);
-  if(calm){sfx('coins',n);tesFree();return}
-  const N=Math.max(4,Math.min(14,n)),c=d.querySelector('svg').getBoundingClientRect(),x0=c.left+c.width/2,y0=c.top+c.height/2;let land=0;
+// Si coinciden varios premios, esperan su turno y salen juntos. Con el ☰ abierto vuelan a su línea del menú; si no, al contador de debajo del ☰.
+var tesQ=[],tesOn=false;
+function tesFly(n,why){tesQ.push([n,why]);if(!tesOn)tesGo()}
+function tesGo(){
+  if(!tesQ.length){tesOn=false;return}tesOn=true;
+  if(document.querySelector('.party')||document.body.classList.contains('rating')){tesHold();setTimeout(tesGo,250);return} // primero acaba la fiesta o la rueda
+  const Q=tesQ.splice(0),n=Q.reduce((t,x)=>t+x[0],0),why=Q.length>1?'Varios premios':Q[0][1],calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const inM=$('drawer').classList.contains('show')&&$('mSteps').offsetParent,b=inM?$('mStepsN'):$('bPas'),d=document.createElement('div'),V=document.createElement('div');
+  d.className='tesbox';d.innerHTML=TESBIG.replace(/tg([12])/g,'tf$1')+`<b>${gm(nf(n))}</b>${why?`<small>${esc(why)}</small>`:''}`;V.className='tesveil';if(!inM)document.body.appendChild(V);document.body.appendChild(d);
+  setTimeout(()=>d.classList.add('open'),calm?0:320);
+  const bye=()=>{d.classList.add('bye');V.classList.add('bye');setTimeout(()=>{d.remove();V.remove();b.classList.remove('tesup');tesGo()},380)};
   b.classList.add('tesup');
-  setTimeout(()=>{const t=b.getBoundingClientRect(),x1=t.left+20,y1=t.top+t.height/2;
-    for(let i=0;i<N;i++){const g=document.createElement('i');g.className='tesgem';g.innerHTML=GEM;document.body.appendChild(g);
-      const a=-Math.PI*(.12+.76*(N<2?.5:i/(N-1))),r=70+(i*37%45),mx=x0+Math.cos(a)*r,my=y0+Math.sin(a)*r,P=(x,y,s,o)=>({transform:`translate(${x-11}px,${y-10}px) scale(${s}) rotate(${o}deg)`});
-      const w=g.animate([{...P(x0,y0,.2,0),opacity:0,easing:'cubic-bezier(.2,.8,.4,1)'},{...P(mx,my,1.25,i%2?25:-25),opacity:1,offset:.36},{...P(mx,my+5,1.2,0),opacity:1,offset:.5,easing:'cubic-bezier(.6,0,.8,.5)'},{...P(x1,y1,.7,i%2?160:-160),opacity:1}],{duration:1150,delay:i*55,fill:'both'});
-      const done=()=>{g.remove();if(!land++){sfx('coins',n);tesFree()}if(land===N)setTimeout(()=>b.classList.remove('tesup'),900)};w.onfinish=done;w.oncancel=done}
+  const add=()=>{const t=b.getBoundingClientRect(),a=document.createElement('b');a.className='tesadd';a.innerHTML='+'+gm(nf(n));a.style.top=t.top+t.height/2+'px';if(inM)a.style.right=innerWidth-t.left+8+'px';else a.style.left=t.right+10+'px';document.body.appendChild(a);setTimeout(()=>a.remove(),1500);sfx('coins',n);tesFree();if(inM)rollSteps()};
+  if(calm){add();setTimeout(bye,1900);return}
+  const N=Math.max(5,Math.min(14,n)),c=d.querySelector('svg').getBoundingClientRect(),x0=c.left+c.width/2,y0=c.top+c.height/2;let land=0;
+  setTimeout(()=>{const t=b.getBoundingClientRect(),x1=inM?t.left+t.width/2:t.left+25,y1=t.top+t.height/2;
+    for(let i=0;i<N;i++){
+      const a=-Math.PI*(.1+.8*i/(N-1)),r=74+(i*37%46),mx=x0+Math.cos(a)*r,my=y0+Math.sin(a)*r,cx=(mx+x1)/2+30,cy=Math.min(my,y1)-10-(i*23%50); // saltan del cofre y hacen un arco
+      const P=(x,y,s,o)=>`translate(${x-13}px,${y-12}px) scale(${s}) rotate(${o}deg)`,sg=i%2?1:-1;
+      const K=[{transform:P(x0,y0,.2,0),opacity:0,offset:0,easing:'cubic-bezier(.2,.8,.4,1)'},{transform:P(mx,my,1.2,sg*20),opacity:1,offset:.3}];
+      for(let j=0;j<=10;j++){const u=j/10,e=u*u*(1.6-.6*u),q=1-e;K.push({transform:P(q*q*mx+2*q*e*cx+e*e*x1,q*q*my+2*q*e*cy+e*e*y1,1.2-.45*e,sg*(20+140*e)),opacity:1,offset:.42+.58*u})}
+      for(let g=0;g<3;g++){ // el diamante y dos estelas
+        const el=document.createElement('i');el.className='tesgem'+(g?' st':'');el.style.setProperty('--o',[1,.45,.22][g]);el.innerHTML=GEM;document.body.appendChild(el);
+        const w=el.animate(K,{duration:1500,delay:i*60+g*38,fill:'both'}),done=()=>{el.remove();if(g)return;b.animate([{filter:'brightness(1.9)'},{filter:'none'}],{duration:220});if(!land++)add();if(land===N)setTimeout(bye,900)};
+        w.onfinish=w.oncancel=done}
+    }
   },420);
 }
 // ---------- Ranking: total de tesoritos ganados y aviso del top 3 ----------
@@ -2314,14 +2541,14 @@ const PG=[
   {k:'filtros',t:'Filtra el mapa',p:()=>'Ve solo lo que buscas: fáciles, para niños, con perro, con tesoro o los que te faltan por encontrar.',d:'<div class="pgfl"><span class="on"><i class="ti ti-mood-kid"></i>Niños</span><span class="on"><i class="ti ti-search"></i>Fácil</span><span><i class="ti ti-dog"></i>Con perro</span><span><i class="ti ti-eye-off"></i>Por encontrar</span></div>'},
   {k:'pista',t:'Pista de precisión',p:()=>'La diana azul marca dónde está de verdad el cache, según quienes ya lo han encontrado, y te lleva hasta ella.',d:()=>`<div class="pgmap"><svg viewBox="0 0 240 110"><path d="M62 78 170 36" stroke="#2a55e5" stroke-width="3" stroke-dasharray="5 6"/></svg><i class="pgk" style="left:26%;top:70%"><i class="ti ti-box"></i></i><i style="left:71%;top:32%">${DIANA}</i></div>`},
   {k:'icono',t:'Tu propio icono',p:()=>'Cambia la flecha del mapa por una huella, una bici, un cofre… y elige su color.',d:'<div class="pgfl big"><i class="ti ti-paw" style="color:#ff4f00"></i><i class="ti ti-bike" style="color:#2ecc40"></i><i class="ti ti-ghost" style="color:#e84393"></i><i class="ti ti-crown" style="color:#f5a623"></i></div>'},
-  {k:'fin',t:'¿Cómo se consigue?',p:()=>`Jugando: con ${P_DAY} tesoritos tienes 1 día de Premium. `+(user?`Ahora llevas ${nf(steps())}.`:'Inicia sesión para empezar a ganarlos.'),d:TESBIG}];
+  {k:'fin',t:'¿Cómo se consigue?',p:()=>`Jugando: con ${gm(P_DAY)} tienes 1 día de Premium. `+(user?`Ahora llevas ${gm(nf(steps()))}.`:'Inicia sesión para empezar a ganarlos.'),d:TESBIG}];
 let pgI=0;
 VIEWS.premium=k=>{pgI=Math.max(0,PG.findIndex(x=>x.k===(typeof k==='string'?k:'')));pgShow()};
 function pgShow(){
   const s=PG[pgI],end=pgI===PG.length-1,can=user&&steps()>=P_DAY;
   openSheet(head('ti-crown prc','Qué ofrece Premium')+`<div class="pg" id="pg"><div class="pgd${end?' open':''}">${typeof s.d==='function'?s.d():s.d}</div><b class="pgt">${s.t}</b><p>${s.p()}</p>
     <div class="pgn">${PG.map((x,i)=>`<button data-pg="${i}" class="${i===pgI?'cur':''}" aria-label="${x.t}"></button>`).join('')}</div></div>
-    <div class="row">${pgI?'<button id="pgB" style="flex:0 0 auto"><i class="ti ti-arrow-left"></i>Atrás</button>':''}<button id="pgN" class="pr on">${end?(can?`<i class="ti ti-crown"></i>Canjear 1 día · ${P_DAY} tesoritos`:user?'<i class="ti tes"></i>Ver cómo ganar tesoritos':'<i class="ti ti-brand-google"></i>Iniciar sesión'):'Siguiente<i class="ti ti-arrow-right"></i>'}</button></div>`);
+    <div class="row">${pgI?'<button id="pgB" style="flex:0 0 auto"><i class="ti ti-arrow-left"></i>Atrás</button>':''}<button id="pgN" class="pr on">${end?(can?`<i class="ti ti-crown"></i>Canjear 1 día · ${gm(P_DAY)}`:user?'<i class="ti tes"></i>Ver cómo ganar tesoritos':'<i class="ti ti-brand-google"></i>Iniciar sesión'):'Siguiente<i class="ti ti-arrow-right"></i>'}</button></div>`);
   const mv=i=>{pgI=Math.max(0,Math.min(PG.length-1,i));sfx('tic');pgShow()};
   $('pg').querySelectorAll('[data-pg]').forEach(b=>b.onclick=()=>mv(+b.dataset.pg));if($('pgB'))$('pgB').onclick=()=>mv(pgI-1);
   $('pgN').onclick=async e=>{if(!end)return mv(pgI+1);if(!user){closeSheet();login();return}if(!can)return VIEWS.steps();e.currentTarget.disabled=true;await buyDay()};
@@ -2380,7 +2607,7 @@ VIEWS.guia=()=>{
     ${st(1,'Prepara el bote',['Busca uno que <b>cierre bien</b> y no deje pasar el agua: un bote de carrete, un tubito o una fiambrera.','Mete la nota, la libreta y, si cabe, un lápiz pequeño. Mejor dentro de una bolsita con cierre.','Si hay sitio, añade algún objeto para cambiar: un llavero, una canica…','Nada de comida, líquidos, mecheros, navajas ni medicinas.'])}
     ${st(2,'Elige el sitio',['Un lugar que te guste enseñar: un mirador, una fuente, un rincón con historia.','<b>Pide permiso</b> si es de alguien. En un espacio natural protegido, pregunta antes a quien lo gestiona.','Lejos de colegios, hospitales, vías de tren, carreteras con tráfico y edificios oficiales.','Que se llegue sin peligro y sin saltar vallas.'])}
     ${st(3,'Escóndelo',['<b>No lo entierres</b> ni claves nada en árboles, muros o monumentos.','Pega la etiqueta por fuera, para que nadie lo tome por basura o por algo peligroso.','Que no lo vea quien pasa, pero que se pueda encontrar buscando un poco.'])}
-    ${st(4,'Apúntalo en VeoCofre',['Ponte justo al lado del bote, toca GPS → <b>Precisión</b> y espera quieto un momento.','Toca <b>Nuevo</b> → <b>Mi posición</b>. Ya está en tu mapa.','Abre su ficha y toca <b>Publicar en VeoCofre</b> para que lo vea la comunidad.'])}
+    ${st(4,'Apúntalo en VeoCofre',['Ponte justo al lado del bote, toca GPS → <b>Precisión</b> y espera quieto un momento.','Toca <b>Mis caches</b> → <b>Nuevo cache</b> → <b>Mi posición</b>. Ya está en tu mapa.','Abre su ficha y toca <b>Publicar en VeoCofre</b> para que lo vea la comunidad.'])}
     ${st(5,'Cuídalo',['Pásate a verlo de vez en cuando: libreta seca, bote cerrado y en su sitio.','Cuando lo arregles o repongas algo, abre su ficha y toca <b>He hecho mantenimiento</b>: una foto, qué has hecho y listo. Ganas tesoritos, y más cuando otra persona vea que está bien.','Si ya no lo vas a cuidar, recógelo y bórralo.'])}
     <button data-view="new" class="on" style="width:100%;margin-top:18px"><i class="ti ti-square-plus"></i>Crear mi cache</button></div>`);
   $('gDl').onclick=()=>{const a=document.createElement('a');a.href=a.download=KIT;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove()};
@@ -2396,7 +2623,7 @@ const TOUR=[
   {demo:'rate',ic:'ti-hand-click',t:'Valora lo que encuentres',p:'Abre un cache, toca Valorar y responde. La rueda gira sola a la siguiente pregunta y lo que ya has contestado se queda en gris.'},
   {el:'bFlt',ic:'ti-filter',t:'Filtros',p:'Busca solo lo que te interesa: con tesoro, para niños, con perro… Es una función extra.'},
   {el:'bPas',ic:'tes',t:'Tesoritos',p:'Revisa caches y publica: ganas tesoritos que abren días de funciones extra gratis. Aquí ves cuántos llevas; tócalo para ver tus misiones.'},
-  {el:'bNew',ic:'ti-map-pin-plus',t:'¡A jugar!',p:'Toca Nuevo para guardar tu primer cache, o mira los públicos en ☰ → Caches públicos. Puedes volver a ver esta guía en Ajustes.',x:'<button data-guia style="width:100%;margin-bottom:12px"><i class="ti ti-book"></i>Cómo hacer mi primer cache</button>'}];
+  {el:'bMine',ic:'ti-map-pin-plus',t:'¡A jugar!',p:'Toca Mis caches y después Nuevo cache para guardar el primero, o mira los públicos en ☰ → Geocaching → Caches públicos. Puedes volver a ver esta guía en Ajustes.',x:'<button data-guia style="width:100%;margin-bottom:12px"><i class="ti ti-book"></i>Cómo hacer mi primer cache</button>'}];
 let tourI=0;
 // Demostraciones con manita: usan las pantallas de verdad (ficha, recolocar, rueda de valorar) sobre el cache ficticio DEMO.
 let demoRun=0,demoPrev=null;
@@ -2468,6 +2695,7 @@ function tour(){tourI=0;$('drawer').classList.remove('show');$('tour').classList
 function tourEnd(){demoEnd();gpsMenu(false);$('tour').classList.remove('show');store.set('tourDone',true);sfx('tourEnd');setTimeout(pendJoin,400)}
 $('tourN').onclick=()=>{if(tourI>=TOUR.length-1)return tourEnd();tourI++;tourShow();sfx('tourStep');if(navigator.vibrate)navigator.vibrate(10)};
 $('tourX').onclick=tourEnd;
+VIEWS.invite=()=>invite();VIEWS.tour=()=>tour(); // opciones del ☰
 addEventListener('resize',()=>{if($('tour').classList.contains('show')&&!TOUR[tourI].demo)tourShow()});
 
 // ---------- Km, pantalla encendida, copiar ----------
